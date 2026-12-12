@@ -3,7 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, Download, FileWarning, RotateCcw, Upload, X } from "lucide-react";
+import { Check, Download, FileWarning, FolderOpen, RotateCcw, Upload, X } from "lucide-react";
 import { MAX_FILES_PER_BATCH, MAX_FILE_SIZE_BYTES } from "@/config/limits";
 import {
   canEncodeTo,
@@ -83,19 +83,39 @@ function dedupeNames(items: FileItem[]): Map<string, string> {
   return names;
 }
 
-/** A small circular percentage ring, drawn with a conic-gradient - no extra library. */
+/** A small circular percentage ring, drawn with a conic-gradient - no extra library.
+    Eases towards the real percent each frame instead of jumping, so both the ring
+    and the number glide smoothly even when progress reports arrive in big steps. */
 function ProgressRing({ percent }: { percent: number }) {
+  const [shown, setShown] = useState(percent);
+
+  useEffect(() => {
+    let frame: number;
+    const step = () => {
+      setShown((current) => {
+        const diff = percent - current;
+        if (Math.abs(diff) < 0.5) return percent;
+        frame = requestAnimationFrame(step);
+        return current + diff * 0.15;
+      });
+    };
+    frame = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(frame);
+  }, [percent]);
+
+  const rounded = Math.round(shown);
+
   return (
     <div className="relative h-28 w-28 shrink-0">
       <div
-        className="absolute inset-0 rounded-full transition-[background]"
+        className="absolute inset-0 rounded-full"
         style={{
-          background: `conic-gradient(var(--color-primary) ${percent * 3.6}deg, var(--color-border-decorative) 0deg)`,
+          background: `conic-gradient(var(--color-primary) ${shown * 3.6}deg, var(--color-border-decorative) 0deg)`,
         }}
         aria-hidden="true"
       />
       <div className="absolute inset-[7px] flex items-center justify-center rounded-full bg-surface">
-        <span className="font-heading text-xl font-bold text-ink">{percent}%</span>
+        <span className="font-heading text-xl font-bold text-ink">{rounded}%</span>
       </div>
     </div>
   );
@@ -410,22 +430,30 @@ export default function ConverterWorkspace({
         }}
         onDragLeave={() => setIsDragOver(false)}
         onDrop={onDrop}
-        className={`flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed p-8 text-center transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-10 ${
+        className={`flex cursor-pointer flex-col items-center gap-3 rounded-2xl border-2 border-dashed bg-surface p-8 text-center transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:p-10 ${
           isDragOver
             ? "scale-[1.01] border-primary bg-primary-soft shadow-[0_12px_32px_rgba(215,38,43,0.15)]"
-            : "border-border-control bg-primary-soft/30 hover:border-primary/60 hover:bg-primary-soft/40"
+            : "border-border-control hover:border-primary/60 hover:bg-primary-soft/20"
         }`}
       >
+        <span
+          className={`flex h-12 w-12 items-center justify-center rounded-full transition-colors ${
+            isDragOver ? "bg-primary text-white" : "bg-primary-soft text-primary"
+          }`}
+        >
+          <Upload className="h-6 w-6" aria-hidden="true" />
+        </span>
         <p className="font-heading text-lg font-semibold text-ink">
-          {items.length > 0 ? "Add more images" : `Drop your ${from.toUpperCase()} files here`}
+          {items.length > 0 ? "Add more images" : `Drag & drop your ${from.toUpperCase()} files here`}
         </p>
-        <p className="text-sm text-text-muted">or click to browse - you can also paste with Ctrl+V</p>
-        <span className="pointer-events-none mt-1 inline-flex h-12 items-center gap-2 rounded-[12px] bg-primary px-6 font-heading font-semibold text-white">
-          <Upload className="h-4 w-4" aria-hidden="true" />
-          Select images
+        <p className="text-sm text-text-muted">or</p>
+        <span className="pointer-events-none inline-flex h-12 items-center gap-2 rounded-[12px] bg-primary px-6 font-heading font-semibold text-white">
+          <FolderOpen className="h-4 w-4" aria-hidden="true" />
+          Choose File
         </span>
         <p className="text-xs text-text-muted">
-          up to {MAX_FILES_PER_BATCH} files, {MAX_FILE_SIZE_BYTES / (1024 * 1024)} MB each
+          Supports: {from.toUpperCase()} files &middot; up to {MAX_FILES_PER_BATCH} at a time,{" "}
+          {MAX_FILE_SIZE_BYTES / (1024 * 1024)} MB each &middot; or paste with Ctrl+V
         </p>
         <input
           id={inputId}

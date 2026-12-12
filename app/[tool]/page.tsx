@@ -7,6 +7,7 @@ import ConverterWorkspace from "@/components/tools/converter/ConverterWorkspace"
 import SimpleImageToFileWorkspace from "@/components/tools/converter/SimpleImageToFileWorkspace";
 import Base64Workspace from "@/components/tools/converter/Base64Workspace";
 import ToolHero from "@/components/tools/ToolHero";
+import ConverterHero from "@/components/tools/converter/ConverterHero";
 import HowToAccordion from "@/components/tools/HowToAccordion";
 import FaqAccordion from "@/components/tools/FaqAccordion";
 import { toolIcon } from "@/components/tools/toolIcons";
@@ -112,62 +113,92 @@ export default async function ToolPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <div className="flex flex-col items-center gap-4 text-center">
-        {/* "Tools" hub (/tools/) is its own later milestone (CLAUDE.md, Build
-            only tool pages for now), so it's plain text here, not a link,
-            until that page exists. */}
-        <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
-          <Link href="/" className="hover:text-primary">
-            Home
-          </Link>
-          <span className="mx-2">/</span>
-          <span>Tools</span>
-          <span className="mx-2">/</span>
-          <span className="text-ink">{content.h1}</span>
-        </nav>
-
-        <ToolHero h1={content.h1} intro={content.intro} />
-
-        <section
-          aria-label="Quick answer"
-          className="mx-auto max-w-2xl rounded-2xl border-l-4 border-primary bg-primary-soft/40 p-5 text-left"
-        >
-          <p className="text-ink">
-            <span className="font-heading font-bold">Quick answer: </span>
-            {content.quickAnswer}
-          </p>
-        </section>
-      </div>
-
-      <section aria-label="Converter">
+      <div className="relative isolate overflow-hidden">
         {tool.engine.kind === "image-convert" && (
-          <ConverterWorkspace
-            from={tool.engine.from}
-            to={tool.engine.to}
-            relatedTools={relatedTools}
-          />
+          <>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -left-24 -top-16 -z-10 h-64 w-64 rounded-full bg-category-image-tint blur-3xl"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -right-20 top-24 -z-10 h-56 w-56 rounded-full bg-category-image-tint blur-3xl"
+            />
+          </>
         )}
-        {tool.engine.kind === "image-to-ico" && (
-          <SimpleImageToFileWorkspace
-            kind="image-to-ico"
-            outputExtension="ico"
-            dropLabel="Drop your image here"
-            buttonLabel="Convert to ICO"
-            relatedTools={relatedTools}
-          />
-        )}
-        {tool.engine.kind === "image-to-300-dpi" && (
-          <SimpleImageToFileWorkspace
-            kind="image-to-300-dpi"
-            outputExtension="png"
-            dropLabel="Drop your image here"
-            buttonLabel="Set to 300 DPI"
-            relatedTools={relatedTools}
-          />
-        )}
-        {tool.engine.kind === "image-to-base64" && <Base64Workspace mode="encode" />}
-        {tool.engine.kind === "base64-to-image" && <Base64Workspace mode="decode" />}
-      </section>
+
+        <div className="flex flex-col gap-4">
+          <div className="order-1 flex flex-col items-center gap-3 text-center">
+            {/* "Tools" hub (/tools/) is its own later milestone (CLAUDE.md,
+                Build only tool pages for now), so it's plain text here, not
+                a link, until that page exists. */}
+            <nav aria-label="Breadcrumb" className="mb-2 text-sm text-text-muted">
+              <Link href="/" className="hover:text-primary">
+                Home
+              </Link>
+              <span className="mx-2">/</span>
+              <span>Tools</span>
+              <span className="mx-2">/</span>
+              <span className="text-ink">{content.h1}</span>
+            </nav>
+
+            {tool.engine.kind === "image-convert" ? (
+              <ConverterHero
+                from={tool.engine.from}
+                to={tool.engine.to}
+                h1={content.h1}
+                intro={content.intro}
+              />
+            ) : (
+              <ToolHero h1={content.h1} intro={content.intro} />
+            )}
+          </div>
+
+          {/* On mobile the drop zone stays visible without scrolling past
+              this box (owner instruction), so it renders after the
+              workspace there; sm+ keeps it where Momentix shows it, right
+              under the subtitle. */}
+          <section
+            aria-label="Quick answer"
+            className="order-3 mx-auto w-full max-w-2xl rounded-2xl border-l-4 border-primary bg-primary-soft/40 p-4 text-left sm:order-2 sm:p-5"
+          >
+            <p className="text-sm text-ink line-clamp-3 sm:line-clamp-none sm:text-base">
+              <span className="font-heading font-bold">Quick answer: </span>
+              {content.quickAnswer}
+            </p>
+          </section>
+
+          <section aria-label="Converter" className="order-2 sm:order-3">
+            {tool.engine.kind === "image-convert" && (
+              <ConverterWorkspace
+                from={tool.engine.from}
+                to={tool.engine.to}
+                relatedTools={relatedTools}
+              />
+            )}
+            {tool.engine.kind === "image-to-ico" && (
+              <SimpleImageToFileWorkspace
+                kind="image-to-ico"
+                outputExtension="ico"
+                dropLabel="Drop your image here"
+                buttonLabel="Convert to ICO"
+                relatedTools={relatedTools}
+              />
+            )}
+            {tool.engine.kind === "image-to-300-dpi" && (
+              <SimpleImageToFileWorkspace
+                kind="image-to-300-dpi"
+                outputExtension="png"
+                dropLabel="Drop your image here"
+                buttonLabel="Set to 300 DPI"
+                relatedTools={relatedTools}
+              />
+            )}
+            {tool.engine.kind === "image-to-base64" && <Base64Workspace mode="encode" />}
+            {tool.engine.kind === "base64-to-image" && <Base64Workspace mode="decode" />}
+          </section>
+        </div>
+      </div>
 
       <HowToAccordion title={`How do you use the ${content.h1}?`} steps={content.howTo} />
 
