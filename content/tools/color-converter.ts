@@ -20,6 +20,9 @@ const content: ToolContent = {
     "Recognises hex, rgb()/rgba(), and hsl()/hsla() input automatically.",
     "Live color swatch so you can check the result visually.",
     "One click to copy any of the three formats.",
+    "A native color picker and a \"Random\" button, so you can also just pick or roll a color.",
+    "Six color harmony schemes (complementary, analogous, triadic, tetradic, split complementary, monochromatic) generated from your color.",
+    "A text contrast checker against WCAG 2 AA/AAA thresholds.",
   ],
   limits: [
     "Alpha/transparency values in rgba()/hsla() input are accepted but not shown separately in the output.",

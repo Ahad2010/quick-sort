@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown, Search, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Search, Menu, X } from "lucide-react";
 import { publishedTools, newFirst } from "@/tools/registry";
 import type { ToolCategory, ToolRegistryEntry } from "@/tools/types";
 import { toolIcon } from "@/components/tools/toolIcons";
@@ -59,6 +60,7 @@ function matches(tool: ToolRegistryEntry, q: string) {
  * straight from tools/registry.ts.
  */
 export default function Header() {
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<NavMenu>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<NavMenu>(null);
@@ -79,6 +81,8 @@ export default function Header() {
   const tools = publishedTools();
 
   const utilityTools = useMemo(() => newFirst(tools.filter((tool) => tool.category === "utilities")), [tools]);
+  const onToolsPage = utilityTools.some((tool) => pathname === `/${tool.slug}/`);
+  const onConvertersPage = tools.some((tool) => tool.category !== "utilities" && pathname === `/${tool.slug}/`);
   const converterGroups = useMemo(() => {
     const byCategory = new Map<ToolCategory, ToolRegistryEntry[]>();
     for (const tool of tools) {
@@ -166,8 +170,15 @@ export default function Header() {
     setConvertersQuery("");
   };
 
-  const navLinkClass =
-    "rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  // Underline that sits under the label and grows in from the center on
+  // hover, and stays grown for whichever link matches the current page -
+  // same idea as Momentix's own active/hover nav underline.
+  function navLinkClass(href: string) {
+    const active = pathname === href;
+    return `relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 ${
+      active ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
+    }`;
+  }
 
   return (
     <>
@@ -185,7 +196,7 @@ export default function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-2 lg:flex">
-            <Link href="/" className={navLinkClass}>
+            <Link href="/" className={navLinkClass("/")}>
               Home
             </Link>
 
@@ -200,7 +211,9 @@ export default function Header() {
                 aria-haspopup="true"
                 aria-controls="tools-menu"
                 onClick={() => setOpenMenu((v) => (v === "tools" ? null : "tools"))}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+                  onToolsPage ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
+                }`}
               >
                 Tools
                 <ChevronDown
@@ -276,7 +289,9 @@ export default function Header() {
                 aria-haspopup="true"
                 aria-controls="converters-menu"
                 onClick={() => setOpenMenu((v) => (v === "converters" ? null : "converters"))}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+                  onConvertersPage ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
+                }`}
               >
                 Converters
                 <ChevronDown
@@ -382,10 +397,10 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
-            <Link href="/about/" className={navLinkClass}>
+            <Link href="/about/" className={navLinkClass("/about/")}>
               About
             </Link>
-            <Link href="/contact/" className={navLinkClass}>
+            <Link href="/contact/" className={navLinkClass("/contact/")}>
               Contact
             </Link>
           </nav>
@@ -397,9 +412,12 @@ export default function Header() {
           >
             <Link
               href="/tools/"
-              className="inline-flex h-11 items-center rounded-[12px] bg-primary px-5 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              className="inline-flex h-11 items-center gap-3 rounded-full bg-primary py-1.5 pl-5 pr-1.5 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               Explore now
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </Link>
           </motion.span>
 
@@ -616,6 +634,17 @@ export default function Header() {
                   className="rounded-lg px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
                 >
                   Contact
+                </Link>
+
+                <Link
+                  href="/tools/"
+                  onClick={closeAll}
+                  className="mt-3 inline-flex h-11 items-center gap-3 self-start rounded-full bg-primary py-1.5 pl-5 pr-1.5 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  Explore now
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary">
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </Link>
               </nav>
             </motion.aside>

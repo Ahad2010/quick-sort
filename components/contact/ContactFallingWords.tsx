@@ -104,9 +104,17 @@ export default function ContactFallingWords() {
       bodies.forEach((body, index) => {
         const el = wordRefs.current[index];
         if (!body || !el) return;
+        // Tumbling tiles can spin to any angle, including upside down or
+        // on their side. Wrap into (-90deg, 90deg] so it's never flipped,
+        // then clamp to a small tilt so the label always stays easy to
+        // read, closer to "pills scattered on a table" than a spinning die.
+        let angle = body.angle % Math.PI;
+        if (angle > Math.PI / 2) angle -= Math.PI;
+        if (angle < -Math.PI / 2) angle += Math.PI;
+        angle = Math.max(-0.3, Math.min(0.3, angle));
         el.style.transform = `translate(${body.position.x - el.offsetWidth / 2}px, ${
           body.position.y - el.offsetHeight / 2
-        }px) rotate(${body.angle}rad)`;
+        }px) rotate(${angle}rad)`;
       });
       frame = requestAnimationFrame(sync);
     };
@@ -126,7 +134,7 @@ export default function ContactFallingWords() {
         {TILES.map((tile) => (
           <span
             key={tile.text}
-            className={`rounded-full border px-4 py-2 text-sm font-semibold ${
+            className={`rounded-full border px-5 py-3 text-base font-semibold ${
               tile.accent
                 ? "border-primary bg-primary text-white"
                 : "border-border-decorative bg-surface-raised text-ink"
@@ -144,7 +152,7 @@ export default function ContactFallingWords() {
       <p className="mb-4 text-sm text-text-muted">Drag these around, just for fun.</p>
       <div
         ref={containerRef}
-        className="relative h-56 w-full overflow-hidden rounded-3xl border border-border-decorative bg-surface-raised sm:h-64"
+        className="relative h-72 w-full overflow-hidden rounded-3xl border border-border-decorative bg-surface-raised sm:h-80"
       >
         {TILES.map((tile, index) => (
           <span
@@ -152,7 +160,7 @@ export default function ContactFallingWords() {
             ref={(el) => {
               wordRefs.current[index] = el;
             }}
-            className={`absolute left-0 top-0 cursor-grab select-none whitespace-nowrap rounded-full border px-4 py-2 text-sm font-semibold active:cursor-grabbing ${
+            className={`absolute left-0 top-0 cursor-grab select-none whitespace-nowrap rounded-full border px-5 py-3 text-base font-semibold active:cursor-grabbing ${
               tile.accent
                 ? "border-primary bg-primary text-white"
                 : "border-border-decorative bg-surface text-ink"
