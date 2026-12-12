@@ -40,6 +40,7 @@ export type ToolEngine =
   | { kind: "unit-convert" }
   | { kind: "timestamp-convert" }
   | { kind: "case-convert" }
+  | { kind: "any-image-convert" }
   | { kind: "none" };
 
 export type ToolRegistryEntry = {

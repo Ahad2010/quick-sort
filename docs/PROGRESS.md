@@ -27,7 +27,7 @@ leave header/footer for later).
 
 | # | Tool | URL | Status | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | Image Converter | /image-converter/ | planned | needs a generalised workspace that accepts any image format as input (current `ConverterWorkspace` takes one fixed `from` format) - scheduled once the simple pairs are done |
+| 1 | Image Converter | /image-converter/ | tested | new `AnyImageConverterWorkspace` (any image format in, detected from bytes, not a fixed `from`) + `any-image-convert` engine kind; Playwright-verified detect -> convert -> hold-to-download |
 | 2 | JPG to PNG | /jpg-to-png/ | tested | full content blueprint applied; Playwright + sharp verified |
 | 3 | PNG to JPG | /png-to-jpg/ | tested | full content blueprint applied; Playwright + sharp verified |
 | 4 | JPG to WEBP | /jpg-to-webp/ | tested | full content blueprint applied (placeholder guide text replaced); Playwright + sharp verified |

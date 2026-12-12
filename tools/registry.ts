@@ -50,7 +50,7 @@ export const TOOLS: ToolRegistryEntry[] = [
   // --- Added from the owner's fuller tool list (2026-12-12): auto-detect
   // image converter, GIF/BMP pairs, and Base64 <-> image. See
   // docs/DECISIONS.md, "Owner's fuller tool list". ---
-  { id: "image-converter", slug: "image-converter", name: "Image Converter", aliases: ["universal image converter", "convert any image"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "image-converter", slug: "image-converter", name: "Image Converter", aliases: ["universal image converter", "convert any image"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "any-image-convert" }, next: [], related: ["jpg-to-png", "png-to-jpg", "jpg-to-webp"], isNew: true },
   { id: "gif-to-png", slug: "gif-to-png", name: "GIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "gif", to: "png" }, next: ["png-to-jpg", "webp-to-png"], related: ["png-to-jpg", "webp-to-png", "jpg-to-png"] },
   { id: "gif-to-jpg", slug: "gif-to-jpg", name: "GIF to JPG", aliases: ["gif to jpeg"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "gif", to: "jpg" }, next: ["gif-to-png", "png-to-jpg"], related: ["gif-to-png", "png-to-jpg", "jpg-to-png"] },
   { id: "jpg-to-bmp", slug: "jpg-to-bmp", name: "JPG to BMP", aliases: ["jpeg to bmp"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "bmp" }, next: [], related: [] },

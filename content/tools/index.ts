@@ -23,6 +23,7 @@ import colorConverter from "./color-converter";
 import unitConverter from "./unit-converter";
 import timestampConverter from "./timestamp-converter";
 import caseConverter from "./case-converter";
+import imageConverter from "./image-converter";
 import jpgToPdf from "./jpg-to-pdf";
 import pngToPdf from "./png-to-pdf";
 import imageToPdf from "./image-to-pdf";
@@ -54,6 +55,7 @@ const CONTENT: Record<string, ToolContent> = {
   "unit-converter": unitConverter,
   "timestamp-converter": timestampConverter,
   "case-converter": caseConverter,
+  "image-converter": imageConverter,
   "jpg-to-pdf": jpgToPdf,
   "png-to-pdf": pngToPdf,
   "image-to-pdf": imageToPdf,
