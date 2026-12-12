@@ -6,6 +6,10 @@ import { toolContentBySlug } from "@/content/tools";
 import ConverterWorkspace from "@/components/tools/converter/ConverterWorkspace";
 import SimpleImageToFileWorkspace from "@/components/tools/converter/SimpleImageToFileWorkspace";
 import Base64Workspace from "@/components/tools/converter/Base64Workspace";
+import TextTransformWorkspace from "@/components/tools/converter/TextTransformWorkspace";
+import ColorConverterWorkspace from "@/components/tools/converter/ColorConverterWorkspace";
+import UnitConverterWorkspace from "@/components/tools/converter/UnitConverterWorkspace";
+import TimestampConverterWorkspace from "@/components/tools/converter/TimestampConverterWorkspace";
 import ToolHero from "@/components/tools/ToolHero";
 import ConverterHero from "@/components/tools/converter/ConverterHero";
 import HowToAccordion from "@/components/tools/HowToAccordion";
@@ -58,7 +62,18 @@ export default async function ToolPage({
   if (!found) notFound();
   const { tool, content } = found;
 
-  const supportedEngineKinds = ["image-convert", "image-to-ico", "image-to-300-dpi", "image-to-base64", "base64-to-image"];
+  const supportedEngineKinds = [
+    "image-convert",
+    "image-to-ico",
+    "image-to-300-dpi",
+    "image-to-base64",
+    "base64-to-image",
+    "base64-text",
+    "url-encode-decode",
+    "color-convert",
+    "unit-convert",
+    "timestamp-convert",
+  ];
   if (!supportedEngineKinds.includes(tool.engine.kind)) notFound();
 
   const relatedEntries = tool.related
@@ -196,6 +211,25 @@ export default async function ToolPage({
             )}
             {tool.engine.kind === "image-to-base64" && <Base64Workspace mode="encode" />}
             {tool.engine.kind === "base64-to-image" && <Base64Workspace mode="decode" />}
+            {tool.engine.kind === "base64-text" && (
+              <TextTransformWorkspace
+                kind="base64"
+                encodeLabel="Encode"
+                decodeLabel="Decode"
+                placeholder="Type or paste text to encode, or base64 to decode"
+              />
+            )}
+            {tool.engine.kind === "url-encode-decode" && (
+              <TextTransformWorkspace
+                kind="url"
+                encodeLabel="Encode"
+                decodeLabel="Decode"
+                placeholder="Type or paste text/a URL to encode, or a percent-encoded string to decode"
+              />
+            )}
+            {tool.engine.kind === "color-convert" && <ColorConverterWorkspace />}
+            {tool.engine.kind === "unit-convert" && <UnitConverterWorkspace />}
+            {tool.engine.kind === "timestamp-convert" && <TimestampConverterWorkspace />}
           </section>
         </div>
       </div>
