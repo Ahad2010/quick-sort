@@ -12,6 +12,11 @@ import svgToJpg from "./svg-to-jpg";
 import bmpToJpg from "./bmp-to-jpg";
 import avifToPng from "./avif-to-png";
 import avifToWebp from "./avif-to-webp";
+import gifToJpg from "./gif-to-jpg";
+import imageToIco from "./image-to-ico";
+import imageToBase64 from "./image-to-base64";
+import base64ToImage from "./base64-to-image";
+import convertImageTo300Dpi from "./convert-image-to-300-dpi";
 
 const CONTENT: Record<string, ToolContent> = {
   "jpg-to-png": jpgToPng,
@@ -27,6 +32,11 @@ const CONTENT: Record<string, ToolContent> = {
   "bmp-to-jpg": bmpToJpg,
   "avif-to-png": avifToPng,
   "avif-to-webp": avifToWebp,
+  "gif-to-jpg": gifToJpg,
+  "image-to-ico": imageToIco,
+  "image-to-base64": imageToBase64,
+  "base64-to-image": base64ToImage,
+  "convert-image-to-300-dpi": convertImageTo300Dpi,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];

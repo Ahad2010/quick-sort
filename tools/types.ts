@@ -23,6 +23,9 @@ export type ToolEngine =
   | { kind: "image-convert"; from: ImageFormat; to: ImageFormat }
   | { kind: "image-to-ico" }
   | { kind: "images-to-pdf" }
+  | { kind: "image-to-base64" }
+  | { kind: "base64-to-image" }
+  | { kind: "image-to-300-dpi" }
   | { kind: "none" };
 
 export type ToolRegistryEntry = {

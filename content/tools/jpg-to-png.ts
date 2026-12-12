@@ -39,13 +39,37 @@ const content: ToolContent = {
     {
       heading: "How this JPG to PNG converter works",
       paragraphs: [
-        "Placeholder guide text - this tool is next in line for the full content pass (docs/CONTENT-BLUEPRINT.md), after png-to-jpg is approved. Add your JPG files, select Convert, and your browser decodes and re-encodes each one as a PNG on your own device - nothing is uploaded.",
+        "Add your JPG files by dragging them into the drop zone, clicking to browse your device, or pasting straight from your clipboard with Ctrl+V - whichever is quickest at the time. Each file is checked against its real content, not just its name, before conversion starts, so a renamed file that isn't truly a JPG is caught early with a clear message instead of a confusing failure later. Once you select Convert, your browser decodes each JPG, draws it onto a canvas, and re-encodes it as a lossless PNG, entirely on your own device, with nothing uploaded at any point in the process.",
       ],
     },
     {
       heading: "Why convert JPG to PNG",
       paragraphs: [
-        "PNG is lossless, so once a JPG is converted, no further detail is lost on repeated edits or re-saves, and PNG supports transparency if you add it afterwards in an editor. This section will be expanded to the full 500-700 word guide in the next content batch.",
+        "PNG is lossless, so once a JPG is converted, no further detail is lost on repeated edits or re-saves - every pixel is stored exactly, instead of being approximated the way JPG's compression works. PNG also supports transparency, which JPG cannot store at all, so it's the better choice for logos, screenshots and graphics that need a see-through background added later in an editor.",
+      ],
+    },
+    {
+      heading: "What changes when a JPG becomes a PNG",
+      paragraphs: [
+        "A JPG's compression already discarded some fine detail the moment it was first saved, and converting to PNG cannot bring that detail back - it simply stops any further loss from happening on top of it. The resulting PNG file is usually larger than the original JPG, since lossless storage takes more space than JPG's lossy compression, which is expected and not a sign anything went wrong with the file or the conversion itself.",
+      ],
+    },
+    {
+      heading: "When PNG is the better format, and when JPG still wins",
+      paragraphs: [
+        "PNG suits screenshots, logos, line art and any image with flat colours or text, since lossless storage keeps sharp edges crisp instead of introducing the soft blur JPG compression can cause around fine lines. JPG remains the better choice for ordinary photos meant for sharing, since its smaller file size matters more there than pixel-perfect storage does. Converting a photo-heavy JPG to PNG mainly makes sense when a lossless archive copy, or added transparency, is actually needed for what comes next, rather than for everyday sharing.",
+      ],
+    },
+    {
+      heading: "A practical example",
+      paragraphs: [
+        "Say a screenshot was saved as a JPG by a tool that only offers that format, and it now needs to go into a document or presentation where soft, blurry edges around text would be distracting. Converting it to PNG here keeps every edge and letterform sharp, since PNG doesn't apply the same lossy compression that caused the blur in the first place, and the document reader never sees the softened text that the original JPG introduced into every screenshot it saved.",
+      ],
+    },
+    {
+      heading: "Common problems and fixes",
+      paragraphs: [
+        "If a file is rejected, the message above the drop zone explains why - usually that it isn't really a JPG, or that it's over the 50 MB limit for a single file. If the resulting PNG looks larger than expected, that's normal: PNG trades file size for keeping every pixel exactly as it was, unlike JPG's smaller, lossy files. Converting the same JPG twice always produces the same PNG, since nothing about the process depends on your device or browser beyond basic image decoding, which every modern browser handles identically.",
       ],
     },
   ],
@@ -53,27 +77,32 @@ const content: ToolContent = {
     {
       question: "Does converting a JPG to PNG lose quality?",
       answer:
-        "No. PNG is lossless, so the pixels from your JPG are kept exactly. The file size usually grows, since PNG doesn't compress photos as tightly as JPG.",
+        "No. PNG is lossless, so the pixels from your JPG are kept exactly as they were at the moment of conversion. The file size usually grows, since PNG doesn't compress photos as tightly as JPG does.",
     },
     {
       question: "Is my photo uploaded anywhere?",
       answer:
-        "No. The conversion happens on your own device, inside this browser tab. The file never leaves your computer.",
+        "No. The conversion happens on your own device, inside this browser tab, from start to finish. The file never leaves your computer at any point during or after the process.",
     },
     {
       question: "Can I convert more than 3 files at once?",
       answer:
-        "Not right now - batches are limited to 3 files so the page stays fast for everyone. Run the tool again for more files.",
+        "Not in a single batch - batches are limited to 3 files so the page stays fast and responsive for everyone. Run the tool again right after for any further files you need converted.",
     },
     {
       question: "Does the JPG get its lost detail back as a PNG?",
       answer:
-        "No. JPG already discarded some detail when it was first saved, and converting to PNG only locks in what's left - it keeps every pixel from here on, but can't restore what JPG removed earlier.",
+        "No. JPG already discarded some detail when it was first saved and compressed, and converting to PNG only locks in what's left from that point - it keeps every pixel going forward, but can't restore detail JPG removed earlier on.",
     },
     {
       question: "Are my images uploaded to a server?",
       answer:
-        "No. Every conversion happens inside your own browser tab, on your device. Your JPG files are never sent anywhere.",
+        "No. Every conversion happens inside your own browser tab, on your own device. Your JPG files are never sent anywhere else, before, during or after the conversion runs, and the tool keeps working even offline once loaded.",
+    },
+    {
+      question: "Why would I want a larger PNG instead of my smaller JPG?",
+      answer:
+        "Mainly for lossless quality or transparency - a PNG won't degrade further on repeated edits, and it can hold a see-through background, which JPG can never do regardless of how it's saved.",
     },
   ],
 };

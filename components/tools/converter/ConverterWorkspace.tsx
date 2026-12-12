@@ -355,12 +355,24 @@ export default function ConverterWorkspace({
   const useSvgCode = () => {
     const trimmed = svgCode.trim();
     if (!trimmed) return;
+
+    let svgSource = trimmed;
     if (!/<svg[\s>]/i.test(trimmed)) {
-      setSvgCodeError("That doesn't look like SVG code - it should contain an <svg> tag.");
-      return;
+      // Icon libraries are often copied as just the inner shapes (e.g. a bare
+      // <path>), without the <svg> wrapper. Wrap those so they still work,
+      // instead of rejecting code that is actually usable.
+      const looksLikeShapes = /<(path|circle|rect|ellipse|line|polyline|polygon|g|text)[\s/>]/i.test(trimmed);
+      if (!looksLikeShapes) {
+        setSvgCodeError(
+          "That doesn't look like SVG code - it should contain an <svg> tag, or at least a shape like <path>.",
+        );
+        return;
+      }
+      svgSource = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="512" height="512" color="#1F2427" fill="#1F2427" stroke="#1F2427">${trimmed}</svg>`;
     }
+
     setSvgCodeError(null);
-    const file = new File([trimmed], "pasted-image.svg", { type: "image/svg+xml" });
+    const file = new File([svgSource], "pasted-image.svg", { type: "image/svg+xml" });
     addFiles([file]);
     setSvgCode("");
   };
