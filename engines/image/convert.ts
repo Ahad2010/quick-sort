@@ -7,6 +7,7 @@ export const IMAGE_MIME_TYPES: Record<ImageFormat, string> = {
   avif: "image/avif",
   gif: "image/gif",
   bmp: "image/bmp",
+  svg: "image/svg+xml",
 };
 
 export const IMAGE_EXTENSIONS: Record<ImageFormat, string> = {
@@ -16,6 +17,7 @@ export const IMAGE_EXTENSIONS: Record<ImageFormat, string> = {
   avif: "avif",
   gif: "gif",
   bmp: "bmp",
+  svg: "svg",
 };
 
 const DEFAULT_QUALITY = 0.92;
@@ -85,6 +87,12 @@ export async function detectRealFormat(file: File): Promise<DetectedFormat | nul
   if (head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46) {
     return "pdf"; // %PDF
   }
+  // SVG is text, not a fixed magic number - look for the opening tag in the
+  // first chunk of the file instead (skips BOM/whitespace/XML declaration).
+  const textHead = await file.slice(0, 512).text();
+  if (/^\s*(<\?xml[^>]*>\s*)?(<!--[\s\S]*?-->\s*)*<svg[\s>]/i.test(textHead)) {
+    return "svg";
+  }
   if (
     head[0] === 0x52 &&
     head[1] === 0x49 &&
@@ -107,6 +115,23 @@ export async function detectRealFormat(file: File): Promise<DetectedFormat | nul
 
 export class ImageConversionError extends Error {}
 
+async function decodeSvg(file: File): Promise<ImageBitmap> {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = new Image();
+    await new Promise<void>((resolve, reject) => {
+      img.onload = () => resolve();
+      img.onerror = () => reject(new Error("svg decode failed"));
+      img.src = url;
+    });
+    const width = img.naturalWidth || 300;
+    const height = img.naturalHeight || 150;
+    return await createImageBitmap(img, { resizeWidth: width, resizeHeight: height });
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+}
+
 /**
  * Converts one image file to another raster format entirely in the browser:
  * decode -> draw on a canvas -> re-encode. No file data leaves the device.
@@ -116,9 +141,16 @@ export async function convertImage(
   toFormat: ImageFormat,
   quality: number = DEFAULT_QUALITY,
 ): Promise<Blob> {
+  const isSvg = file.type === "image/svg+xml" || file.name.toLowerCase().endsWith(".svg");
+
   let bitmap: ImageBitmap;
   try {
-    bitmap = await createImageBitmap(file);
+    // SVG is a vector format: `createImageBitmap(file)` can't rasterize it
+    // directly in every browser, so it is loaded as an <img> first (which
+    // never runs scripts inside the SVG) and then rasterized from there.
+    // An SVG with no width/height/viewBox falls back to the browser's own
+    // default size, same as it would render on a normal web page.
+    bitmap = isSvg ? await decodeSvg(file) : await createImageBitmap(file);
   } catch {
     throw new ImageConversionError(
       "This file could not be read as an image. It may be corrupted or in an unsupported format.",

@@ -34,21 +34,21 @@ leave header/footer for later).
 | 5 | WEBP to JPG | /webp-to-jpg/ | tested | group 1, full content blueprint applied |
 | 6 | PNG to WEBP | /png-to-webp/ | tested | group 1, full content blueprint applied |
 | 7 | WEBP to PNG | /webp-to-png/ | tested | group 1, full content blueprint applied |
-| 8 | SVG to PNG | /svg-to-png/ | planned | SVG isn't one of `engines/image/convert.ts`'s formats yet (decode-only, no fixed MIME/extension pair) - small engine addition needed |
-| 9 | SVG to JPG | /svg-to-jpg/ | planned | same as above |
+| 8 | SVG to PNG | /svg-to-png/ | tested | group 2 - added SVG decode support to the shared engine (rasterized via an `<img>` element, since `createImageBitmap(file)` can't read SVG directly in every browser); a "paste SVG code" box was also added for this tool, not just file upload |
+| 9 | SVG to JPG | /svg-to-jpg/ | tested | group 2, same SVG decode support and paste-code box as SVG to PNG |
 | 10 | HEIC to JPG | /heic-to-jpg/ | planned | needs `heic2any` (MIT) added as a dependency and tested for real - not done yet |
 | 11 | HEIC to PNG | /heic-to-png/ | planned | same as above |
-| 12 | BMP to JPG | /bmp-to-jpg/ | planned | BMP decode works via canvas; a few browsers are inconsistent reading BMP through `createImageBitmap` - needs a real test pass first |
+| 12 | BMP to JPG | /bmp-to-jpg/ | tested | group 2 - BMP decode confirmed working via `createImageBitmap(file)` directly, no engine change needed |
 | 13 | AVIF to JPG | /avif-to-jpg/ | tested | group 1, full content blueprint applied |
-| 14 | AVIF to PNG | /avif-to-png/ | planned | same engine path as AVIF to JPG, next easy batch |
-| 15 | JPG to AVIF | /jpg-to-avif/ | planned | **AVIF encoding is not supported by any browser's `canvas.toBlob`** - needs `@jsquash/avif` (Apache-2.0, WASM) added as a new dependency before this can really work; not built or published until that's in and tested |
-| 16 | PNG to AVIF | /png-to-avif/ | planned | same AVIF-encode blocker as above |
-| 17 | WEBP to AVIF | /webp-to-avif/ | planned | same AVIF-encode blocker as above |
-| 18 | AVIF to WEBP | /avif-to-webp/ | planned | decode-only, no blocker - next easy batch |
+| 14 | AVIF to PNG | /avif-to-png/ | tested | group 2, full content blueprint applied |
+| 15 | JPG to AVIF | /jpg-to-avif/ | skip (AVIF encode not supported) | confirmed via a real browser test: `canvas.toBlob(..., "image/avif")` silently falls back to PNG in Chromium - needs `@jsquash/avif` (Apache-2.0, WASM) added as a new dependency before this can really work; not built or published until that's in and tested |
+| 16 | PNG to AVIF | /png-to-avif/ | skip (AVIF encode not supported) | same AVIF-encode blocker as above |
+| 17 | WEBP to AVIF | /webp-to-avif/ | skip (AVIF encode not supported) | same AVIF-encode blocker as above |
+| 18 | AVIF to WEBP | /avif-to-webp/ | tested | group 2, full content blueprint applied |
 | 19 | GIF to PNG | /gif-to-png/ | tested | group 1, full content blueprint applied; only the first frame of an animated GIF converts (documented on the page) |
 | 20 | GIF to JPG | /gif-to-jpg/ | planned | same engine as GIF to PNG, next easy batch |
-| 21 | JPG to BMP | /jpg-to-bmp/ | planned | **no browser can encode BMP via `canvas.toBlob`** - needs a small hand-written BMP encoder (no new dependency, no license question) before this can work |
-| 22 | PNG to BMP | /png-to-bmp/ | planned | same BMP-encode blocker as above |
+| 21 | JPG to BMP | /jpg-to-bmp/ | skip (BMP encode not supported) | confirmed via a real browser test: `canvas.toBlob(..., "image/bmp")` silently falls back to PNG in Chromium - needs a small hand-written BMP encoder (no new dependency, no license question) before this can work |
+| 22 | PNG to BMP | /png-to-bmp/ | skip (BMP encode not supported) | same BMP-encode blocker as above |
 | 23 | Image to ICO | /image-to-ico/ | planned | renamed from the earlier "Favicon Generator" placeholder to match this list; engine kind `image-to-ico` exists in the registry but has no real engine code yet |
 | 24 | Image to Base64 | /image-to-base64/ | planned | no library needed (`FileReader.readAsDataURL`) - small, next easy batch |
 | 25 | Base64 to Image | /base64-to-image/ | planned | no library needed - next easy batch |
@@ -152,3 +152,23 @@ survive a break or a new session)
   owner's list) because it needs a generalised workspace (see its note
   above); will come back to it once the simple pairs are through. See
   `docs/TEST-REPORT.md` for the full test results for this group.
+- **Group 2 (2026-12-12):** svg-to-png, svg-to-jpg, bmp-to-jpg,
+  avif-to-png, avif-to-webp. Added SVG decode support to
+  `engines/image/convert.ts` (rasterized via an `<img>` element first,
+  since `createImageBitmap(file)` can't read SVG directly in some
+  browsers) plus an "SVG code" paste box on both SVG tools so an SVG can
+  be pasted as text, not only uploaded as a file. Confirmed by a real
+  browser test, not assumption, that `canvas.toBlob` cannot encode AVIF or
+  BMP in Chromium (both silently produce a PNG instead) - so JPG/PNG/WEBP
+  to AVIF and JPG/PNG to BMP stay marked "skip" and are not built, per the
+  rule not to fake a conversion. BMP *decode* works fine via
+  `createImageBitmap`, so BMP to JPG was built normally. The owner also
+  asked, mid-group, to rebuild the shared tool page and converter
+  workspace to match the structure of a reference site (Momentix) one-for-
+  one, in Quick Sort's own red/ink colours - this was done at the shared
+  `ConverterWorkspace` level (centred card, filled "Convert to" picker,
+  adaptive "Add more images" heading, Ctrl+V paste support, a centred
+  modal with a circular percentage ring while converting, and a per-file
+  row showing the size change, dimensions and its own Download button),
+  so it applies to every converter tool automatically, not just this
+  group's five. See `docs/TEST-REPORT.md` for this group's test results.
