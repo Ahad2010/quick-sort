@@ -26,6 +26,14 @@ export type ToolEngine =
   | { kind: "image-to-base64" }
   | { kind: "base64-to-image" }
   | { kind: "image-to-300-dpi" }
+  | { kind: "text-to-pdf" }
+  | { kind: "markdown-to-pdf" }
+  | { kind: "html-to-pdf" }
+  | { kind: "pdf-to-jpg" }
+  | { kind: "pdf-to-png" }
+  | { kind: "pdf-to-text" }
+  | { kind: "pdf-to-html" }
+  | { kind: "pdf-to-markdown" }
   | { kind: "base64-text" }
   | { kind: "url-encode-decode" }
   | { kind: "color-convert" }

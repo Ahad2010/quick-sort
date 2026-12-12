@@ -119,6 +119,18 @@ Download button. Since this lives in the one shared `ConverterWorkspace`
 component, it applies to every converter tool automatically - all 13
 published tools were re-tested against it, not just this group's 5.
 
+## Skipped tools (not published) and why
+
+- **HTML to PDF**: skipped per the owner's "frontend-only, reliable or
+  skip" rule. The only frontend-only way to render arbitrary HTML/CSS to a
+  PDF without a server is to rasterize the DOM (e.g. html2canvas) and embed
+  that as an image - which produces no selectable text and inconsistent
+  fidelity for anything beyond very simple markup, i.e. "poor quality" by
+  the owner's own test. Registry entry kept at `status: "planned"`
+  (`tools/registry.ts`, `html-to-pdf`) so it doesn't get a page, menu
+  entry, or sitemap listing; engine kind `"html-to-pdf"` exists in
+  `tools/types.ts` for later if a better frontend-only approach is found.
+
 ## Automated check summary
 
 - `pnpm run typecheck`: 0 errors

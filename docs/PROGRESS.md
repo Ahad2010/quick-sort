@@ -235,3 +235,30 @@ scanned PDFs have no selectable text) stated honestly on the page. Any
 planned tool that would be slow, unreliable, or poor quality purely in the
 browser gets skipped (not published) and logged with its reason in
 `docs/TEST-REPORT.md` instead of being built.
+
+- **PDF batch 1 (2026-12-12):** jpg-to-pdf, png-to-pdf, image-to-pdf,
+  text-to-pdf, markdown-to-pdf - 5 of the 11 PDF tools. Added
+  `engines/pdf/images-to-pdf.ts` (`imagesToPdf`: combines several images
+  into one multi-page PDF, one page per image sized to its own pixels -
+  kept the original single-image `imageToPdf` too, since
+  `ConverterWorkspace`'s generic "Convert to PDF" option on every
+  image-convert tool already used it per-item), `engines/pdf/text-to-pdf.ts`
+  (wraps plain text across US-Letter pages with a real embedded font - real
+  selectable text, not a rasterized image) and
+  `engines/pdf/markdown-to-pdf.ts` (a line-by-line structural reader -
+  headings bold/larger, list items bulleted, inline `**bold**`/`*italic*`/
+  `` `code` ``/links stripped to plain text - explicitly not a full
+  CommonMark renderer). New components: `ImagesToPdfWorkspace` (ordered
+  file list, up to `MAX_FILES_PER_BATCH`, one combined PDF out) and
+  `TextToPdfWorkspace` (paste or upload a .txt/.md file, shared by both
+  text-to-pdf and markdown-to-pdf). **Skipped html-to-pdf** - see
+  `docs/TEST-REPORT.md`, "Skipped tools", for why. Verified with real
+  files, not just "no crash": generated a 2-image PDF and confirmed with
+  an independent Python `pypdf` read that it has 2 pages, each page sized
+  to match its source image's pixels; generated a text PDF and confirmed
+  the extracted text matches what was typed across multiple pages;
+  generated a Markdown PDF and confirmed headings, a stripped `**bold**`,
+  and a bullet character all extract correctly. Typecheck/lint/unit tests
+  all green; build succeeded with 28 published tool pages. Next: the 6
+  pdf-to-X tools (JPG, PNG, Text, HTML, Markdown) and the remaining
+  non-PDF planned tools, in upcoming batches.
