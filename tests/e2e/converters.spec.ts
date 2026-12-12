@@ -26,6 +26,11 @@ const CASES = [
   { slug: "webp-to-png", input: "sample.webp", outputFormat: "png" },
   { slug: "gif-to-png", input: "sample.gif", outputFormat: "png" },
   { slug: "avif-to-jpg", input: "sample.avif", outputFormat: "jpeg" },
+  { slug: "svg-to-png", input: "sample.svg", outputFormat: "png" },
+  { slug: "svg-to-jpg", input: "sample.svg", outputFormat: "jpeg" },
+  { slug: "bmp-to-jpg", input: "sample.bmp", outputFormat: "jpeg" },
+  { slug: "avif-to-png", input: "sample.avif", outputFormat: "png" },
+  { slug: "avif-to-webp", input: "sample.avif", outputFormat: "webp" },
 ] as const;
 
 for (const { slug, input, outputFormat } of CASES) {
@@ -51,7 +56,7 @@ for (const { slug, input, outputFormat } of CASES) {
     const fileInput = page.locator('input[type="file"]');
     await fileInput.setInputFiles(path.join(FIXTURES, input));
 
-    const convertButton = page.getByRole("button", { name: /^Convert \d+ file/ });
+    const convertButton = page.getByRole("button", { name: /^Convert \d+ image/ });
     await expect(convertButton).toBeEnabled();
     await convertButton.click();
 
@@ -106,7 +111,7 @@ for (const { slug, input, outputFormat } of CASES) {
     const fileInput = page.locator('input[type="file"]');
     await fileInput.setInputFiles(path.join(FIXTURES, input));
 
-    const convertButton = page.getByRole("button", { name: /^Convert \d+ file/ });
+    const convertButton = page.getByRole("button", { name: /^Convert \d+ image/ });
     await expect(convertButton).toBeEnabled();
     await convertButton.click();
 
@@ -136,7 +141,7 @@ test("a batch of 3 files converts and the ZIP contains all 3, correctly named", 
     path.join(FIXTURES, "sample.png"),
   ]);
 
-  const convertButton = page.getByRole("button", { name: /^Convert 3 files/ });
+  const convertButton = page.getByRole("button", { name: /^Convert 3 images/ });
   await expect(convertButton).toBeEnabled();
   await convertButton.click();
 
@@ -171,7 +176,7 @@ test("a corrupted file (right extension, unreadable content) fails clearly and l
   await fileInput.setInputFiles(path.join(FIXTURES, "broken.jpg"));
 
   // Passes the extension/magic-byte check, so Convert is enabled...
-  const convertButton = page.getByRole("button", { name: /^Convert \d+ file/ });
+  const convertButton = page.getByRole("button", { name: /^Convert \d+ image/ });
   await expect(convertButton).toBeEnabled();
   await convertButton.click();
 
@@ -230,7 +235,7 @@ test("a large but valid file (close to 50 MB) still converts without freezing", 
     const fileInput = page.locator('input[type="file"]');
     await fileInput.setInputFiles(largePath);
 
-    const convertButton = page.getByRole("button", { name: /^Convert \d+ file/ });
+    const convertButton = page.getByRole("button", { name: /^Convert \d+ image/ });
     await expect(convertButton).toBeEnabled();
     await convertButton.click();
 

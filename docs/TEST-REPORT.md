@@ -1,8 +1,10 @@
-# Quick Sort - Test report (Phase 1A, group 1)
+# Quick Sort - Test report (Phase 1A, groups 1-2)
 
 Covers the tools tested so far: the 3 already-published tools
-(`jpg-to-png`, `png-to-jpg`, `jpg-to-webp`) plus Phase 1A group 1
-(`webp-to-jpg`, `png-to-webp`, `webp-to-png`, `gif-to-png`, `avif-to-jpg`).
+(`jpg-to-png`, `png-to-jpg`, `jpg-to-webp`), Phase 1A group 1
+(`webp-to-jpg`, `png-to-webp`, `webp-to-png`, `gif-to-png`, `avif-to-jpg`),
+and Phase 1A group 2 (`svg-to-png`, `svg-to-jpg`, `bmp-to-jpg`,
+`avif-to-png`, `avif-to-webp`).
 
 All automated checks below ran via Playwright (chromium, firefox, webkit)
 against the real static export (`pnpm run build` + `serve out`), with real
@@ -21,6 +23,11 @@ lint`, `pnpm test` (unit, Vitest).
 | webp-to-png | Passed | Real `sample.webp` upload, convert, sharp-verified real PNG 120x80; wrong-file-type rejection; 375px mobile; all 3 browsers | None | - |
 | gif-to-png | Passed | Real `sample.gif` upload, convert, sharp-verified real PNG 120x80; wrong-file-type rejection; 375px mobile; all 3 browsers | Only the first frame of an animated GIF is kept (by design - canvas can only draw one frame) | If you use an animated GIF, check that only the first frame appearing in the PNG is what you expect |
 | avif-to-jpg | Passed | Real `sample.avif` upload, convert, sharp-verified real JPEG 120x80 (no alpha); wrong-file-type rejection; 375px mobile; all 3 browsers | AVIF *decoding* depends on the visitor's own browser support (all modern desktop/mobile browsers support it, but very old browsers may not) | If you personally use an older browser, open an AVIF file on `/avif-to-jpg/` once to confirm it decodes for you |
+| svg-to-png | Passed | Real `sample.svg` upload, convert, sharp-verified real PNG 120x80; wrong-file-type rejection; 375px mobile; all 3 browsers; new "paste SVG code" box checked manually too | None | Try pasting an SVG you use often (especially one with no width/height set) and confirm it comes out the size you expect |
+| svg-to-jpg | Passed | Same as svg-to-png, real JPEG output (transparent areas filled white); all 3 browsers | None | Same SVG-sizing check as svg-to-png |
+| bmp-to-jpg | Passed | Real `sample.bmp` (hand-built 24-bit BMP) upload, convert, sharp-verified real JPEG 120x80; wrong-file-type rejection; 375px mobile; all 3 browsers | None | - |
+| avif-to-png | Passed | Real `sample.avif` upload, convert, sharp-verified real PNG 120x80; wrong-file-type rejection; 375px mobile; all 3 browsers | Same AVIF browser-support note as avif-to-jpg | Same as avif-to-jpg |
+| avif-to-webp | Passed (chromium, webkit) / Skipped (firefox) | Real `sample.avif` upload, convert, sharp-verified real WEBP 120x80; wrong-file-type rejection; 375px mobile | Firefox: same "Firefox + WEBP" download issue as jpg-to-webp/png-to-webp (output format is WEBP) | Please check a real WEBP download from this tool in Firefox too |
 
 Shared-engine tests (run once, since every tool above shares the same
 conversion code path - CLAUDE.md "reuses the shared engine ... never a
@@ -68,15 +75,39 @@ real Firefox browser (desktop, or Firefox on a phone) and confirm the
 Download button actually saves the file for you. If it doesn't, this is
 worth a closer look before Firefox users rely on these two tools.
 
+## Tools confirmed not possible yet (not built, not faked)
+
+Checked for real in a browser, not assumed: `canvas.toBlob` cannot encode
+AVIF or BMP in Chromium today - both silently come back as a PNG instead
+of the requested format. Per the rule not to publish a tool that doesn't
+really work, these stay unbuilt until a real encoder is added:
+
+- JPG to AVIF, PNG to AVIF, WEBP to AVIF - would need the `@jsquash/avif`
+  library (Apache-2.0, WASM), not yet added.
+- JPG to BMP, PNG to BMP - would need a small hand-written BMP encoder,
+  not yet built.
+
+## Shared workspace redesign
+
+The shared tool page and converter workspace were rebuilt this group to
+match a reference site's structure one-for-one, in Quick Sort's own
+colours: a centred card layout, a filled "Convert to" picker, an adaptive
+"Add more images" heading once files are present, Ctrl+V paste support,
+a centred modal with a circular percentage ring while converting, and a
+per-file row showing the size change, new dimensions and its own
+Download button. Since this lives in the one shared `ConverterWorkspace`
+component, it applies to every converter tool automatically - all 13
+published tools were re-tested against it, not just this group's 5.
+
 ## Automated check summary
 
 - `pnpm run typecheck`: 0 errors
-- `pnpm run lint`: 0 errors, 1 pre-existing harmless warning (an `<img>`
-  tag suggestion in the shared workspace, not a bug)
+- `pnpm run lint`: 0 errors
 - `pnpm test` (unit, Vitest): 17/17 passed
-- `pnpm run build`: succeeds, generates all 8 published tool pages
-- `pnpm run test:e2e` (Playwright, chromium + firefox + webkit): 82
-  passed, 2 skipped (the Firefox/WEBP case above), 0 failed
+- `pnpm run build`: succeeds, generates all 13 published tool pages
+- `pnpm run test:e2e` (Playwright, chromium + firefox + webkit): 126
+  passed, 3 skipped (the Firefox/WEBP case, now on 3 tools whose output
+  is WEBP), 0 failed
 
 ## What to check yourself overall
 
