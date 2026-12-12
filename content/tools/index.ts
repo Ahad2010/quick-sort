@@ -17,6 +17,11 @@ import imageToIco from "./image-to-ico";
 import imageToBase64 from "./image-to-base64";
 import base64ToImage from "./base64-to-image";
 import convertImageTo300Dpi from "./convert-image-to-300-dpi";
+import base64EncoderDecoder from "./base64-encoder-decoder";
+import urlEncoderDecoder from "./url-encoder-decoder";
+import colorConverter from "./color-converter";
+import unitConverter from "./unit-converter";
+import timestampConverter from "./timestamp-converter";
 
 const CONTENT: Record<string, ToolContent> = {
   "jpg-to-png": jpgToPng,
@@ -37,6 +42,11 @@ const CONTENT: Record<string, ToolContent> = {
   "image-to-base64": imageToBase64,
   "base64-to-image": base64ToImage,
   "convert-image-to-300-dpi": convertImageTo300Dpi,
+  "base64-encoder-decoder": base64EncoderDecoder,
+  "url-encoder-decoder": urlEncoderDecoder,
+  "color-converter": colorConverter,
+  "unit-converter": unitConverter,
+  "timestamp-converter": timestampConverter,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];

@@ -196,3 +196,42 @@ survive a break or a new session)
   Full e2e run before merge: 150 passed, 3 skipped (Firefox/WEBP), 0
   failed; typecheck/lint/unit all green; build succeeded with 18 published
   tool pages. See `docs/TEST-REPORT.md` for this group's test results.
+- **Group 4 (2026-12-12):** base64-encoder-decoder, url-encoder-decoder,
+  color-converter, unit-converter, timestamp-converter - the five planned
+  utility tools. Added text engines with no external library:
+  `engines/text/base64.ts`, `engines/text/url.ts` (wrap the browser's own
+  encode/decode functions with clear error messages), `engines/text/color.ts`
+  (hex/rgb()/hsl() parsing and conversion), `engines/text/unit.ts`
+  (length/weight via a common base unit, temperature via the standard
+  formulas), and `engines/text/timestamp.ts`. Added four new shared
+  components for the `text-workspace` template: `TextTransformWorkspace`
+  (generic encode/decode textarea, reused by both Base64 and URL tools),
+  `ColorConverterWorkspace`, `UnitConverterWorkspace`,
+  `TimestampConverterWorkspace`. **Found and fixed a real bug**: the
+  `[tool]/page.tsx` engine-kind allowlist used to gate which tools render
+  (vs. 404) was never updated for the 5 new engine kinds, so all 5 pages
+  built but rendered as 404 at runtime despite correct metadata - caught by
+  testing the actual rendered page in a browser, not just the build output
+  or a raw grep of the static HTML (which still showed old cached/partial
+  content and nearly masked the bug). Fixed by adding the 5 kinds to the
+  allowlist. Also moved `TextTransformWorkspace`'s Base64/URL transform
+  functions from props (a server-to-client function pass, which Next
+  rejects) to an internal `kind` lookup. Smoke-tested all 5 tools in a
+  real headless browser with real input (base64 round-trip, URL
+  percent-encoding, a color conversion, a unit conversion, a timestamp
+  parse) - all correct, zero console errors. This turn also added the
+  `ConverterHero` component (two format badges + arrow + highlighted H1),
+  restyled the converter dropzone to match a reference layout, reordered
+  mobile content so the drop zone is visible without scrolling, made the
+  quick-answer box more compact, and smoothed the loading percentage ring.
+  Now 23 published tool pages.
+
+**Owner decision (2026-12-12):** build only tools that run reliably on the
+frontend alone, with free (MIT/Apache-2.0/BSD/ISC) licensed libraries - no
+server, no paid API. PDF tools (JPG/PNG/Image/Text/Markdown/HTML to PDF, and
+PDF to JPG/PNG/Text/HTML/Markdown) are next, right after Group 4, and must
+all be finished and tested with real multi-page files, with limits (e.g.
+scanned PDFs have no selectable text) stated honestly on the page. Any
+planned tool that would be slow, unreliable, or poor quality purely in the
+browser gets skipped (not published) and logged with its reason in
+`docs/TEST-REPORT.md` instead of being built.
