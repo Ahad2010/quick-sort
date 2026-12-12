@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { ChevronDown, Search, Menu, X } from "lucide-react";
+import { ArrowRight, ChevronDown, Search, Menu, X } from "lucide-react";
 import { publishedTools, newFirst } from "@/tools/registry";
 import type { ToolCategory, ToolRegistryEntry } from "@/tools/types";
 import { toolIcon } from "@/components/tools/toolIcons";
@@ -412,9 +412,12 @@ export default function Header() {
           >
             <Link
               href="/tools/"
-              className="inline-flex h-11 items-center rounded-[12px] bg-primary px-5 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              className="inline-flex h-11 items-center gap-3 rounded-full bg-primary py-1.5 pl-5 pr-1.5 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
             >
               Explore now
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary">
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </span>
             </Link>
           </motion.span>
 
@@ -631,6 +634,17 @@ export default function Header() {
                   className="rounded-lg px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
                 >
                   Contact
+                </Link>
+
+                <Link
+                  href="/tools/"
+                  onClick={closeAll}
+                  className="mt-3 inline-flex h-11 items-center gap-3 self-start rounded-full bg-primary py-1.5 pl-5 pr-1.5 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                >
+                  Explore now
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-primary">
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </span>
                 </Link>
               </nav>
             </motion.aside>
