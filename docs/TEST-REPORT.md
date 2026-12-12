@@ -1,10 +1,12 @@
-# Quick Sort - Test report (Phase 1A, groups 1-2)
+# Quick Sort - Test report (Phase 1A, groups 1-3)
 
 Covers the tools tested so far: the 3 already-published tools
 (`jpg-to-png`, `png-to-jpg`, `jpg-to-webp`), Phase 1A group 1
 (`webp-to-jpg`, `png-to-webp`, `webp-to-png`, `gif-to-png`, `avif-to-jpg`),
-and Phase 1A group 2 (`svg-to-png`, `svg-to-jpg`, `bmp-to-jpg`,
-`avif-to-png`, `avif-to-webp`).
+Phase 1A group 2 (`svg-to-png`, `svg-to-jpg`, `bmp-to-jpg`,
+`avif-to-png`, `avif-to-webp`), and Phase 1A group 3 (`gif-to-jpg`,
+`image-to-ico`, `image-to-base64`, `base64-to-image`,
+`convert-image-to-300-dpi`).
 
 All automated checks below ran via Playwright (chromium, firefox, webkit)
 against the real static export (`pnpm run build` + `serve out`), with real
@@ -28,6 +30,11 @@ lint`, `pnpm test` (unit, Vitest).
 | bmp-to-jpg | Passed | Real `sample.bmp` (hand-built 24-bit BMP) upload, convert, sharp-verified real JPEG 120x80; wrong-file-type rejection; 375px mobile; all 3 browsers | None | - |
 | avif-to-png | Passed | Real `sample.avif` upload, convert, sharp-verified real PNG 120x80; wrong-file-type rejection; 375px mobile; all 3 browsers | Same AVIF browser-support note as avif-to-jpg | Same as avif-to-jpg |
 | avif-to-webp | Passed (chromium, webkit) / Skipped (firefox) | Real `sample.avif` upload, convert, sharp-verified real WEBP 120x80; wrong-file-type rejection; 375px mobile | Firefox: same "Firefox + WEBP" download issue as jpg-to-webp/png-to-webp (output format is WEBP) | Please check a real WEBP download from this tool in Firefox too |
+| gif-to-jpg | Passed | Real `sample.gif` upload, convert, sharp-verified real JPEG 120x80 (no alpha); wrong-file-type rejection; 375px mobile; all 3 browsers | Only the first frame of an animated GIF is kept (by design) | Same as gif-to-png, if you use an animated GIF |
+| image-to-ico | Passed | Real `sample.png` upload, convert to ICO, downloaded file parsed by hand (ICONDIR header + ICONDIRENTRY sizes) and confirmed to hold exactly 16/32/48px images | None | Open the downloaded `.ico` in a real OS icon viewer (Windows Explorer, or `file` on macOS/Linux) to double-check it looks right there too |
+| image-to-base64 | Passed | Real `sample.png` upload, confirmed the shown data URI starts with `data:image/png;base64,` and decodes back to byte-identical content | None | - |
+| base64-to-image | Passed | Pasted a real data URI, confirmed the downloaded file is byte-identical to the original image; also confirmed invalid base64 text shows a clear error instead of a blank result | None | - |
+| convert-image-to-300-dpi | Passed | Real `sample.png` upload, convert, confirmed with `sharp` that the output reports `density: 300` and that every pixel is byte-identical to the input (metadata-only change) | None | - |
 
 Shared-engine tests (run once, since every tool above shares the same
 conversion code path - CLAUDE.md "reuses the shared engine ... never a
@@ -49,6 +56,19 @@ download..." spun forever with no way out. This is now fixed: a failed
 batch goes back to the normal state with each file's own error message
 and a working Convert button again. Covered by an automated test now, so
 it will not silently come back.
+
+## A second real bug found and fixed (sideways scroll on mobile)
+
+Found while testing group 3 at 375px: every tool page with a comparison
+table (every tool so far) had 10px of sideways scroll on mobile - against
+the "no sideways scrolling" design rule. Root cause: the table's
+unwrapped content was letting a flexbox automatic-minimum-size quirk widen
+the whole guide-text column, even though the table itself already had
+`overflow-x-auto`. Fixed by setting the table to a fixed layout with a
+narrower label column, so it wraps instead of forcing the page wider.
+Confirmed fixed with a real browser check (`document.documentElement
+.scrollWidth` now equals `clientWidth` at 375px) and covered going
+forward by the existing 375px mobile test on every tool.
 
 ## Firefox + WEBP download (needs your own check)
 
@@ -104,9 +124,9 @@ published tools were re-tested against it, not just this group's 5.
 - `pnpm run typecheck`: 0 errors
 - `pnpm run lint`: 0 errors
 - `pnpm test` (unit, Vitest): 17/17 passed
-- `pnpm run build`: succeeds, generates all 13 published tool pages
-- `pnpm run test:e2e` (Playwright, chromium + firefox + webkit): 126
-  passed, 3 skipped (the Firefox/WEBP case, now on 3 tools whose output
+- `pnpm run build`: succeeds, generates all 18 published tool pages
+- `pnpm run test:e2e` (Playwright, chromium + firefox + webkit): 150
+  passed, 3 skipped (the Firefox/WEBP case, on 3 tools whose output
   is WEBP), 0 failed
 
 ## What to check yourself overall

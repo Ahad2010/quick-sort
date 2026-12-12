@@ -30,7 +30,7 @@ leave header/footer for later).
 | 1 | Image Converter | /image-converter/ | planned | needs a generalised workspace that accepts any image format as input (current `ConverterWorkspace` takes one fixed `from` format) - scheduled once the simple pairs are done |
 | 2 | JPG to PNG | /jpg-to-png/ | tested | full content blueprint applied; Playwright + sharp verified |
 | 3 | PNG to JPG | /png-to-jpg/ | tested | full content blueprint applied; Playwright + sharp verified |
-| 4 | JPG to WEBP | /jpg-to-webp/ | tested | Playwright + sharp verified; short placeholder guide text, full content pass pending |
+| 4 | JPG to WEBP | /jpg-to-webp/ | tested | full content blueprint applied (placeholder guide text replaced); Playwright + sharp verified |
 | 5 | WEBP to JPG | /webp-to-jpg/ | tested | group 1, full content blueprint applied |
 | 6 | PNG to WEBP | /png-to-webp/ | tested | group 1, full content blueprint applied |
 | 7 | WEBP to PNG | /webp-to-png/ | tested | group 1, full content blueprint applied |
@@ -46,13 +46,13 @@ leave header/footer for later).
 | 17 | WEBP to AVIF | /webp-to-avif/ | skip (AVIF encode not supported) | same AVIF-encode blocker as above |
 | 18 | AVIF to WEBP | /avif-to-webp/ | tested | group 2, full content blueprint applied |
 | 19 | GIF to PNG | /gif-to-png/ | tested | group 1, full content blueprint applied; only the first frame of an animated GIF converts (documented on the page) |
-| 20 | GIF to JPG | /gif-to-jpg/ | planned | same engine as GIF to PNG, next easy batch |
+| 20 | GIF to JPG | /gif-to-jpg/ | tested | group 3, full content blueprint applied; Playwright + sharp verified |
 | 21 | JPG to BMP | /jpg-to-bmp/ | skip (BMP encode not supported) | confirmed via a real browser test: `canvas.toBlob(..., "image/bmp")` silently falls back to PNG in Chromium - needs a small hand-written BMP encoder (no new dependency, no license question) before this can work |
 | 22 | PNG to BMP | /png-to-bmp/ | skip (BMP encode not supported) | same BMP-encode blocker as above |
-| 23 | Image to ICO | /image-to-ico/ | planned | renamed from the earlier "Favicon Generator" placeholder to match this list; engine kind `image-to-ico` exists in the registry but has no real engine code yet |
-| 24 | Image to Base64 | /image-to-base64/ | planned | no library needed (`FileReader.readAsDataURL`) - small, next easy batch |
-| 25 | Base64 to Image | /base64-to-image/ | planned | no library needed - next easy batch |
-| 26 | Convert to 300 DPI | /convert-image-to-300-dpi/ | planned | needs a small custom encoder that patches the JFIF/`pHYs` density field directly - not the shared canvas engine |
+| 23 | Image to ICO | /image-to-ico/ | tested | group 3, hand-written ICO encoder (16/32/48px, verified with PIL); full content blueprint applied |
+| 24 | Image to Base64 | /image-to-base64/ | tested | group 3, `FileReader.readAsDataURL`; full content blueprint applied |
+| 25 | Base64 to Image | /base64-to-image/ | tested | group 3, decodes data URI or raw base64; full content blueprint applied |
+| 26 | Convert to 300 DPI | /convert-image-to-300-dpi/ | tested | group 3, hand-written PNG `pHYs` chunk patch (verified with sharp, pixels byte-identical); full content blueprint applied |
 | 27 | HTML to Image | /html-to-image/ | planned | needs the `html-to-image` library (MIT) added as a dependency |
 | 28 | Image to Text (OCR) | /image-to-text/ | planned | heavy (`tesseract.js`); build last, per the owner's own instruction |
 
@@ -172,3 +172,27 @@ survive a break or a new session)
   row showing the size change, dimensions and its own Download button),
   so it applies to every converter tool automatically, not just this
   group's five. See `docs/TEST-REPORT.md` for this group's test results.
+- **Group 3 (2026-12-12):** gif-to-jpg, image-to-ico, image-to-base64,
+  base64-to-image, convert-image-to-300-dpi. Added two hand-written
+  encoders with no external library: `engines/image/to-ico.ts` (packs
+  16/32/48px PNGs into a real ICO container, verified against an
+  independent Python/PIL parser) and `engines/image/png-dpi.ts` (patches a
+  PNG's `pHYs` chunk to 300 DPI with its own CRC32 implementation, verified
+  with `sharp` that pixels stay byte-identical and only the density
+  metadata changes). Added two new shared components for the tools that
+  don't fit `ConverterWorkspace`'s "pick a target format" shape:
+  `SimpleImageToFileWorkspace` (one fixed output - ICO, 300 DPI PNG) and
+  `Base64Workspace` (encode/decode, text in and out, no canvas). Also
+  fixed a real, confirmed layout bug found while testing this group at
+  375px: the comparison table forced 10px of sideways scroll on every tool
+  page on mobile, caused by a flexbox automatic-minimum-size quirk letting
+  the table's unwrapped content widen its flex-column ancestor even
+  through an `overflow-x-auto` wrapper - fixed by setting the table to
+  `table-fixed` with a constrained label column, which also fixed it for
+  every other tool page sharing the same template, not just this group's
+  five. Replaced two placeholder guide sections left over from the first
+  3 pipeline-proof tools (jpg-to-png, jpg-to-webp) with the full content
+  blueprint, since they were spotted still showing "placeholder" text live.
+  Full e2e run before merge: 150 passed, 3 skipped (Firefox/WEBP), 0
+  failed; typecheck/lint/unit all green; build succeeded with 18 published
+  tool pages. See `docs/TEST-REPORT.md` for this group's test results.

@@ -1,17 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowRightLeft, Gauge, Layers, ShieldCheck, Smartphone } from "lucide-react";
 import { publishedTools, toolBySlug } from "@/tools/registry";
 import { toolContentBySlug } from "@/content/tools";
 import ConverterWorkspace from "@/components/tools/converter/ConverterWorkspace";
+import SimpleImageToFileWorkspace from "@/components/tools/converter/SimpleImageToFileWorkspace";
+import Base64Workspace from "@/components/tools/converter/Base64Workspace";
 import ToolHero from "@/components/tools/ToolHero";
-import TrustRow from "@/components/tools/TrustRow";
+import HowToAccordion from "@/components/tools/HowToAccordion";
 import FaqAccordion from "@/components/tools/FaqAccordion";
+import { toolIcon } from "@/components/tools/toolIcons";
 
 export const dynamicParams = false;
-
-const FEATURE_ICONS = [ShieldCheck, Layers, Gauge, Smartphone];
 
 export function generateStaticParams() {
   return publishedTools().map((tool) => ({ tool: tool.slug }));
@@ -57,12 +57,19 @@ export default async function ToolPage({
   if (!found) notFound();
   const { tool, content } = found;
 
-  if (tool.engine.kind !== "image-convert") notFound();
+  const supportedEngineKinds = ["image-convert", "image-to-ico", "image-to-300-dpi", "image-to-base64", "base64-to-image"];
+  if (!supportedEngineKinds.includes(tool.engine.kind)) notFound();
 
-  const relatedTools = tool.related
+  const relatedEntries = tool.related
     .map((relatedSlug) => toolBySlug(relatedSlug))
-    .filter((related): related is NonNullable<typeof related> => !!related && related.status === "published")
-    .map((related) => ({ slug: related.slug, name: related.name }));
+    .filter((related): related is NonNullable<typeof related> => !!related && related.status === "published");
+  const relatedTools = relatedEntries.map((related) => ({ slug: related.slug, name: related.name }));
+  const relatedCards = relatedEntries.map((related) => ({
+    slug: related.slug,
+    name: related.name,
+    icon: related.icon,
+    description: toolContentBySlug(related.slug)?.intro ?? "",
+  }));
 
   const jsonLd = [
     {
@@ -99,163 +106,160 @@ export default async function ToolPage({
   ];
 
   return (
-    <main className="mx-auto flex w-full max-w-[1320px] flex-1 flex-col gap-12 px-4 py-10 sm:px-6">
+    <main className="mx-auto flex w-full min-w-0 max-w-[1320px] flex-1 flex-col gap-12 px-4 py-10 sm:px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* "Tools" hub (/tools/) is its own later milestone (CLAUDE.md, Build
-          only tool pages for now), so it's plain text here, not a link, until
-          that page exists. */}
-      <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
-        <Link href="/" className="hover:text-primary">
-          Home
-        </Link>
-        <span className="mx-2">/</span>
-        <span>Tools</span>
-        <span className="mx-2">/</span>
-        <span className="text-ink">{content.h1}</span>
-      </nav>
+      <div className="flex flex-col items-center gap-4 text-center">
+        {/* "Tools" hub (/tools/) is its own later milestone (CLAUDE.md, Build
+            only tool pages for now), so it's plain text here, not a link,
+            until that page exists. */}
+        <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
+          <Link href="/" className="hover:text-primary">
+            Home
+          </Link>
+          <span className="mx-2">/</span>
+          <span>Tools</span>
+          <span className="mx-2">/</span>
+          <span className="text-ink">{content.h1}</span>
+        </nav>
 
-      <ToolHero h1={content.h1} intro={content.intro} />
+        <ToolHero h1={content.h1} intro={content.intro} />
 
-      <section
-        aria-label="Quick answer"
-        className="mx-auto max-w-2xl rounded-2xl border border-border-decorative bg-surface-raised p-5 text-center"
-      >
-        <p className="text-ink">{content.quickAnswer}</p>
-      </section>
+        <section
+          aria-label="Quick answer"
+          className="mx-auto max-w-2xl rounded-2xl border-l-4 border-primary bg-primary-soft/40 p-5 text-left"
+        >
+          <p className="text-ink">
+            <span className="font-heading font-bold">Quick answer: </span>
+            {content.quickAnswer}
+          </p>
+        </section>
+      </div>
 
       <section aria-label="Converter">
-        <ConverterWorkspace
-          from={tool.engine.from}
-          to={tool.engine.to}
-          relatedTools={relatedTools}
-        />
+        {tool.engine.kind === "image-convert" && (
+          <ConverterWorkspace
+            from={tool.engine.from}
+            to={tool.engine.to}
+            relatedTools={relatedTools}
+          />
+        )}
+        {tool.engine.kind === "image-to-ico" && (
+          <SimpleImageToFileWorkspace
+            kind="image-to-ico"
+            outputExtension="ico"
+            dropLabel="Drop your image here"
+            buttonLabel="Convert to ICO"
+            relatedTools={relatedTools}
+          />
+        )}
+        {tool.engine.kind === "image-to-300-dpi" && (
+          <SimpleImageToFileWorkspace
+            kind="image-to-300-dpi"
+            outputExtension="png"
+            dropLabel="Drop your image here"
+            buttonLabel="Set to 300 DPI"
+            relatedTools={relatedTools}
+          />
+        )}
+        {tool.engine.kind === "image-to-base64" && <Base64Workspace mode="encode" />}
+        {tool.engine.kind === "base64-to-image" && <Base64Workspace mode="decode" />}
       </section>
 
-      <TrustRow />
+      <HowToAccordion title={`How do you use the ${content.h1}?`} steps={content.howTo} />
 
-      <section>
-        <h2 className="text-center font-heading text-2xl font-bold text-ink">How to use it</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {content.howTo.map((step, index) => (
-            <div
-              key={step}
-              className="rounded-2xl border border-border-decorative bg-surface p-5"
-            >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
-                {index + 1}
-              </span>
-              <p className="mt-3 text-ink">{step}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-center font-heading text-2xl font-bold text-ink">Features</h2>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {content.features.map((feature, index) => {
-            const Icon = FEATURE_ICONS[index % FEATURE_ICONS.length];
-            return (
-              <div
-                key={feature}
-                className="flex items-start gap-3 rounded-2xl border border-border-decorative bg-surface p-5"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-category-image-tint text-category-image">
-                  <Icon className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <p className="text-ink">{feature}</p>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      <section>
-        <h2 className="font-heading text-xl font-bold text-ink">Limits</h2>
-        <ul className="mt-4 flex flex-col gap-2">
-          {content.limits.map((limit) => (
-            <li key={limit} className="text-text-muted">
-              - {limit}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      {content.comparisonTable && (
-        <section>
-          <h2 className="font-heading text-xl font-bold text-ink">
-            {content.comparisonTable.caption}
-          </h2>
-          <div className="mt-4 overflow-x-auto rounded-2xl border border-border-decorative">
-            <table className="w-full border-collapse text-left text-sm">
-              <thead>
-                <tr className="bg-surface-raised">
-                  {content.comparisonTable.columns.map((column) => (
-                    <th key={column} className="px-4 py-3 font-heading font-semibold text-ink">
-                      {column}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {content.comparisonTable.rows.map((row) => (
-                  <tr key={row.label} className="border-t border-border-decorative">
-                    <th scope="row" className="px-4 py-3 font-medium text-ink">
-                      {row.label}
-                    </th>
-                    {row.values.map((value, index) => (
-                      <td key={index} className="px-4 py-3 text-text-muted">
-                        {value}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-      )}
-
-      <section className="mx-auto flex max-w-3xl flex-col gap-8">
-        {content.guideSections.map((guideSection) => (
-          <div key={guideSection.heading}>
+      <section className="mx-auto flex max-w-3xl min-w-0 flex-col gap-8">
+        {content.guideSections.map((guideSection, index) => (
+          <div key={guideSection.heading} className="min-w-0">
             <h2 className="font-heading text-xl font-bold text-ink">{guideSection.heading}</h2>
             <div className="mt-3 flex flex-col gap-3 text-text-muted">
-              {guideSection.paragraphs.map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
+              {guideSection.paragraphs.map((paragraph, pIndex) => (
+                <p key={pIndex}>{paragraph}</p>
               ))}
             </div>
+
+            {index === 0 && content.comparisonTable && (
+              <div className="mt-6 overflow-x-auto rounded-2xl border border-border-decorative">
+                <table className="w-full table-fixed border-collapse text-left text-sm">
+                  <caption className="bg-primary-soft px-4 py-3 text-left font-heading font-semibold text-ink">
+                    {content.comparisonTable.caption}
+                  </caption>
+                  <colgroup>
+                    <col className="w-[28%]" />
+                  </colgroup>
+                  <thead>
+                    <tr className="bg-surface-raised">
+                      {content.comparisonTable.columns.map((column) => (
+                        <th key={column} className="break-words px-4 py-3 font-heading font-semibold text-ink">
+                          {column}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {content.comparisonTable.rows.map((row) => (
+                      <tr key={row.label} className="border-t border-border-decorative">
+                        <th scope="row" className="break-words px-4 py-3 font-medium text-ink">
+                          {row.label}
+                        </th>
+                        {row.values.map((value, vIndex) => (
+                          <td key={vIndex} className="break-words px-4 py-3 text-text-muted">
+                            {value}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         ))}
+
+        <div>
+          <h2 className="font-heading text-xl font-bold text-ink">Features and limits</h2>
+          <ul className="mt-3 flex flex-col gap-2 text-text-muted">
+            {[...content.features, ...content.limits].map((line) => (
+              <li key={line}>- {line}</li>
+            ))}
+          </ul>
+        </div>
       </section>
 
       <section>
-        <h2 className="text-center font-heading text-2xl font-bold text-ink">FAQ</h2>
+        <h2 className="text-center font-heading text-2xl font-bold text-ink">
+          Frequently Asked Questions (FAQs)
+        </h2>
         <div className="mx-auto mt-6 max-w-2xl">
           <FaqAccordion items={content.faq} />
         </div>
       </section>
 
-      {relatedTools.length > 0 && (
+      {relatedCards.length > 0 && (
         <section>
           <h2 className="font-heading text-xl font-bold text-ink">Related tools</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            {relatedTools.map((related) => (
-              <Link
-                key={related.slug}
-                href={`/${related.slug}/`}
-                className="flex items-center gap-3 rounded-2xl border border-border-decorative bg-surface p-4 transition-colors hover:border-primary"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-                  <ArrowRightLeft className="h-4 w-4" aria-hidden="true" />
-                </span>
-                <span className="font-medium text-ink">{related.name}</span>
-              </Link>
-            ))}
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {relatedCards.map((related) => {
+              const Icon = toolIcon(related.icon);
+              return (
+                <Link
+                  key={related.slug}
+                  href={`/${related.slug}/`}
+                  className="flex flex-col gap-3 rounded-2xl border border-border-decorative bg-surface p-4 transition-colors hover:border-primary"
+                >
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                    <Icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span>
+                    <span className="block font-heading font-semibold text-ink">{related.name}</span>
+                    <span className="mt-1 block text-sm text-text-muted">{related.description}</span>
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}

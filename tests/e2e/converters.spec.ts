@@ -31,6 +31,7 @@ const CASES = [
   { slug: "bmp-to-jpg", input: "sample.bmp", outputFormat: "jpeg" },
   { slug: "avif-to-png", input: "sample.avif", outputFormat: "png" },
   { slug: "avif-to-webp", input: "sample.avif", outputFormat: "webp" },
+  { slug: "gif-to-jpg", input: "sample.gif", outputFormat: "jpeg" },
 ] as const;
 
 for (const { slug, input, outputFormat } of CASES) {
@@ -245,4 +246,125 @@ test("a large but valid file (close to 50 MB) still converts without freezing", 
   } finally {
     fs.unlinkSync(largePath);
   }
+});
+
+// --- Group 3: non-"image-convert" engine kinds. Each uses its own shared
+// component (SimpleImageToFileWorkspace, Base64Workspace), so one real test
+// per tool here covers its actual output, not just "no crash". ---
+
+test("image-to-ico: produces a real, valid multi-size ICO file", async ({ page }) => {
+  const errors = watchForErrors(page);
+  await page.goto("/image-to-ico/");
+
+  const fileInput = page.locator('input[type="file"]');
+  await fileInput.setInputFiles(path.join(FIXTURES, "sample.png"));
+
+  const convertButton = page.getByRole("button", { name: /^Convert to ICO/ });
+  await expect(convertButton).toBeEnabled();
+  await convertButton.click();
+
+  const downloadLink = page.getByRole("link", { name: /^Download/ });
+  await expect(downloadLink).toBeVisible({ timeout: 15000 });
+
+  const [download] = await Promise.all([page.waitForEvent("download"), downloadLink.click()]);
+  const savePath = path.join(os.tmpdir(), `quicksort-e2e-ico-${Date.now()}.ico`);
+  await download.saveAs(savePath);
+
+  const buf = fs.readFileSync(savePath);
+  // ICONDIR header: reserved=0, type=1 (icon), count of images.
+  expect(buf.readUInt16LE(0)).toBe(0);
+  expect(buf.readUInt16LE(2)).toBe(1);
+  const imageCount = buf.readUInt16LE(4);
+  expect(imageCount).toBe(3);
+
+  const sizes: number[] = [];
+  for (let i = 0; i < imageCount; i++) {
+    const entryOffset = 6 + i * 16;
+    const width = buf[entryOffset] || 256;
+    sizes.push(width);
+  }
+  expect(sizes.sort((a, b) => a - b)).toEqual([16, 32, 48]);
+
+  expect(errors, `console/page errors:\n${errors.join("\n")}`).toEqual([]);
+  fs.unlinkSync(savePath);
+});
+
+test("convert-image-to-300-dpi: sets real 300 DPI metadata without changing pixels", async ({ page }) => {
+  const errors = watchForErrors(page);
+  await page.goto("/convert-image-to-300-dpi/");
+
+  const fileInput = page.locator('input[type="file"]');
+  await fileInput.setInputFiles(path.join(FIXTURES, "sample.png"));
+
+  const convertButton = page.getByRole("button", { name: /^Set to 300 DPI/ });
+  await expect(convertButton).toBeEnabled();
+  await convertButton.click();
+
+  const downloadLink = page.getByRole("link", { name: /^Download/ });
+  await expect(downloadLink).toBeVisible({ timeout: 15000 });
+
+  const [download] = await Promise.all([page.waitForEvent("download"), downloadLink.click()]);
+  const savePath = path.join(os.tmpdir(), `quicksort-e2e-300dpi-${Date.now()}.png`);
+  await download.saveAs(savePath);
+
+  const before = await sharp(path.join(FIXTURES, "sample.png")).raw().toBuffer();
+  const after = await sharp(savePath).raw().toBuffer();
+  const metadata = await sharp(savePath).metadata();
+
+  expect(metadata.density).toBe(300);
+  expect(after.equals(before)).toBe(true); // pixels untouched, only metadata changed
+
+  expect(errors, `console/page errors:\n${errors.join("\n")}`).toEqual([]);
+  fs.unlinkSync(savePath);
+});
+
+test("image-to-base64: encodes a real image to a correct, copyable data URI", async ({ page }) => {
+  const errors = watchForErrors(page);
+  await page.goto("/image-to-base64/");
+
+  const fileInput = page.locator('input[type="file"]');
+  await fileInput.setInputFiles(path.join(FIXTURES, "sample.png"));
+
+  const textarea = page.locator("textarea[readonly]");
+  await expect(textarea).toBeVisible({ timeout: 10000 });
+  const dataUri = await textarea.inputValue();
+  expect(dataUri).toMatch(/^data:image\/png;base64,/);
+
+  const base64Part = dataUri.split(",")[1];
+  const decoded = Buffer.from(base64Part, "base64");
+  const expected = fs.readFileSync(path.join(FIXTURES, "sample.png"));
+  expect(decoded.equals(expected)).toBe(true);
+
+  expect(errors, `console/page errors:\n${errors.join("\n")}`).toEqual([]);
+});
+
+test("base64-to-image: decodes a pasted data URI back into the original image", async ({ page }) => {
+  const errors = watchForErrors(page);
+  const original = fs.readFileSync(path.join(FIXTURES, "sample.png"));
+  const dataUri = `data:image/png;base64,${original.toString("base64")}`;
+
+  await page.goto("/base64-to-image/");
+  await page.locator("textarea").fill(dataUri);
+  await page.getByRole("button", { name: "Convert to image" }).click();
+
+  const downloadLink = page.getByRole("link", { name: /^Download/ });
+  await expect(downloadLink).toBeVisible({ timeout: 10000 });
+
+  const [download] = await Promise.all([page.waitForEvent("download"), downloadLink.click()]);
+  const savePath = path.join(os.tmpdir(), `quicksort-e2e-b64decode-${Date.now()}.png`);
+  await download.saveAs(savePath);
+
+  const decoded = fs.readFileSync(savePath);
+  expect(decoded.equals(original)).toBe(true);
+
+  expect(errors, `console/page errors:\n${errors.join("\n")}`).toEqual([]);
+  fs.unlinkSync(savePath);
+});
+
+test("base64-to-image: rejects invalid base64 text with a clear message", async ({ page }) => {
+  await page.goto("/base64-to-image/");
+  await page.locator("textarea").fill("not valid base64 at all!!! ###");
+  await page.getByRole("button", { name: "Convert to image" }).click();
+
+  await expect(page.getByText(/doesn't look like valid base64/i)).toBeVisible();
 });
