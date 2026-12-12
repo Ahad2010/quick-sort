@@ -10,6 +10,8 @@ import TextTransformWorkspace from "@/components/tools/converter/TextTransformWo
 import ColorConverterWorkspace from "@/components/tools/converter/ColorConverterWorkspace";
 import UnitConverterWorkspace from "@/components/tools/converter/UnitConverterWorkspace";
 import TimestampConverterWorkspace from "@/components/tools/converter/TimestampConverterWorkspace";
+import CaseConverterWorkspace from "@/components/tools/converter/CaseConverterWorkspace";
+import AnyImageConverterWorkspace from "@/components/tools/converter/AnyImageConverterWorkspace";
 import ImagesToPdfWorkspace from "@/components/tools/converter/ImagesToPdfWorkspace";
 import TextToPdfWorkspace from "@/components/tools/converter/TextToPdfWorkspace";
 import ToolHero from "@/components/tools/ToolHero";
@@ -103,6 +105,8 @@ export default async function ToolPage({
     "color-convert",
     "unit-convert",
     "timestamp-convert",
+    "case-convert",
+    "any-image-convert",
     "images-to-pdf",
     "text-to-pdf",
     "markdown-to-pdf",
@@ -223,6 +227,7 @@ export default async function ToolPage({
                 relatedTools={relatedTools}
               />
             )}
+            {tool.engine.kind === "any-image-convert" && <AnyImageConverterWorkspace relatedTools={relatedTools} />}
             {tool.engine.kind === "image-to-ico" && (
               <SimpleImageToFileWorkspace
                 kind="image-to-ico"
@@ -262,6 +267,7 @@ export default async function ToolPage({
             {tool.engine.kind === "color-convert" && <ColorConverterWorkspace />}
             {tool.engine.kind === "unit-convert" && <UnitConverterWorkspace />}
             {tool.engine.kind === "timestamp-convert" && <TimestampConverterWorkspace />}
+            {tool.engine.kind === "case-convert" && <CaseConverterWorkspace />}
             {tool.engine.kind === "images-to-pdf" && (
               <ImagesToPdfWorkspace
                 acceptHint={tool.slug === "jpg-to-pdf" ? "JPG" : tool.slug === "png-to-pdf" ? "PNG" : "image"}
