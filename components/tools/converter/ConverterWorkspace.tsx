@@ -191,6 +191,7 @@ export default function ConverterWorkspace({
     cancelRef.current = false;
     setPhase("processing");
     setProgress({ done: 0, total: toRun.length });
+    let succeeded = 0;
 
     for (const item of toRun) {
       if (cancelRef.current) break;
@@ -213,6 +214,7 @@ export default function ConverterWorkspace({
               : entry,
           ),
         );
+        succeeded += 1;
       } catch (err) {
         setItems((prev) =>
           prev.map((entry) =>
@@ -230,7 +232,11 @@ export default function ConverterWorkspace({
       }
     }
 
-    setPhase(cancelRef.current ? "idle" : "success");
+    // A batch that converted nothing (every file errored) is a failure, not a
+    // success - staying on "idle" keeps each file's own error message visible
+    // and brings the Convert button back, instead of showing a checkmark
+    // panel that would wait forever for a ZIP that will never have files in it.
+    setPhase(cancelRef.current || succeeded === 0 ? "idle" : "success");
   };
 
   const cancel = () => {

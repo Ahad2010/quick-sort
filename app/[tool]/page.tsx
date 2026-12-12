@@ -87,6 +87,15 @@ export default async function ToolPage({
       operatingSystem: "Any",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
     },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: content.faq.map((item) => ({
+        "@type": "Question",
+        name: item.question,
+        acceptedAnswer: { "@type": "Answer", text: item.answer },
+      })),
+    },
   ];
 
   return (
@@ -109,12 +118,14 @@ export default async function ToolPage({
         <span className="text-ink">{content.h1}</span>
       </nav>
 
-      <ToolHero
-        from={tool.engine.from}
-        to={tool.engine.to}
-        h1={content.h1}
-        intro={content.intro}
-      />
+      <ToolHero h1={content.h1} intro={content.intro} />
+
+      <section
+        aria-label="Quick answer"
+        className="mx-auto max-w-2xl rounded-2xl border border-border-decorative bg-surface-raised p-5 text-center"
+      >
+        <p className="text-ink">{content.quickAnswer}</p>
+      </section>
 
       <section aria-label="Converter">
         <ConverterWorkspace
@@ -208,6 +219,19 @@ export default async function ToolPage({
           </div>
         </section>
       )}
+
+      <section className="mx-auto flex max-w-3xl flex-col gap-8">
+        {content.guideSections.map((guideSection) => (
+          <div key={guideSection.heading}>
+            <h2 className="font-heading text-xl font-bold text-ink">{guideSection.heading}</h2>
+            <div className="mt-3 flex flex-col gap-3 text-text-muted">
+              {guideSection.paragraphs.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        ))}
+      </section>
 
       <section>
         <h2 className="text-center font-heading text-2xl font-bold text-ink">FAQ</h2>

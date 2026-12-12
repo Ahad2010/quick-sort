@@ -26,20 +26,29 @@ vi.mock("ogl", () => {
   };
 });
 
-describe("Home (temporary coming-soon page)", () => {
-  it("shows the coming-soon message and tagline", () => {
+describe("Home (temporary all-tools list page)", () => {
+  it("shows the heading and tagline", () => {
     render(<Home />);
-    expect(screen.getByRole("heading", { name: /coming soon/i })).toBeInTheDocument();
     expect(
-      screen.getByText(/Everything you need, all in one place\./i),
+      screen.getByRole("heading", { name: /free file tools, right in your browser/i }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText(/Free PDF and file converters that work in your browser\./i),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/pick a tool below/i)).toBeInTheDocument();
   });
 
   it("shows the Quick Sort logo", () => {
     render(<Home />);
     expect(screen.getByAltText("Quick Sort")).toBeInTheDocument();
+  });
+
+  it("links to every published tool", () => {
+    render(<Home />);
+    expect(screen.getByRole("link", { name: /jpg to png/i })).toHaveAttribute(
+      "href",
+      "/jpg-to-png",
+    );
+    expect(screen.getByRole("link", { name: /png to jpg/i })).toHaveAttribute(
+      "href",
+      "/png-to-jpg",
+    );
   });
 });

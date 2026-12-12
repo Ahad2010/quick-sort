@@ -8,11 +8,12 @@ const content: ToolContent = {
   h1: "JPG to WEBP Converter",
   intro:
     "Turn a JPG photo into a WEBP file for use on websites. Add up to 3 images, convert, and download.",
+  quickAnswer:
+    "Drop up to 3 JPG files into the box above, or choose them from your device, then select Convert. Your browser re-encodes each one as a WEBP file, ready to download right away. Nothing is uploaded, no account is needed, and each file can be up to 50 MB.",
   howTo: [
-    "Add up to 3 JPG images by dragging them in or choosing them from your device.",
-    "Check the file list - remove anything that doesn't belong.",
-    "Select Convert and wait a moment while your browser does the work.",
-    "Download the WEBP file, or all of them together as a ZIP.",
+    "Add up to 3 JPG images by dragging them into the box or choosing them from your device.",
+    "Select Convert and let your browser do the work - no file ever leaves your device.",
+    "Download the WEBP, or all of them together as a ZIP if you converted more than one.",
   ],
   features: [
     "Runs fully in your browser - your photos are never uploaded anywhere.",
@@ -34,6 +35,20 @@ const content: ToolContent = {
       { label: "Best for", values: ["Sharing anywhere, email, printing", "Websites and modern apps"] },
     ],
   },
+  guideSections: [
+    {
+      heading: "How this JPG to WEBP converter works",
+      paragraphs: [
+        "Placeholder guide text - this tool is next in line for the full content pass (docs/CONTENT-BLUEPRINT.md), after png-to-jpg is approved. Add your JPG files, select Convert, and your browser decodes and re-encodes each one as a WEBP on your own device - nothing is uploaded.",
+      ],
+    },
+    {
+      heading: "Why convert JPG to WEBP",
+      paragraphs: [
+        "WEBP is a newer format built for the web, and current browsers display it without any extra plugin. This section will be expanded to the full 500-700 word guide in the next content batch.",
+      ],
+    },
+  ],
   faq: [
     {
       question: "Why convert JPG to WEBP?",
@@ -49,6 +64,16 @@ const content: ToolContent = {
       question: "Is my photo uploaded anywhere?",
       answer:
         "No. The conversion happens on your own device, inside this browser tab. The file never leaves your computer.",
+    },
+    {
+      question: "Can I convert more than 3 files at once?",
+      answer:
+        "Yes, up to 3 files in one batch, each up to 50 MB. Convert them together and download a ZIP with all the WEBP files inside, or run the tool again for further files.",
+    },
+    {
+      question: "Are my images uploaded to a server?",
+      answer:
+        "No. Every conversion happens inside your own browser tab, on your device. Your JPG files are never sent anywhere.",
     },
   ],
 };

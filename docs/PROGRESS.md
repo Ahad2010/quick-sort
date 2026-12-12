@@ -2,142 +2,153 @@
 
 One line per tool. Status moves: planned -> in progress -> done -> tested
 (or problem, with a note, if it gets stuck). Keep this current so work can
-pick up again after a break or a usage limit. Order and batches follow
-CLAUDE.md, "Release 1 build order".
+pick up again after a break or a usage limit. Full list and phase order
+below are the owner's canonical list (given 2026-12-12), saved here and
+mirrored into `tools/registry.ts` (status: planned/published). Work
+proceeds in groups of 5, in phase order (CLAUDE.md, "Release 1 build
+order", as updated by the owner's instruction to build tools first and
+leave header/footer for later).
 
-## Project status (2026-12-12)
+## How to read this file
 
-**Done:**
-- `docs/PRD.md`, `docs/assets/logo.jpeg`, `docs/assets/design-system.jpeg`
-  reviewed. Conflicts resolved in favor of docs/PRD.md (light theme only,
-  red #D7262B / ink #1F2427 only, 57 launch pages not 27) - see
+- **tested**: built, and verified with a real sample file in a real
+  browser (upload -> convert -> download -> the downloaded file checked
+  for the correct format/size), per `docs/TEST-REPORT.md`.
+- **done**: built (registry + content + reuses the shared engine/workspace)
+  but not yet run through the full test pass below.
+- **planned**: not started - registry entry exists (`status: "planned"`),
+  no content file, no page.
+- **problem**: stuck - see the note for why, and the related entry in
   `docs/DECISIONS.md`.
-- `CLAUDE.md` written at the repo root (replaces the PRD's Codex/AGENTS.md
-  instructions for this project, since we build with Claude Code).
-- Hero layout references saved to `docs/assets/refs/` (Mindly, Synth Era,
-  a Dribbble grid) - layout and spacing ideas only, not colors/text/images.
-- React Bits "MicroSlats" component staged at
-  `docs/assets/refs/react-bits-microslats/` for the future home hero
-  background (not wired into the app yet). License exception recorded in
-  `docs/DECISIONS.md` and `CLAUDE.md`.
-- Next.js scaffold created (Next 16, TypeScript strict, Tailwind, ESLint,
-  App Router, static export) and its source files (`app/`, `public/`,
-  config files) moved into this repo. Local `pnpm install` was not finished
-  before we moved to Claude Code on the web (laptop storage), so
-  **`node_modules` and any lockfile are not present yet** - run
-  `pnpm install` first, on the web session.
-- Package manager is pnpm (not npm) - `package.json` has
-  `"packageManager": "pnpm@12.29.0"`.
+- **skip (reason)**: cannot be done honestly with a free, in-browser,
+  properly licensed library - not published, not faked. See the note.
 
-- `pnpm install` done, `pnpm build`/`pnpm dev` both verified. Design tokens,
-  fonts (Plus Jakarta Sans, Inter, JetBrains Mono), Vitest + Playwright
-  config are all in place.
-- `tools/registry.ts` and `tools/types.ts` written: the 40 Release 1 tools,
-  plus Momentix-sourced extras and the owner's fuller tool list (new
-  entries, all `status: "planned"` until built) - see `docs/DECISIONS.md`
-  for exactly what was added and why, and the feasibility notes (AVIF
-  encode, BMP encode, GIF input, 300 DPI, XML/YAML) for tools that need more
-  than the plain canvas engine before they can be built.
-- Shared image engine (`engines/image/convert.ts`): decode/draw/re-encode,
-  `outputFileName`, `validateImageFile`, `canEncodeTo` feature-detection.
-  `config/limits.ts` holds the shared file limits.
-- First 3 tools (JPG to PNG, PNG to JPG, JPG to WEBP): registry entries,
-  content files, the shared `ConverterWorkspace` component (animated drop
-  zone, thumbnails, blurred processing overlay, cancel, ZIP for multi-file
-  success, Start over, related tools), and the `app/[tool]/page.tsx`
-  dynamic route (metadata, canonical, JSON-LD) are all built. `pnpm build`
-  generates all 3 as static pages. Playwright e2e tests with real sample
-  files are the one remaining step before these move from "in progress" to
-  "tested" below.
-- Temporary home page: a "Coming soon" page using the MicroSlats hero
-  background (see `docs/DECISIONS.md`) is live at `/`. **This must be
-  replaced with the real home page before launch** - it has no header,
-  footer, tool grid or search, which the real home page needs per
-  docs/PRD.md.
-- Logo: `docs/assets/logo.jpeg` has a baked-in white background; a one-off
-  script (`scripts/process-logo.mjs`, uses `sharp`) produced a real
-  transparent `public/logo/logo.png` for use on cards/dark-enough surfaces.
-  Keep `sharp` as a devDependency - PRD's build-time OG image generation
-  will likely want it too.
-
-**Pending / not started yet (in this order, per CLAUDE.md):**
-- Playwright e2e tests (real sample files, real output checks) for the
-  first 3 tools, then lint + typecheck + unit tests + build + commit/push,
-  then stop for the owner's approval before the next batch (per CLAUDE.md,
-  Release 1 build order).
-- The rest of the 40 Release 1 tools, the Momentix extras, and the owner's
-  fuller-list additions - batches of 5, order in CLAUDE.md.
-- Header, mega menu, mobile drawer, footer, global search and the real home
-  page are explicitly **deferred** - not part of the current milestone.
-
-**Current instructions for the tool-building phase (from the owner, kept
-here so they survive a break or a new session; the full rules are in
-`CLAUDE.md`):**
-- Build only tool pages for now. No header, footer, mega menu or home page
-  yet.
-- Premium workspace flow on every tool page: animated drop zone, file
-  thumbnails, a blurred loading overlay while converting, a success check
-  mark, and a large Download button. Keep it smooth and lightweight (CSS
-  transitions by default, Motion only for these state changes, respect
-  prefers-reduced-motion).
-- Reuse shared components, workspace templates and per-type engines
-  (image, pdf, data, text). A new tool should only need its registry entry,
-  config, run logic and content file - no duplicated processing code.
-- Speed: heavy work in Web Workers, heavy libraries lazy-loaded only when
-  that tool needs them, free memory and object URLs after each job, support
-  cancel, keep first load small.
-- Quality: handle wrong, broken, empty and too-large files; tests with
-  sample files that check the real output; after each group, lint + type
-  check + tests + build must pass, then commit with git.
-- Build order: first 3 simple Canvas-based image tools (wait for approval),
-  then batches of 5 without stopping, in this order: remaining easy image
-  tools -> utility tools -> document/data tools -> PDF tools -> HEIC and
-  OCR last. Stop early only for an unfixable error, a license question, or
-  a decision only the owner can make.
+## Phase 1A: Image (28 tools)
 
 | # | Tool | URL | Status | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | JPG to PDF | /jpg-to-pdf/ | planned | |
-| 2 | PNG to PDF | /png-to-pdf/ | planned | |
-| 3 | Image to PDF (JPG, PNG, WEBP) | /image-to-pdf/ | planned | |
-| 4 | Text to PDF | /text-to-pdf/ | planned | |
-| 5 | Markdown to PDF | /markdown-to-pdf/ | planned | |
-| 6 | HTML to PDF (pasted code) | /html-to-pdf/ | planned | |
-| 7 | PDF to JPG | /pdf-to-jpg/ | planned | |
-| 8 | PDF to PNG | /pdf-to-png/ | planned | |
-| 9 | PDF to Text | /pdf-to-text/ | planned | |
-| 10 | PDF to HTML | /pdf-to-html/ | planned | |
-| 11 | PDF to Markdown | /pdf-to-markdown/ | planned | |
-| 12 | JPG to PNG | /jpg-to-png/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
-| 13 | PNG to JPG | /png-to-jpg/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
-| 14 | JPG to WEBP | /jpg-to-webp/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
-| 15 | WEBP to JPG | /webp-to-jpg/ | planned | |
-| 16 | PNG to WEBP | /png-to-webp/ | planned | |
-| 17 | WEBP to PNG | /webp-to-png/ | planned | |
-| 18 | SVG to PNG | /svg-to-png/ | planned | |
-| 19 | SVG to JPG | /svg-to-jpg/ | planned | |
-| 20 | HEIC to JPG | /heic-to-jpg/ | planned | build last, license/perf check first |
-| 21 | HEIC to PNG | /heic-to-png/ | planned | build last, license/perf check first |
-| 22 | BMP to JPG | /bmp-to-jpg/ | planned | |
-| 23 | AVIF to JPG | /avif-to-jpg/ | planned | test Safari |
-| 24 | Convert Image to 300 DPI | /convert-image-to-300-dpi/ | planned | |
-| 25 | HTML to Image (pasted code) | /html-to-image/ | planned | |
-| 26 | Image to Text (OCR) | /image-to-text/ | planned | build last, heavy (tesseract.js) |
-| 27 | CSV to Excel | /csv-to-excel/ | planned | |
-| 28 | Excel to CSV | /excel-to-csv/ | planned | |
-| 29 | JSON to CSV | /json-to-csv/ | planned | |
-| 30 | CSV to JSON | /csv-to-json/ | planned | |
-| 31 | Excel to JSON | /excel-to-json/ | planned | |
-| 32 | Markdown to HTML | /markdown-to-html/ | planned | |
-| 33 | TXT to HTML | /txt-to-html/ | planned | |
-| 34 | HTML to TXT | /html-to-txt/ | planned | |
-| 35 | Text to Word | /text-to-word/ | planned | |
-| 36 | Base64 Encoder/Decoder | /base64-encoder-decoder/ | planned | |
-| 37 | URL Encoder/Decoder | /url-encoder-decoder/ | planned | |
-| 38 | Color Converter | /color-converter/ | planned | |
-| 39 | Unit Converter | /unit-converter/ | planned | |
-| 40 | Timestamp Converter | /timestamp-converter/ | planned | |
+| 1 | Image Converter | /image-converter/ | planned | needs a generalised workspace that accepts any image format as input (current `ConverterWorkspace` takes one fixed `from` format) - scheduled once the simple pairs are done |
+| 2 | JPG to PNG | /jpg-to-png/ | tested | full content blueprint applied; Playwright + sharp verified |
+| 3 | PNG to JPG | /png-to-jpg/ | tested | full content blueprint applied; Playwright + sharp verified |
+| 4 | JPG to WEBP | /jpg-to-webp/ | tested | Playwright + sharp verified; short placeholder guide text, full content pass pending |
+| 5 | WEBP to JPG | /webp-to-jpg/ | tested | group 1, full content blueprint applied |
+| 6 | PNG to WEBP | /png-to-webp/ | tested | group 1, full content blueprint applied |
+| 7 | WEBP to PNG | /webp-to-png/ | tested | group 1, full content blueprint applied |
+| 8 | SVG to PNG | /svg-to-png/ | planned | SVG isn't one of `engines/image/convert.ts`'s formats yet (decode-only, no fixed MIME/extension pair) - small engine addition needed |
+| 9 | SVG to JPG | /svg-to-jpg/ | planned | same as above |
+| 10 | HEIC to JPG | /heic-to-jpg/ | planned | needs `heic2any` (MIT) added as a dependency and tested for real - not done yet |
+| 11 | HEIC to PNG | /heic-to-png/ | planned | same as above |
+| 12 | BMP to JPG | /bmp-to-jpg/ | planned | BMP decode works via canvas; a few browsers are inconsistent reading BMP through `createImageBitmap` - needs a real test pass first |
+| 13 | AVIF to JPG | /avif-to-jpg/ | tested | group 1, full content blueprint applied |
+| 14 | AVIF to PNG | /avif-to-png/ | planned | same engine path as AVIF to JPG, next easy batch |
+| 15 | JPG to AVIF | /jpg-to-avif/ | planned | **AVIF encoding is not supported by any browser's `canvas.toBlob`** - needs `@jsquash/avif` (Apache-2.0, WASM) added as a new dependency before this can really work; not built or published until that's in and tested |
+| 16 | PNG to AVIF | /png-to-avif/ | planned | same AVIF-encode blocker as above |
+| 17 | WEBP to AVIF | /webp-to-avif/ | planned | same AVIF-encode blocker as above |
+| 18 | AVIF to WEBP | /avif-to-webp/ | planned | decode-only, no blocker - next easy batch |
+| 19 | GIF to PNG | /gif-to-png/ | tested | group 1, full content blueprint applied; only the first frame of an animated GIF converts (documented on the page) |
+| 20 | GIF to JPG | /gif-to-jpg/ | planned | same engine as GIF to PNG, next easy batch |
+| 21 | JPG to BMP | /jpg-to-bmp/ | planned | **no browser can encode BMP via `canvas.toBlob`** - needs a small hand-written BMP encoder (no new dependency, no license question) before this can work |
+| 22 | PNG to BMP | /png-to-bmp/ | planned | same BMP-encode blocker as above |
+| 23 | Image to ICO | /image-to-ico/ | planned | renamed from the earlier "Favicon Generator" placeholder to match this list; engine kind `image-to-ico` exists in the registry but has no real engine code yet |
+| 24 | Image to Base64 | /image-to-base64/ | planned | no library needed (`FileReader.readAsDataURL`) - small, next easy batch |
+| 25 | Base64 to Image | /base64-to-image/ | planned | no library needed - next easy batch |
+| 26 | Convert to 300 DPI | /convert-image-to-300-dpi/ | planned | needs a small custom encoder that patches the JFIF/`pHYs` density field directly - not the shared canvas engine |
+| 27 | HTML to Image | /html-to-image/ | planned | needs the `html-to-image` library (MIT) added as a dependency |
+| 28 | Image to Text (OCR) | /image-to-text/ | planned | heavy (`tesseract.js`); build last, per the owner's own instruction |
 
-**Legend:** planned = not started. in progress = being built. done = built,
-not yet tested against the Definition of Done. tested = passes the
-Definition of Done in docs/PRD.md. problem = stuck, see note.
+## Phase 1B: PDF (11 tools)
+
+| # | Tool | URL | Status | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | JPG to PDF | /jpg-to-pdf/ | planned | `engines/pdf/images-to-pdf.ts` (pdf-lib) already exists and is reused by the converter workspace's "Convert to PDF" option - needs its own registry/content pass |
+| 2 | PNG to PDF | /png-to-pdf/ | planned | same engine as above |
+| 3 | Image to PDF | /image-to-pdf/ | planned | same engine, accepts any image format |
+| 4 | Text to PDF | /text-to-pdf/ | planned | pdf-lib or jsPDF, not yet added |
+| 5 | Markdown to PDF | /markdown-to-pdf/ | planned | needs `marked` (MIT) + jsPDF |
+| 6 | HTML to PDF | /html-to-pdf/ | planned | needs `html2pdf.js`, simple pasted HTML only |
+| 7 | PDF to JPG | /pdf-to-jpg/ | planned | needs `pdfjs-dist` wired into a render-to-canvas engine |
+| 8 | PDF to PNG | /pdf-to-png/ | planned | same engine as above |
+| 9 | PDF to Text | /pdf-to-text/ | planned | `pdfjs-dist` text extraction, text PDFs only |
+| 10 | PDF to HTML | /pdf-to-html/ | planned | `pdfjs-dist`, text only, no layout |
+| 11 | PDF to Markdown | /pdf-to-markdown/ | planned | `pdfjs-dist`, text only, no layout |
+
+## Phase 1C: Document and data (13 tools)
+
+| # | Tool | URL | Status | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | CSV to Excel | /csv-to-excel/ | planned | PapaParse + SheetJS, not yet added |
+| 2 | Excel to CSV | /excel-to-csv/ | planned | SheetJS |
+| 3 | JSON to CSV | /json-to-csv/ | planned | PapaParse |
+| 4 | CSV to JSON | /csv-to-json/ | planned | PapaParse |
+| 5 | Excel to JSON | /excel-to-json/ | planned | SheetJS |
+| 6 | Markdown to HTML | /markdown-to-html/ | planned | `marked` |
+| 7 | TXT to HTML | /txt-to-html/ | planned | plain TypeScript, no library |
+| 8 | HTML to TXT | /html-to-txt/ | planned | `DOMParser`, no library |
+| 9 | Text to Word | /text-to-word/ | planned | `docx` (MIT), makes a new .docx |
+| 10 | XML to JSON | /xml-to-json/ | planned | `fast-xml-parser` (MIT) or native `DOMParser` |
+| 11 | JSON to XML | /json-to-xml/ | planned | same as above |
+| 12 | YAML to JSON | /yaml-to-json/ | planned | `js-yaml` (MIT) |
+| 13 | JSON to YAML | /json-to-yaml/ | planned | `js-yaml` (MIT) |
+
+## Phase 1D: Utilities (6 tools)
+
+| # | Tool | URL | Status | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Base64 Encoder/Decoder | /base64-encoder-decoder/ | planned | native, no library |
+| 2 | URL Encoder/Decoder | /url-encoder-decoder/ | planned | native, no library |
+| 3 | Color Converter | /color-converter/ | planned | plain TypeScript |
+| 4 | Unit Converter | /unit-converter/ | planned | plain TypeScript |
+| 5 | Timestamp Converter | /timestamp-converter/ | planned | native Date API |
+| 6 | Case Converter | /case-converter/ | planned | plain TypeScript |
+
+## Phase 2 (reference only - do not build now)
+
+Kept here as the owner's full list, for registry/menu-hiding reference. Not
+in `tools/registry.ts` yet. Scope-locked out of this phase by CLAUDE.md.
+
+- **PDF:** Merge, Split, Organize, Remove Pages, Extract Pages, Rotate,
+  Crop, Page Numbers, Header and Footer, Watermark, Add Text and Shapes,
+  Annotate, Sign, Fill Forms, Create Forms, Create PDF, Extract Images,
+  Edit Metadata, Bookmarks, Bates Numbering, Flatten, Redact, Compress,
+  Protect and Unlock (known password), OCR PDF, Scan to PDF
+- **Image:** Crop, Resize, Rotate and Flip, Photo Editor, Add Text,
+  Filters, Compress, Border and Round Corners, Watermark, Transparent
+  Background, Color Picker, EXIF Viewer and Remover, Compare Slider,
+  Collage, Passport Photo
+- **Other:** Word Counter, Character Counter, JSON Formatter, Text Diff,
+  QR Generator, QR Reader, Barcode, Password, Hash, UUID, JWT, Regex Tester
+
+## Rules for this build phase (owner's instructions, kept here so they
+survive a break or a new session)
+
+- Work in groups of 5, in phase order (1A image first, then 1B PDF, 1C
+  document/data, 1D utilities). Reuse the shared engine, components and
+  page template - never duplicate processing code per tool.
+- Test each tool with a real file in a real browser before calling it
+  "tested": it must actually convert and the downloaded file must actually
+  be correct (checked with `sharp`/`pdf-lib`, not just "no crash").
+- Every page gets the full `docs/CONTENT-BLUEPRINT.md` structure, with
+  text unique to that page - never template-swapped.
+- Everything runs in the browser. Max 3 files, 50 MB each
+  (`config/limits.ts`).
+- Commit, push, and update this file after every group.
+- If a tool cannot work properly in the browser with a free, properly
+  licensed library, do not fake or publish it - mark it `planned` with a
+  clear note (see AVIF-encode, BMP-encode and SVG above) and move on to the
+  next tool, flagging it for an owner decision in `docs/DECISIONS.md`.
+- Don't stop between groups unless something fails.
+- Header, mega menu, mobile drawer, footer, global search and the real
+  home page are **left for later**, per the owner's instruction to build
+  tools first (2026-12-12) - the header/footer built earlier this session
+  stay as they are for now, not extended further until that's revisited.
+
+## Group log
+
+- **Group 1 (2026-12-12):** webp-to-jpg, png-to-webp, webp-to-png,
+  gif-to-png, avif-to-jpg. All 5 use existing `ImageFormat` values already
+  in `engines/image/convert.ts`, so no engine changes were needed beyond
+  the already-existing shared code - only registry status, content files,
+  and tests were added. Skipped ahead of "Image Converter" (item 1 on the
+  owner's list) because it needs a generalised workspace (see its note
+  above); will come back to it once the simple pairs are through. See
+  `docs/TEST-REPORT.md` for the full test results for this group.
