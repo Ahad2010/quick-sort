@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
 import { toolIcon } from "./toolIcons";
+import NewBadge from "./NewBadge";
 
 export type DirectoryTool = {
   slug: string;
   name: string;
   icon: string;
   description: string;
+  isNew?: boolean;
 };
 
 export type DirectoryGroup = {
@@ -94,7 +96,10 @@ export default function ToolsDirectory({ groups }: { groups: DirectoryGroup[] })
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span>
-                    <span className="block font-heading font-semibold text-ink">{tool.name}</span>
+                    <span className="flex items-center gap-1.5">
+                      <span className="font-heading font-semibold text-ink">{tool.name}</span>
+                      {tool.isNew && <NewBadge />}
+                    </span>
                     {tool.description && (
                       <span className="mt-1 block text-sm text-text-muted">{tool.description}</span>
                     )}

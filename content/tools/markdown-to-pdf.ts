@@ -20,6 +20,7 @@ const content: ToolContent = {
     "Headings (# through ######) render larger and bold, in a visible hierarchy.",
     "List items (- * +) render as bullet points.",
     "Produces a real, selectable-text PDF, not an image of your document.",
+    "Optional color panel: set the body text, main heading, other heading, and page background colors before converting.",
   ],
   limits: [
     "This is a structural reader, not a full CommonMark renderer - tables, nested lists, code blocks, and images aren't laid out specially.",

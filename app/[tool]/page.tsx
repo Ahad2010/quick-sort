@@ -17,8 +17,36 @@ import ConverterHero from "@/components/tools/converter/ConverterHero";
 import HowToAccordion from "@/components/tools/HowToAccordion";
 import FaqAccordion from "@/components/tools/FaqAccordion";
 import { toolIcon } from "@/components/tools/toolIcons";
+import type { ToolRegistryEntry } from "@/tools/types";
 
 export const dynamicParams = false;
+
+const CATEGORY_GLOW: Record<ToolRegistryEntry["category"], string> = {
+  image: "bg-category-image-tint",
+  pdf: "bg-category-pdf-tint",
+  document: "bg-category-document-tint",
+  utilities: "bg-category-utilities-tint",
+};
+
+/**
+ * The "from" and "to" format labels for a tool's hero badge pair, or null
+ * for a tool that isn't really a single-format conversion (e.g. setting a
+ * DPI value). Every format-conversion tool gets the same two-badge hero as
+ * the image converters, not just "image-convert" ones.
+ */
+function getFormatPair(tool: ToolRegistryEntry): { from: string; to: string } | null {
+  if (tool.engine.kind === "image-convert") return { from: tool.engine.from, to: tool.engine.to };
+  if (tool.engine.kind === "images-to-pdf") {
+    const from = tool.slug === "jpg-to-pdf" ? "jpg" : tool.slug === "png-to-pdf" ? "png" : "img";
+    return { from, to: "pdf" };
+  }
+  if (tool.engine.kind === "text-to-pdf") return { from: "txt", to: "pdf" };
+  if (tool.engine.kind === "markdown-to-pdf") return { from: "md", to: "pdf" };
+  if (tool.engine.kind === "image-to-ico") return { from: "img", to: "ico" };
+  if (tool.engine.kind === "image-to-base64") return { from: "img", to: "b64" };
+  if (tool.engine.kind === "base64-to-image") return { from: "b64", to: "img" };
+  return null;
+}
 
 export function generateStaticParams() {
   return publishedTools().map((tool) => ({ tool: tool.slug }));
@@ -126,6 +154,8 @@ export default async function ToolPage({
     },
   ];
 
+  const formatPair = getFormatPair(tool);
+
   return (
     <main className="mx-auto flex w-full min-w-0 max-w-[1320px] flex-1 flex-col gap-12 px-4 py-10 sm:px-6">
       <script
@@ -134,15 +164,15 @@ export default async function ToolPage({
       />
 
       <div className="relative isolate overflow-hidden">
-        {tool.engine.kind === "image-convert" && (
+        {formatPair && (
           <>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -left-24 -top-16 -z-10 h-64 w-64 rounded-full bg-category-image-tint blur-3xl"
+              className={`pointer-events-none absolute -left-24 -top-16 -z-10 h-64 w-64 rounded-full blur-3xl ${CATEGORY_GLOW[tool.category]}`}
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -right-20 top-24 -z-10 h-56 w-56 rounded-full bg-category-image-tint blur-3xl"
+              className={`pointer-events-none absolute -right-20 top-24 -z-10 h-56 w-56 rounded-full blur-3xl ${CATEGORY_GLOW[tool.category]}`}
             />
           </>
         )}
@@ -157,18 +187,15 @@ export default async function ToolPage({
                 Home
               </Link>
               <span className="mx-2">/</span>
-              <span>Tools</span>
+              <Link href="/tools/" className="hover:text-primary">
+                Tools
+              </Link>
               <span className="mx-2">/</span>
               <span className="text-ink">{content.h1}</span>
             </nav>
 
-            {tool.engine.kind === "image-convert" ? (
-              <ConverterHero
-                from={tool.engine.from}
-                to={tool.engine.to}
-                h1={content.h1}
-                intro={content.intro}
-              />
+            {formatPair ? (
+              <ConverterHero from={formatPair.from} to={formatPair.to} h1={content.h1} intro={content.intro} />
             ) : (
               <ToolHero h1={content.h1} intro={content.intro} />
             )}

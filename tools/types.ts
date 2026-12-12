@@ -54,4 +54,6 @@ export type ToolRegistryEntry = {
   engine: ToolEngine;
   next: string[];
   related: string[];
+  /** Shows a small "New" badge and sorts the tool first in menus/listings. */
+  isNew?: boolean;
 };
