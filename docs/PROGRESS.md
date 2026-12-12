@@ -262,3 +262,34 @@ browser gets skipped (not published) and logged with its reason in
   all green; build succeeded with 28 published tool pages. Next: the 6
   pdf-to-X tools (JPG, PNG, Text, HTML, Markdown) and the remaining
   non-PDF planned tools, in upcoming batches.
+
+- **Header/footer/legal pages (2026-12-12, owner-requested, overrides the
+  "build header/footer later" milestone rule for now):** Rebuilt the
+  wordmark as `components/layout/Logo.tsx` - the real ribbon/arrow icon
+  cropped once from `docs/assets/logo.jpeg` into `public/logo/icon.png`
+  (not redrawn), next to real "Quick"/"Sort" text in ink/primary, matching
+  the source image's own two-tone colouring exactly. Added a "Home" link
+  and About/Contact links to the header nav (desktop and mobile drawer),
+  and an open/close rotate animation on the hamburger icon.
+  **Found and fixed a real layout bug**, caught only by screenshotting the
+  actual open drawer, not by reading the code: the header's `backdrop-blur`
+  (a CSS filter) was making its `fixed` descendants (the drawer backdrop
+  and the drawer itself) positioned relative to the *header's own box*
+  instead of the viewport, so the dimmed backdrop only covered a small
+  area near the header instead of the whole page. Fixed by moving the
+  backdrop/drawer to be siblings of `<header>` instead of children.
+  Rebuilt `Footer.tsx` into a full, multi-column, mobile-responsive footer:
+  logo, tagline, contact email, one column per tool category (from the
+  registry, so it only ever lists published tools), a Company column, and
+  a legal-links bar. Added `/about/`, `/contact/` (a working mailto-based
+  form - Phase 1 has no backend, so it opens the visitor's own email app
+  pre-filled rather than submitting anywhere; a real inbox form via Resend
+  is planned for launch, see docs/DECISIONS.md), `/privacy-policy/`,
+  `/terms/`, `/cookie-policy/`, and `/disclaimer/` pages (the legal pages
+  needed for Google AdSense review), via a shared `LegalPage` layout.
+  Privacy Policy covers UK/EU GDPR and US (CCPA) rights and AdSense/cookie
+  disclosure, since the owner asked for both UK and US coverage. Author
+  and Blog pages explicitly skipped for now (owner's instruction - future
+  use). Verified: all 6 new pages return 200 and build; typecheck/lint/
+  unit tests green; real screenshots confirmed the logo, the fixed drawer,
+  and the full footer all render correctly on both mobile and desktop.

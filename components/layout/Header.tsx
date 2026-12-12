@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 import { publishedTools } from "@/tools/registry";
 import type { ToolCategory } from "@/tools/types";
+import Logo from "./Logo";
 
 const CATEGORY_LABELS: Record<ToolCategory, string> = {
   pdf: "PDF",
@@ -81,6 +81,7 @@ export default function Header() {
   };
 
   return (
+    <>
     <header
       ref={headerRef}
       className="sticky top-0 z-40 border-b border-border-decorative bg-surface/95 backdrop-blur"
@@ -91,17 +92,16 @@ export default function Header() {
           aria-label="Quick Sort - home"
           className="flex shrink-0 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         >
-          <Image
-            src="/logo/logo.png"
-            alt="Quick Sort"
-            width={1344}
-            height={756}
-            priority
-            className="h-9 w-auto sm:h-11"
-          />
+          <Logo />
         </Link>
 
         <nav aria-label="Main" className="hidden flex-1 items-center gap-2 lg:flex">
+          <Link
+            href="/"
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            Home
+          </Link>
           <div className="relative">
             <button
               type="button"
@@ -185,6 +185,19 @@ export default function Header() {
               )}
             </AnimatePresence>
           </div>
+
+          <Link
+            href="/about/"
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            About
+          </Link>
+          <Link
+            href="/contact/"
+            className="rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          >
+            Contact
+          </Link>
         </nav>
 
         <button
@@ -193,13 +206,43 @@ export default function Header() {
           aria-controls="mobile-drawer"
           aria-label={drawerOpen ? "Close menu" : "Open menu"}
           onClick={() => setDrawerOpen((v) => !v)}
-          className="flex h-11 w-11 items-center justify-center rounded-xl border border-border-decorative text-ink transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:hidden"
+          className="relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-xl border border-border-decorative text-ink transition-colors hover:border-primary hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus lg:hidden"
         >
-          {drawerOpen ? <X className="h-5 w-5" aria-hidden="true" /> : <Menu className="h-5 w-5" aria-hidden="true" />}
+          <AnimatePresence initial={false} mode="wait">
+            {drawerOpen ? (
+              <motion.span
+                key="close"
+                initial={{ rotate: -90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: 90, opacity: 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.18 }}
+                className="flex"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="open"
+                initial={{ rotate: 90, opacity: 0 }}
+                animate={{ rotate: 0, opacity: 1 }}
+                exit={{ rotate: -90, opacity: 0 }}
+                transition={{ duration: reducedMotion ? 0 : 0.18 }}
+                className="flex"
+              >
+                <Menu className="h-5 w-5" aria-hidden="true" />
+              </motion.span>
+            )}
+          </AnimatePresence>
         </button>
       </div>
+    </header>
 
-      {/* Mobile slide-in drawer, same grouped list as the desktop dropdown. */}
+      {/* Mobile slide-in drawer, same grouped list as the desktop dropdown. Rendered
+          outside <header> on purpose: header has backdrop-blur (a CSS filter), which
+          would make its "fixed" descendants fixed relative to the header's own box
+          instead of the viewport - a real bug this caused (backdrop only covering a
+          small area, caught by testing an actual screenshot rather than trusting the
+          z-index numbers alone). */}
       <AnimatePresence>
         {drawerOpen && (
           <>
@@ -210,7 +253,7 @@ export default function Header() {
               transition={{ duration: reducedMotion ? 0 : 0.15 }}
               onClick={closeAll}
               aria-hidden="true"
-              className="fixed inset-0 z-30 bg-ink/30 lg:hidden"
+              className="fixed inset-0 z-[60] bg-ink/30 lg:hidden"
             />
             <motion.aside
               id="mobile-drawer"
@@ -219,10 +262,10 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeInOut" }}
-              className="fixed inset-y-0 right-0 z-40 flex w-[85vw] max-w-sm flex-col gap-4 overflow-y-auto border-l border-border-decorative bg-surface p-5 lg:hidden"
+              className="fixed inset-y-0 right-0 z-[70] flex w-[85vw] max-w-sm flex-col gap-4 overflow-y-auto border-l border-border-decorative bg-surface p-5 lg:hidden"
             >
               <div className="flex items-center justify-between">
-                <Image src="/logo/logo.png" alt="Quick Sort" width={1344} height={756} className="h-8 w-auto" />
+                <Logo className="h-8 w-auto" />
                 <button
                   type="button"
                   aria-label="Close menu"
@@ -271,10 +314,22 @@ export default function Header() {
                   </div>
                 ))}
               </nav>
+
+              <div className="mt-auto flex flex-col gap-1 border-t border-border-decorative pt-4">
+                <Link href="/" onClick={closeAll} className="rounded-lg px-2 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-raised">
+                  Home
+                </Link>
+                <Link href="/about/" onClick={closeAll} className="rounded-lg px-2 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-raised">
+                  About
+                </Link>
+                <Link href="/contact/" onClick={closeAll} className="rounded-lg px-2 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface-raised">
+                  Contact
+                </Link>
+              </div>
             </motion.aside>
           </>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }
