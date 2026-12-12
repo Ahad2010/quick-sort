@@ -197,3 +197,26 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   "placeholder" in the file, FAQs expanded to 5) - not the full blueprint
   treatment. Waiting for the owner's OK on `png-to-jpg` before giving them
   the same full pass.
+- **2026-12-12** - Owner asked (mid-session) to build the header and footer
+  now, instead of waiting for their own later milestone as CLAUDE.md
+  originally said - explicit scope change, confirmed by the owner's
+  follow-up: "Header, menu, footer and the new page structure on
+  /png-to-jpg/ first... show screenshots and wait for OK", "Menu and
+  footer must link only to working tools."
+  Built `components/layout/Header.tsx` (sticky, logo + nav, 76px desktop /
+  64px mobile per CLAUDE.md, a Motion-animated mobile menu respecting
+  `useReducedMotion`) and `components/layout/Footer.tsx` (logo/tagline,
+  a "Tools" column, copyright line), wired into `app/layout.tsx`. Both
+  read `publishedTools()` from `tools/registry.ts` directly instead of a
+  hand-written link list, so the nav can never point at a tool that isn't
+  really published - it updates itself as tools go live. No mega menu,
+  category hubs, search or mobile drawer yet (those still don't exist as
+  pages), and no company/legal links (about/privacy/terms aren't built) -
+  a dead link would fail the "menu must link only to working tools" rule,
+  so they're left out rather than stubbed.
+  Verified: typecheck, lint, 16 unit tests, 6 Playwright e2e tests and the
+  static build all still pass with the new layout. Screenshots at 1440px
+  and 375px (including the mobile menu open and the footer) show no
+  sideways scroll and the existing /png-to-jpg/ content blueprint section
+  unaffected. Waiting for the owner's OK before starting the first batch
+  of 5 tools.
