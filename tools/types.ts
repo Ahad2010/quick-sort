@@ -1,0 +1,41 @@
+export type ToolCategory = "pdf" | "image" | "document" | "utilities";
+
+export type ToolStatus =
+  | "planned"
+  | "development"
+  | "testing"
+  | "published"
+  | "withdrawn";
+
+export type WorkspaceTemplate =
+  | "file-processing"
+  | "pdf-page-editor"
+  | "image-editor"
+  | "converter"
+  | "text-workspace"
+  | "generator"
+  | "advanced-workspace";
+
+export type ImageFormat = "jpg" | "png" | "webp" | "avif";
+
+/** What a tool's workspace actually does, so the page can pick the right engine and UI. */
+export type ToolEngine =
+  | { kind: "image-convert"; from: ImageFormat; to: ImageFormat }
+  | { kind: "image-to-ico" }
+  | { kind: "images-to-pdf" }
+  | { kind: "none" };
+
+export type ToolRegistryEntry = {
+  id: string;
+  slug: string;
+  name: string;
+  aliases: string[];
+  category: ToolCategory;
+  release: 1 | 2 | 3;
+  icon: string;
+  status: ToolStatus;
+  template: WorkspaceTemplate;
+  engine: ToolEngine;
+  next: string[];
+  related: string[];
+};

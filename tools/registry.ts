@@ -1,0 +1,121 @@
+import type { ToolRegistryEntry } from "./types";
+
+/**
+ * Single source of truth for every tool: routing, menus, search and the
+ * sitemap are all meant to read from here (see CLAUDE.md, Tool registry).
+ * No heavy processing libraries are imported in this file.
+ *
+ * Release 1 is the 40 converters from docs/PRD.md, plus 7 extra converters
+ * found while cataloguing github.com/Ahad2010/Momentix-Tool (see
+ * docs/DECISIONS.md, "Momentix converter catalogue"). Release 2 and 3 tools
+ * are intentionally left out of this file for now (CLAUDE.md only requires
+ * them as placeholders "where useful for routing/menu-hiding tests", and we
+ * have no header, menu or sitemap yet to test against).
+ */
+export const TOOLS: ToolRegistryEntry[] = [
+  // --- PDF (release 1) ---
+  { id: "jpg-to-pdf", slug: "jpg-to-pdf", name: "JPG to PDF", aliases: ["jpeg to pdf"], category: "pdf", release: 1, icon: "FileOutput", status: "planned", template: "converter", engine: { kind: "images-to-pdf" }, next: [], related: [] },
+  { id: "png-to-pdf", slug: "png-to-pdf", name: "PNG to PDF", aliases: [], category: "pdf", release: 1, icon: "FileOutput", status: "planned", template: "converter", engine: { kind: "images-to-pdf" }, next: [], related: [] },
+  { id: "image-to-pdf", slug: "image-to-pdf", name: "Image to PDF", aliases: ["photos to pdf", "pictures to pdf"], category: "pdf", release: 1, icon: "FileOutput", status: "planned", template: "converter", engine: { kind: "images-to-pdf" }, next: [], related: [] },
+  { id: "text-to-pdf", slug: "text-to-pdf", name: "Text to PDF", aliases: ["txt to pdf"], category: "pdf", release: 1, icon: "FileText", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "markdown-to-pdf", slug: "markdown-to-pdf", name: "Markdown to PDF", aliases: ["md to pdf"], category: "pdf", release: 1, icon: "FileText", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "html-to-pdf", slug: "html-to-pdf", name: "HTML to PDF", aliases: [], category: "pdf", release: 1, icon: "FileCode", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "pdf-to-jpg", slug: "pdf-to-jpg", name: "PDF to JPG", aliases: ["pdf to jpeg"], category: "pdf", release: 1, icon: "FileImage", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "pdf-to-png", slug: "pdf-to-png", name: "PDF to PNG", aliases: [], category: "pdf", release: 1, icon: "FileImage", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "pdf-to-text", slug: "pdf-to-text", name: "PDF to Text", aliases: ["pdf to txt"], category: "pdf", release: 1, icon: "FileText", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "pdf-to-html", slug: "pdf-to-html", name: "PDF to HTML", aliases: [], category: "pdf", release: 1, icon: "FileCode", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "pdf-to-markdown", slug: "pdf-to-markdown", name: "PDF to Markdown", aliases: ["pdf to md"], category: "pdf", release: 1, icon: "FileText", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+
+  // --- Image (release 1) ---
+  { id: "jpg-to-png", slug: "jpg-to-png", name: "JPG to PNG", aliases: ["jpeg to png"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "png" }, next: ["png-to-jpg", "jpg-to-webp"], related: ["png-to-jpg", "jpg-to-webp"] },
+  { id: "png-to-jpg", slug: "png-to-jpg", name: "PNG to JPG", aliases: ["png to jpeg"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "png", to: "jpg" }, next: ["jpg-to-png", "jpg-to-webp"], related: ["jpg-to-png", "jpg-to-webp"] },
+  { id: "jpg-to-webp", slug: "jpg-to-webp", name: "JPG to WEBP", aliases: ["jpeg to webp"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "webp" }, next: ["jpg-to-png", "png-to-jpg"], related: ["jpg-to-png", "png-to-jpg"] },
+  { id: "webp-to-jpg", slug: "webp-to-jpg", name: "WEBP to JPG", aliases: ["webp to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "jpg" }, next: [], related: [] },
+  { id: "png-to-webp", slug: "png-to-webp", name: "PNG to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "png", to: "webp" }, next: [], related: [] },
+  { id: "webp-to-png", slug: "webp-to-png", name: "WEBP to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "png" }, next: [], related: [] },
+  { id: "svg-to-png", slug: "svg-to-png", name: "SVG to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "svg-to-jpg", slug: "svg-to-jpg", name: "SVG to JPG", aliases: ["svg to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "heic-to-jpg", slug: "heic-to-jpg", name: "HEIC to JPG", aliases: ["heic to jpeg", "iphone photos to jpg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "heic-to-png", slug: "heic-to-png", name: "HEIC to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "bmp-to-jpg", slug: "bmp-to-jpg", name: "BMP to JPG", aliases: ["bmp to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "avif-to-jpg", slug: "avif-to-jpg", name: "AVIF to JPG", aliases: ["avif to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "avif", to: "jpg" }, next: [], related: [] },
+  { id: "convert-image-to-300-dpi", slug: "convert-image-to-300-dpi", name: "Convert Image to 300 DPI", aliases: ["image dpi converter"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "html-to-image", slug: "html-to-image", name: "HTML to Image", aliases: [], category: "image", release: 1, icon: "FileCode", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "image-to-text", slug: "image-to-text", name: "Image to Text (OCR)", aliases: ["ocr", "picture to text"], category: "image", release: 1, icon: "ScanText", status: "planned", template: "advanced-workspace", engine: { kind: "none" }, next: [], related: [] },
+
+  // --- Document and data (release 1) ---
+  { id: "csv-to-excel", slug: "csv-to-excel", name: "CSV to Excel", aliases: ["csv to xlsx"], category: "document", release: 1, icon: "Sheet", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "excel-to-csv", slug: "excel-to-csv", name: "Excel to CSV", aliases: ["xlsx to csv"], category: "document", release: 1, icon: "Sheet", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "json-to-csv", slug: "json-to-csv", name: "JSON to CSV", aliases: [], category: "document", release: 1, icon: "Braces", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "csv-to-json", slug: "csv-to-json", name: "CSV to JSON", aliases: [], category: "document", release: 1, icon: "Braces", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "excel-to-json", slug: "excel-to-json", name: "Excel to JSON", aliases: ["xlsx to json"], category: "document", release: 1, icon: "Braces", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "markdown-to-html", slug: "markdown-to-html", name: "Markdown to HTML", aliases: ["md to html"], category: "document", release: 1, icon: "FileCode", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "txt-to-html", slug: "txt-to-html", name: "TXT to HTML", aliases: ["text to html"], category: "document", release: 1, icon: "FileCode", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "html-to-txt", slug: "html-to-txt", name: "HTML to TXT", aliases: ["html to text"], category: "document", release: 1, icon: "FileText", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "text-to-word", slug: "text-to-word", name: "Text to Word", aliases: ["txt to docx", "text to docx"], category: "document", release: 1, icon: "FileText", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+
+  // --- Utilities (release 1) ---
+  { id: "base64-encoder-decoder", slug: "base64-encoder-decoder", name: "Base64 Encoder/Decoder", aliases: ["base64 converter"], category: "utilities", release: 1, icon: "Binary", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "url-encoder-decoder", slug: "url-encoder-decoder", name: "URL Encoder/Decoder", aliases: ["url encode", "percent encoding"], category: "utilities", release: 1, icon: "Link", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "color-converter", slug: "color-converter", name: "Color Converter", aliases: ["hex to rgb", "rgb to hex"], category: "utilities", release: 1, icon: "Palette", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "unit-converter", slug: "unit-converter", name: "Unit Converter", aliases: [], category: "utilities", release: 1, icon: "Ruler", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "timestamp-converter", slug: "timestamp-converter", name: "Timestamp Converter", aliases: ["unix timestamp converter"], category: "utilities", release: 1, icon: "Clock", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+
+  // --- Extra converters found in Momentix-Tool, not in the original 40
+  // (see docs/DECISIONS.md, "Momentix converter catalogue") ---
+  { id: "jpg-to-avif", slug: "jpg-to-avif", name: "JPG to AVIF", aliases: ["jpeg to avif"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "avif" }, next: [], related: [] },
+  { id: "png-to-avif", slug: "png-to-avif", name: "PNG to AVIF", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "png", to: "avif" }, next: [], related: [] },
+  { id: "avif-to-png", slug: "avif-to-png", name: "AVIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "avif", to: "png" }, next: [], related: [] },
+  { id: "webp-to-avif", slug: "webp-to-avif", name: "WEBP to AVIF", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "avif" }, next: [], related: [] },
+  { id: "avif-to-webp", slug: "avif-to-webp", name: "AVIF to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "avif", to: "webp" }, next: [], related: [] },
+  { id: "favicon-generator", slug: "favicon-generator", name: "Favicon Generator", aliases: ["favicon maker", "ico generator"], category: "image", release: 1, icon: "Sparkles", status: "planned", template: "converter", engine: { kind: "image-to-ico" }, next: [], related: [] },
+  { id: "case-converter", slug: "case-converter", name: "Case Converter", aliases: ["text case converter", "camelcase converter"], category: "utilities", release: 1, icon: "CaseSensitive", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+];
+
+export const toolBySlug = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
+
+export const publishedTools = () => TOOLS.filter((tool) => tool.status === "published");
+
+export const toolsInCategory = (category: ToolRegistryEntry["category"]) =>
+  publishedTools().filter((tool) => tool.category === category);
+
+function assertRegistryIsValid(tools: ToolRegistryEntry[]) {
+  const RESERVED_SLUGS = new Set([
+    "tools",
+    "guides",
+    "about",
+    "contact",
+    "privacy-policy",
+    "terms",
+    "disclaimer",
+    "cookie-policy",
+    "faq",
+  ]);
+  const seenSlugs = new Set<string>();
+  for (const tool of tools) {
+    if (seenSlugs.has(tool.slug)) {
+      throw new Error(`tools/registry.ts: duplicate slug "${tool.slug}"`);
+    }
+    seenSlugs.add(tool.slug);
+    if (RESERVED_SLUGS.has(tool.slug)) {
+      throw new Error(`tools/registry.ts: "${tool.slug}" is a reserved slug`);
+    }
+  }
+  for (const tool of tools) {
+    for (const relatedSlug of [...tool.next, ...tool.related]) {
+      const target = tools.find((candidate) => candidate.slug === relatedSlug);
+      if (!target) {
+        throw new Error(
+          `tools/registry.ts: "${tool.slug}" links to unknown slug "${relatedSlug}"`,
+        );
+      }
+      if (target.status !== "published") {
+        throw new Error(
+          `tools/registry.ts: "${tool.slug}" links to unpublished tool "${relatedSlug}"`,
+        );
+      }
+    }
+  }
+}
+
+assertRegistryIsValid(TOOLS);
