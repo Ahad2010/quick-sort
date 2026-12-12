@@ -43,6 +43,17 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "html-to-image", slug: "html-to-image", name: "HTML to Image", aliases: [], category: "image", release: 1, icon: "FileCode", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "image-to-text", slug: "image-to-text", name: "Image to Text (OCR)", aliases: ["ocr", "picture to text"], category: "image", release: 1, icon: "ScanText", status: "planned", template: "advanced-workspace", engine: { kind: "none" }, next: [], related: [] },
 
+  // --- Added from the owner's fuller tool list (2026-12-12): auto-detect
+  // image converter, GIF/BMP pairs, and Base64 <-> image. See
+  // docs/DECISIONS.md, "Owner's fuller tool list". ---
+  { id: "image-converter", slug: "image-converter", name: "Image Converter", aliases: ["universal image converter", "convert any image"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "gif-to-png", slug: "gif-to-png", name: "GIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "gif", to: "png" }, next: [], related: [] },
+  { id: "gif-to-jpg", slug: "gif-to-jpg", name: "GIF to JPG", aliases: ["gif to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "gif", to: "jpg" }, next: [], related: [] },
+  { id: "jpg-to-bmp", slug: "jpg-to-bmp", name: "JPG to BMP", aliases: ["jpeg to bmp"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "bmp" }, next: [], related: [] },
+  { id: "png-to-bmp", slug: "png-to-bmp", name: "PNG to BMP", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "png", to: "bmp" }, next: [], related: [] },
+  { id: "image-to-base64", slug: "image-to-base64", name: "Image to Base64", aliases: [], category: "image", release: 1, icon: "Binary", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+  { id: "base64-to-image", slug: "base64-to-image", name: "Base64 to Image", aliases: [], category: "image", release: 1, icon: "Binary", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+
   // --- Document and data (release 1) ---
   { id: "csv-to-excel", slug: "csv-to-excel", name: "CSV to Excel", aliases: ["csv to xlsx"], category: "document", release: 1, icon: "Sheet", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "excel-to-csv", slug: "excel-to-csv", name: "Excel to CSV", aliases: ["xlsx to csv"], category: "document", release: 1, icon: "Sheet", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
@@ -53,6 +64,13 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "txt-to-html", slug: "txt-to-html", name: "TXT to HTML", aliases: ["text to html"], category: "document", release: 1, icon: "FileCode", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
   { id: "html-to-txt", slug: "html-to-txt", name: "HTML to TXT", aliases: ["html to text"], category: "document", release: 1, icon: "FileText", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
   { id: "text-to-word", slug: "text-to-word", name: "Text to Word", aliases: ["txt to docx", "text to docx"], category: "document", release: 1, icon: "FileText", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
+
+  // --- Added from the owner's fuller tool list (2026-12-12): XML/YAML
+  // data converters. See docs/DECISIONS.md, "Owner's fuller tool list". ---
+  { id: "xml-to-json", slug: "xml-to-json", name: "XML to JSON", aliases: [], category: "document", release: 1, icon: "Braces", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "json-to-xml", slug: "json-to-xml", name: "JSON to XML", aliases: [], category: "document", release: 1, icon: "Braces", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "yaml-to-json", slug: "yaml-to-json", name: "YAML to JSON", aliases: [], category: "document", release: 1, icon: "Braces", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "json-to-yaml", slug: "json-to-yaml", name: "JSON to YAML", aliases: [], category: "document", release: 1, icon: "Braces", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
 
   // --- Utilities (release 1) ---
   { id: "base64-encoder-decoder", slug: "base64-encoder-decoder", name: "Base64 Encoder/Decoder", aliases: ["base64 converter"], category: "utilities", release: 1, icon: "Binary", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },

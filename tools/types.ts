@@ -16,7 +16,7 @@ export type WorkspaceTemplate =
   | "generator"
   | "advanced-workspace";
 
-export type ImageFormat = "jpg" | "png" | "webp" | "avif";
+export type ImageFormat = "jpg" | "png" | "webp" | "avif" | "gif" | "bmp";
 
 /** What a tool's workspace actually does, so the page can pick the right engine and UI. */
 export type ToolEngine =

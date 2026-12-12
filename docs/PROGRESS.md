@@ -29,18 +29,46 @@ CLAUDE.md, "Release 1 build order".
 - Package manager is pnpm (not npm) - `package.json` has
   `"packageManager": "pnpm@12.29.0"`.
 
+- `pnpm install` done, `pnpm build`/`pnpm dev` both verified. Design tokens,
+  fonts (Plus Jakarta Sans, Inter, JetBrains Mono), Vitest + Playwright
+  config are all in place.
+- `tools/registry.ts` and `tools/types.ts` written: the 40 Release 1 tools,
+  plus Momentix-sourced extras and the owner's fuller tool list (new
+  entries, all `status: "planned"` until built) - see `docs/DECISIONS.md`
+  for exactly what was added and why, and the feasibility notes (AVIF
+  encode, BMP encode, GIF input, 300 DPI, XML/YAML) for tools that need more
+  than the plain canvas engine before they can be built.
+- Shared image engine (`engines/image/convert.ts`): decode/draw/re-encode,
+  `outputFileName`, `validateImageFile`, `canEncodeTo` feature-detection.
+  `config/limits.ts` holds the shared file limits.
+- First 3 tools (JPG to PNG, PNG to JPG, JPG to WEBP): registry entries,
+  content files, the shared `ConverterWorkspace` component (animated drop
+  zone, thumbnails, blurred processing overlay, cancel, ZIP for multi-file
+  success, Start over, related tools), and the `app/[tool]/page.tsx`
+  dynamic route (metadata, canonical, JSON-LD) are all built. `pnpm build`
+  generates all 3 as static pages. Playwright e2e tests with real sample
+  files are the one remaining step before these move from "in progress" to
+  "tested" below.
+- Temporary home page: a "Coming soon" page using the MicroSlats hero
+  background (see `docs/DECISIONS.md`) is live at `/`. **This must be
+  replaced with the real home page before launch** - it has no header,
+  footer, tool grid or search, which the real home page needs per
+  docs/PRD.md.
+- Logo: `docs/assets/logo.jpeg` has a baked-in white background; a one-off
+  script (`scripts/process-logo.mjs`, uses `sharp`) produced a real
+  transparent `public/logo/logo.png` for use on cards/dark-enough surfaces.
+  Keep `sharp` as a devDependency - PRD's build-time OG image generation
+  will likely want it too.
+
 **Pending / not started yet (in this order, per CLAUDE.md):**
-- `pnpm install` and a first `pnpm build`/`pnpm dev` smoke test.
-- Design tokens as CSS variables, fonts (Plus Jakarta Sans, Inter, JetBrains
-  Mono) via `next/font`, Vitest and Playwright setup, CI.
-- `tools/registry.ts` with the 40 Release 1 tools (see table below) plus
-  Release 2/3 tools as status "planned" only.
-- Workspace templates and the shared engines (image, pdf, data, text).
-- The 40 Release 1 tool pages themselves (see **Current instructions**
-  below for the exact build rules), starting with 3 tools, then batches of
-  5 - tracked one by one in the table below.
-- Header, mega menu, mobile drawer, footer, global search and the home page
-  are explicitly **deferred** - not part of the current milestone.
+- Playwright e2e tests (real sample files, real output checks) for the
+  first 3 tools, then lint + typecheck + unit tests + build + commit/push,
+  then stop for the owner's approval before the next batch (per CLAUDE.md,
+  Release 1 build order).
+- The rest of the 40 Release 1 tools, the Momentix extras, and the owner's
+  fuller-list additions - batches of 5, order in CLAUDE.md.
+- Header, mega menu, mobile drawer, footer, global search and the real home
+  page are explicitly **deferred** - not part of the current milestone.
 
 **Current instructions for the tool-building phase (from the owner, kept
 here so they survive a break or a new session; the full rules are in
@@ -80,9 +108,9 @@ here so they survive a break or a new session; the full rules are in
 | 9 | PDF to Text | /pdf-to-text/ | planned | |
 | 10 | PDF to HTML | /pdf-to-html/ | planned | |
 | 11 | PDF to Markdown | /pdf-to-markdown/ | planned | |
-| 12 | JPG to PNG | /jpg-to-png/ | planned | candidate for the first 3 |
-| 13 | PNG to JPG | /png-to-jpg/ | planned | candidate for the first 3 |
-| 14 | JPG to WEBP | /jpg-to-webp/ | planned | candidate for the first 3 |
+| 12 | JPG to PNG | /jpg-to-png/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
+| 13 | PNG to JPG | /png-to-jpg/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
+| 14 | JPG to WEBP | /jpg-to-webp/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
 | 15 | WEBP to JPG | /webp-to-jpg/ | planned | |
 | 16 | PNG to WEBP | /png-to-webp/ | planned | |
 | 17 | WEBP to PNG | /webp-to-png/ | planned | |

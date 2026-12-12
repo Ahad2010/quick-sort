@@ -5,6 +5,8 @@ export const IMAGE_MIME_TYPES: Record<ImageFormat, string> = {
   png: "image/png",
   webp: "image/webp",
   avif: "image/avif",
+  gif: "image/gif",
+  bmp: "image/bmp",
 };
 
 export const IMAGE_EXTENSIONS: Record<ImageFormat, string> = {
@@ -12,9 +14,34 @@ export const IMAGE_EXTENSIONS: Record<ImageFormat, string> = {
   png: "png",
   webp: "webp",
   avif: "avif",
+  gif: "gif",
+  bmp: "bmp",
 };
 
 const DEFAULT_QUALITY = 0.92;
+
+/** Pure checks only (type, extension, size) - no decoding. */
+export function validateImageFile(
+  file: File,
+  from: ImageFormat,
+  maxBytes: number,
+): string | null {
+  if (file.size === 0) {
+    return "This file is empty.";
+  }
+  if (file.size > maxBytes) {
+    const maxMb = Math.round(maxBytes / (1024 * 1024));
+    return `This file is too large (max ${maxMb} MB).`;
+  }
+  const name = file.name.toLowerCase();
+  const matchesMime = file.type === IMAGE_MIME_TYPES[from];
+  const matchesExt =
+    name.endsWith(`.${IMAGE_EXTENSIONS[from]}`) || (from === "jpg" && name.endsWith(".jpeg"));
+  if (!matchesMime && !matchesExt) {
+    return `This isn't a ${from.toUpperCase()} file.`;
+  }
+  return null;
+}
 
 /** Same base name as the original file, with the new format's extension. */
 export function outputFileName(originalName: string, toFormat: ImageFormat): string {
@@ -37,6 +64,45 @@ export async function canEncodeTo(format: ImageFormat): Promise<boolean> {
     canvas.toBlob(resolve, IMAGE_MIME_TYPES[format]),
   );
   return !!blob && blob.type === IMAGE_MIME_TYPES[format];
+}
+
+/** A file format this engine (or the PDF engine) can read, detected from content, not the name. */
+export type DetectedFormat = ImageFormat | "pdf";
+
+const MAGIC_SIGNATURES: { format: ImageFormat; bytes: number[] }[] = [
+  { format: "png", bytes: [0x89, 0x50, 0x4e, 0x47] },
+  { format: "jpg", bytes: [0xff, 0xd8, 0xff] },
+  { format: "gif", bytes: [0x47, 0x49, 0x46, 0x38] },
+  { format: "bmp", bytes: [0x42, 0x4d] },
+];
+
+/**
+ * Detects the real file type from its first bytes (a "magic number" check),
+ * not the file name or the browser-reported MIME type, which can both lie.
+ */
+export async function detectRealFormat(file: File): Promise<DetectedFormat | null> {
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  if (head[0] === 0x25 && head[1] === 0x50 && head[2] === 0x44 && head[3] === 0x46) {
+    return "pdf"; // %PDF
+  }
+  if (
+    head[0] === 0x52 &&
+    head[1] === 0x49 &&
+    head[2] === 0x46 &&
+    head[3] === 0x46 &&
+    head[8] === 0x57 &&
+    head[9] === 0x45 &&
+    head[10] === 0x42 &&
+    head[11] === 0x50
+  ) {
+    return "webp"; // RIFF....WEBP
+  }
+  for (const signature of MAGIC_SIGNATURES) {
+    if (signature.bytes.every((byte, i) => head[i] === byte)) {
+      return signature.format;
+    }
+  }
+  return null;
 }
 
 export class ImageConversionError extends Error {}
