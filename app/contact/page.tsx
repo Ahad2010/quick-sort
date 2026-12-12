@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Mail } from "lucide-react";
 import Logo from "@/components/layout/Logo";
 import ContactForm from "./ContactForm";
+import ContactFallingWords from "@/components/contact/ContactFallingWords";
+import ContactFaq from "@/components/contact/ContactFaq";
 
 export const metadata: Metadata = {
   title: "Contact Quick Sort",
@@ -43,7 +45,7 @@ export default function ContactPage() {
           </div>
           <a
             href="mailto:quick.sort15@gmail.com"
-            className="relative inline-flex w-fit items-center gap-2 rounded-[10px] border border-border-control bg-surface px-4 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
+            className="relative inline-flex w-fit items-center gap-2 rounded-full border border-border-control bg-surface px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:border-primary hover:text-primary"
           >
             <Mail className="h-4 w-4" aria-hidden="true" />
             quick.sort15@gmail.com
@@ -54,6 +56,9 @@ export default function ContactPage() {
           <ContactForm />
         </div>
       </div>
+
+      <ContactFallingWords />
+      <ContactFaq />
     </main>
   );
 }

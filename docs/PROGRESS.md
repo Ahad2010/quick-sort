@@ -366,3 +366,30 @@ browser gets skipped (not published) and logged with its reason in
   page each, New badges + new-first ordering on /tools/, and the new
   contact page layout.
 - typecheck/lint/unit tests/build all green.
+
+- Contact page: pill-style buttons (Contact-page-only, an explicit owner
+  override of CLAUDE.md's 10-12px button radius rule), plus a Contact-only
+  sticky two-column FAQ section (FAQ badge + heading stay sticky, answers
+  accordion scrolls past, one open at a time, our own light tokens) - every
+  other page keeps the existing plain stacked FaqAccordion.
+- Added a playful "drag these tiles" physics banner to the Contact page
+  (matter-js, MIT, a new dependency), fully static under
+  prefers-reduced-motion. Found and fixed a real bug while building it: a
+  "ceiling" wall was blocking every tile from ever falling into view since
+  they all start above it - removed the ceiling, confirmed falling/landing/
+  dragging all work in a real browser.
+- Fixed the reported "no loading ring" bug on Markdown to PDF (and Text to
+  PDF, images-to-PDF, which had the same gap): pulled the ring/percent/
+  progress-bar/Cancel overlay out of ConverterWorkspace into a shared
+  `ProgressOverlay` + `useFakeProgress` + `ensureMinDuration`, and wired it
+  into all four converter workspaces, so a single-file conversion always
+  shows a short, smooth "working" overlay instead of either nothing or an
+  instant flash.
+- Added the React Bits "HoldButton" component (named license exception,
+  same reasoning as MicroSlats - see docs/DECISIONS.md) as the new
+  "Hold to download" button everywhere a converted file is ready to
+  download, themed in Quick Sort red. Verified: a quick click does not
+  download anything; holding past the threshold does.
+- typecheck/lint/unit tests/build all green; verified visually (contact
+  page, markdown-to-pdf overlay + hold-to-download, jpg-to-png full
+  convert + hold-to-download) in a real headless browser.

@@ -1,8 +1,10 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { Download, Palette, RotateCcw, Upload } from "lucide-react";
+import { Palette, RotateCcw, Upload } from "lucide-react";
 import { MAX_FILE_SIZE_BYTES } from "@/config/limits";
+import ProgressOverlay, { ensureMinDuration, useFakeProgress } from "@/components/tools/converter/ProgressOverlay";
+import HoldDownloadButton from "@/components/tools/converter/HoldDownloadButton";
 
 // Kept as plain values (not imported from the engine module) so this file
 // doesn't pull pdf-lib into the main bundle - that only happens on convert,
@@ -35,6 +37,7 @@ export default function TextToPdfWorkspace({
   const [pdfSize, setPdfSize] = useState<number | null>(null);
   const [colors, setColors] = useState(DEFAULT_COLORS);
   const [showColors, setShowColors] = useState(false);
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const loadFile = async (file: File) => {
     setError(null);
@@ -49,6 +52,7 @@ export default function TextToPdfWorkspace({
     if (!text.trim()) return;
     setPhase("processing");
     setError(null);
+    const startedAt = performance.now();
     try {
       const blob =
         kind === "text"
@@ -57,6 +61,8 @@ export default function TextToPdfWorkspace({
       if (pdfUrl) URL.revokeObjectURL(pdfUrl);
       setPdfUrl(URL.createObjectURL(blob));
       setPdfSize(blob.size);
+      setPercent(100);
+      await ensureMinDuration(startedAt);
       setPhase("success");
     } catch (err) {
       setError(err instanceof Error ? err.message : "That couldn't be converted to a PDF.");
@@ -80,14 +86,7 @@ export default function TextToPdfWorkspace({
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border-decorative bg-surface p-6 text-center sm:p-8">
         <p className="font-heading text-lg font-semibold text-ink">Your PDF is ready</p>
         <p className="text-sm text-text-muted">{((pdfSize ?? 0) / 1024).toFixed(0)} KB</p>
-        <a
-          href={pdfUrl}
-          download={outputName}
-          className="inline-flex h-12 items-center gap-2 rounded-[12px] bg-primary px-8 font-heading font-semibold text-white transition-colors hover:bg-primary-hover"
-        >
-          <Download className="h-4 w-4" aria-hidden="true" />
-          Download PDF
-        </a>
+        <HoldDownloadButton href={pdfUrl} download={outputName} label="Hold to download PDF" />
         <button
           type="button"
           onClick={startOver}
@@ -190,6 +189,13 @@ export default function TextToPdfWorkspace({
           </button>
         )}
       </div>
+
+      <ProgressOverlay
+        open={phase === "processing"}
+        percent={percent}
+        title={kind === "markdown" ? "Converting your Markdown" : "Converting your text"}
+        statusLine={percent >= 100 ? "Done!" : "Working..."}
+      />
     </div>
   );
 }
