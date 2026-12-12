@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Search, Menu, X } from "lucide-react";
@@ -59,6 +60,7 @@ function matches(tool: ToolRegistryEntry, q: string) {
  * straight from tools/registry.ts.
  */
 export default function Header() {
+  const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<NavMenu>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState<NavMenu>(null);
@@ -79,6 +81,8 @@ export default function Header() {
   const tools = publishedTools();
 
   const utilityTools = useMemo(() => newFirst(tools.filter((tool) => tool.category === "utilities")), [tools]);
+  const onToolsPage = utilityTools.some((tool) => pathname === `/${tool.slug}/`);
+  const onConvertersPage = tools.some((tool) => tool.category !== "utilities" && pathname === `/${tool.slug}/`);
   const converterGroups = useMemo(() => {
     const byCategory = new Map<ToolCategory, ToolRegistryEntry[]>();
     for (const tool of tools) {
@@ -166,8 +170,15 @@ export default function Header() {
     setConvertersQuery("");
   };
 
-  const navLinkClass =
-    "rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  // Underline that sits under the label and grows in from the center on
+  // hover, and stays grown for whichever link matches the current page -
+  // same idea as Momentix's own active/hover nav underline.
+  function navLinkClass(href: string) {
+    const active = pathname === href;
+    return `relative rounded-lg px-3 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 ${
+      active ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
+    }`;
+  }
 
   return (
     <>
@@ -185,7 +196,7 @@ export default function Header() {
           </Link>
 
           <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-2 lg:flex">
-            <Link href="/" className={navLinkClass}>
+            <Link href="/" className={navLinkClass("/")}>
               Home
             </Link>
 
@@ -200,7 +211,9 @@ export default function Header() {
                 aria-haspopup="true"
                 aria-controls="tools-menu"
                 onClick={() => setOpenMenu((v) => (v === "tools" ? null : "tools"))}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+                  onToolsPage ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
+                }`}
               >
                 Tools
                 <ChevronDown
@@ -276,7 +289,9 @@ export default function Header() {
                 aria-haspopup="true"
                 aria-controls="converters-menu"
                 onClick={() => setOpenMenu((v) => (v === "converters" ? null : "converters"))}
-                className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold text-ink transition-colors hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
+                  onConvertersPage ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
+                }`}
               >
                 Converters
                 <ChevronDown
@@ -382,10 +397,10 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
-            <Link href="/about/" className={navLinkClass}>
+            <Link href="/about/" className={navLinkClass("/about/")}>
               About
             </Link>
-            <Link href="/contact/" className={navLinkClass}>
+            <Link href="/contact/" className={navLinkClass("/contact/")}>
               Contact
             </Link>
           </nav>

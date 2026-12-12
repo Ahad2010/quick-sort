@@ -393,3 +393,27 @@ browser gets skipped (not published) and logged with its reason in
 - typecheck/lint/unit tests/build all green; verified visually (contact
   page, markdown-to-pdf overlay + hold-to-download, jpg-to-png full
   convert + hold-to-download) in a real headless browser.
+
+- Fixed two bugs the owner reported in the Contact-page falling-tiles
+  banner: tiles could spin to an unreadable upside-down angle (now the
+  displayed angle is wrapped and clamped to a small, always-readable
+  tilt), and the box/text were too small (box grown from h-56/h-64 to
+  h-72/h-80, tile text from text-sm to text-base with more padding).
+- Upgraded the Color Converter tool (engines/text/color.ts +
+  ColorConverterWorkspace.tsx) with a native color picker, a "Random"
+  button, six color harmony schemes (complementary/analogous/triadic/
+  tetradic/split/monochromatic, swatches clickable to re-center the tool
+  on that color) and a WCAG text-contrast checker - inspired by Momentix's
+  "Colour Palette Generator" (read-only reference), written fresh with our
+  own standard HSL/contrast math, not copied code.
+- Added an underlined active/hover state to the header's main nav links
+  (Home/About/Contact, plus the Tools/Converters dropdown triggers when a
+  tool in that menu is the current page) - same idea as Momentix's own
+  active-link underline, in our own red.
+- Owner asked about adding more tools from Momentix's menu (Merge/Split
+  PDF, Image Compressor/Resizer, QR Generator/Reader, JSON Formatter,
+  Word Counter, Text Diff Checker, Merge JSON): confirmed these are
+  Release 2/3 tools the Scope Lock in CLAUDE.md explicitly forbids
+  building in this phase. Owner chose to build only what doesn't conflict
+  with the Scope Lock: the already-`planned` `image-converter`
+  (auto-detect format) and `case-converter` tools - next up.
