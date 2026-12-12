@@ -118,12 +118,7 @@ export default async function ToolPage({
         <span className="text-ink">{content.h1}</span>
       </nav>
 
-      <ToolHero
-        from={tool.engine.from}
-        to={tool.engine.to}
-        h1={content.h1}
-        intro={content.intro}
-      />
+      <ToolHero h1={content.h1} intro={content.intro} />
 
       <section
         aria-label="Quick answer"
