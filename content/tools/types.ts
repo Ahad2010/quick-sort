@@ -9,16 +9,35 @@ export type ComparisonTable = {
   rows: { label: string; values: string[] }[];
 };
 
+export type GuideSection = {
+  heading: string;
+  /** One or more paragraphs; rendered as separate <p> tags. */
+  paragraphs: string[];
+};
+
 export type ToolContent = {
   slug: string;
   title: string;
   metaDescription: string;
   h1: string;
   intro: string;
+  /**
+   * 46-60 word answer box shown right under the subtitle, answering
+   * "how do I convert X to Y" on its own (docs/CONTENT-BLUEPRINT.md, Quick
+   * answer box).
+   */
+  quickAnswer: string;
+  /** Exactly 3 steps (docs/CONTENT-BLUEPRINT.md). */
   howTo: string[];
   features: string[];
   limits: string[];
   /** Optional: only tools where a side-by-side actually helps get one. */
   comparisonTable?: ComparisonTable;
+  /**
+   * 5-9 H2 sections, 500-700 words total (docs/CONTENT-BLUEPRINT.md, guide
+   * text). Rendered under the tool, above the FAQ.
+   */
+  guideSections: GuideSection[];
+  /** 5-6 questions, 30-50 words per answer (docs/CONTENT-BLUEPRINT.md). */
   faq: { question: string; answer: string }[];
 };

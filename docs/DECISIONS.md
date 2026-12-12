@@ -174,3 +174,26 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   rule - we haven't measured our own output sizes, so content only states
   format facts (lossy vs. lossless, browser support) instead of unverified
   numbers.
+- **2026-12-12** - Added `docs/CONTENT-BLUEPRINT.md`: the content structure
+  we write converter page content against (quick answer box, exactly 3 "how
+  to use" steps, a 500-700 word / 5-9 H2 guide section, 5-6 FAQs at 30-50
+  words each, no byline/methodology/blog-guides block for now), adapted from
+  a blueprint of section order and lengths measured off a reference site -
+  structure only, no copied sentences, our own file paths and limits
+  (3 files/50 MB). Extended `content/tools/types.ts`
+  (`ToolContent.quickAnswer`, `ToolContent.guideSections`) and
+  `app/[tool]/page.tsx` (renders the quick-answer box and guide sections,
+  added FAQPage JSON-LD alongside the existing WebSite/BreadcrumbList/
+  SoftwareApplication schema) to support it.
+  `png-to-jpg` got the full treatment first, as asked: quickAnswer 55
+  words, 7 guide sections totalling 645 words, 6 FAQs (30-37 words each),
+  howTo trimmed to exactly 3 steps - verified by counting words
+  programmatically, not by eye. Screenshots at 1440px and 375px confirmed
+  no sideways scroll and a readable layout (including the comparison table,
+  which already had `overflow-x-auto`).
+  `jpg-to-png` and `jpg-to-webp` only got the minimum needed to satisfy the
+  now-required `quickAnswer`/`guideSections` fields and keep the build
+  green (short, honest placeholder guide text, explicitly marked as
+  "placeholder" in the file, FAQs expanded to 5) - not the full blueprint
+  treatment. Waiting for the owner's OK on `png-to-jpg` before giving them
+  the same full pass.

@@ -109,7 +109,7 @@ here so they survive a break or a new session; the full rules are in
 | 10 | PDF to HTML | /pdf-to-html/ | planned | |
 | 11 | PDF to Markdown | /pdf-to-markdown/ | planned | |
 | 12 | JPG to PNG | /jpg-to-png/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
-| 13 | PNG to JPG | /png-to-jpg/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
+| 13 | PNG to JPG | /png-to-jpg/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp; full blueprint content (docs/CONTENT-BLUEPRINT.md) applied 2026-12-12, awaiting owner OK before the same pass on other tools |
 | 14 | JPG to WEBP | /jpg-to-webp/ | tested | page + workspace + content built; real upload-convert-download verified with Playwright + sharp |
 | 15 | WEBP to JPG | /webp-to-jpg/ | planned | |
 | 16 | PNG to WEBP | /png-to-webp/ | planned | |
