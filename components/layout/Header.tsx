@@ -4,8 +4,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { ChevronDown, Search, Menu, X } from "lucide-react";
-import { publishedTools } from "@/tools/registry";
+import { publishedTools, newFirst } from "@/tools/registry";
 import type { ToolCategory, ToolRegistryEntry } from "@/tools/types";
+import { toolIcon } from "@/components/tools/toolIcons";
+import NewBadge from "@/components/tools/NewBadge";
 import Logo from "./Logo";
 
 const CONVERTER_CATEGORY_ORDER: ToolCategory[] = ["image", "pdf", "document"];
@@ -14,6 +16,31 @@ const CONVERTER_CATEGORY_LABELS: Record<ToolCategory, string> = {
   pdf: "PDF Tools",
   document: "Document Converters",
   utilities: "Text & Code Tools",
+};
+
+// The image category alone has far more published tools than PDF/document,
+// so one single "Image Converters" column runs much taller than the others.
+// Splitting it into a few short, named sub-groups keeps every dropdown
+// column about the same height, like Momentix's own multi-column menu -
+// a tool not listed here just falls back to the plain category label.
+const IMAGE_SUBGROUPS: { label: string; slugs: string[] }[] = [
+  { label: "Popular Formats", slugs: ["jpg-to-png", "png-to-jpg", "jpg-to-webp", "webp-to-jpg", "png-to-webp", "webp-to-png"] },
+  { label: "Other Formats", slugs: ["svg-to-png", "svg-to-jpg", "bmp-to-jpg", "avif-to-jpg", "avif-to-png", "avif-to-webp", "gif-to-png", "gif-to-jpg"] },
+  { label: "Encoding & Icons", slugs: ["image-to-base64", "base64-to-image", "image-to-ico", "convert-image-to-300-dpi"] },
+];
+
+type ConverterGroup = { id: string; label: string; category: ToolCategory; tools: ToolRegistryEntry[] };
+const CATEGORY_ACCENT_TEXT: Record<ToolCategory, string> = {
+  image: "text-category-image",
+  pdf: "text-category-pdf",
+  document: "text-category-document",
+  utilities: "text-category-utilities",
+};
+const CATEGORY_ACCENT_BG: Record<ToolCategory, string> = {
+  image: "bg-category-image-tint",
+  pdf: "bg-category-pdf-tint",
+  document: "bg-category-document-tint",
+  utilities: "bg-category-utilities-tint",
 };
 
 type NavMenu = "tools" | "converters" | null;
@@ -39,9 +66,19 @@ export default function Header() {
   const [convertersQuery, setConvertersQuery] = useState("");
   const reducedMotion = useReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const openOnHover = (menu: NavMenu) => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setOpenMenu(menu);
+  };
+  const scheduleHoverClose = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setOpenMenu(null), 150);
+  };
   const tools = publishedTools();
 
-  const utilityTools = useMemo(() => tools.filter((tool) => tool.category === "utilities"), [tools]);
+  const utilityTools = useMemo(() => newFirst(tools.filter((tool) => tool.category === "utilities")), [tools]);
   const converterGroups = useMemo(() => {
     const byCategory = new Map<ToolCategory, ToolRegistryEntry[]>();
     for (const tool of tools) {
@@ -50,11 +87,33 @@ export default function Header() {
       list.push(tool);
       byCategory.set(tool.category, list);
     }
-    return CONVERTER_CATEGORY_ORDER.filter((category) => byCategory.has(category)).map(
-      (category) => [category, byCategory.get(category)!] as const,
-    );
+
+    const groups: ConverterGroup[] = [];
+    for (const category of CONVERTER_CATEGORY_ORDER) {
+      const items = byCategory.get(category);
+      if (!items) continue;
+      if (category === "image") {
+        const remaining = new Set(items.map((tool) => tool.slug));
+        for (const subgroup of IMAGE_SUBGROUPS) {
+          const subTools = subgroup.slugs
+            .map((slug) => items.find((tool) => tool.slug === slug))
+            .filter((tool): tool is ToolRegistryEntry => !!tool);
+          for (const tool of subTools) remaining.delete(tool.slug);
+          if (subTools.length > 0) {
+            groups.push({ id: `${category}-${subgroup.label}`, label: subgroup.label, category, tools: newFirst(subTools) });
+          }
+        }
+        const leftover = items.filter((tool) => remaining.has(tool.slug));
+        if (leftover.length > 0) {
+          groups.push({ id: `${category}-more`, label: "More", category, tools: newFirst(leftover) });
+        }
+      } else {
+        groups.push({ id: category, label: CONVERTER_CATEGORY_LABELS[category], category, tools: newFirst(items) });
+      }
+    }
+    return groups;
   }, [tools]);
-  const converterTools = useMemo(() => converterGroups.flatMap(([, items]) => items), [converterGroups]);
+  const converterTools = useMemo(() => converterGroups.flatMap((group) => group.tools), [converterGroups]);
 
   const filteredUtilities = useMemo(() => {
     const q = toolsQuery.trim().toLowerCase();
@@ -67,6 +126,12 @@ export default function Header() {
     if (!q) return null;
     return converterTools.filter((tool) => matches(tool, q));
   }, [converterTools, convertersQuery]);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimer.current) clearTimeout(closeTimer.current);
+    };
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -119,12 +184,16 @@ export default function Header() {
             <Logo />
           </Link>
 
-          <nav aria-label="Main" className="hidden flex-1 items-center gap-2 lg:flex">
+          <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-2 lg:flex">
             <Link href="/" className={navLinkClass}>
               Home
             </Link>
 
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => openOnHover("tools")}
+              onMouseLeave={scheduleHoverClose}
+            >
               <button
                 type="button"
                 aria-expanded={openMenu === "tools"}
@@ -162,17 +231,24 @@ export default function Header() {
                       />
                     </label>
                     <ul className="flex max-h-80 flex-col gap-0.5 overflow-y-auto">
-                      {(filteredUtilities ?? utilityTools).map((tool) => (
-                        <li key={tool.slug}>
-                          <Link
-                            href={`/${tool.slug}/`}
-                            onClick={closeAll}
-                            className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-primary-soft hover:text-primary"
-                          >
-                            {tool.name}
-                          </Link>
-                        </li>
-                      ))}
+                      {(filteredUtilities ?? utilityTools).map((tool) => {
+                        const Icon = toolIcon(tool.icon);
+                        return (
+                          <li key={tool.slug}>
+                            <Link
+                              href={`/${tool.slug}/`}
+                              onClick={closeAll}
+                              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-category-utilities-tint hover:text-category-utilities"
+                            >
+                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-category-utilities-tint text-category-utilities">
+                                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                              </span>
+                              {tool.name}
+                              {tool.isNew && <NewBadge />}
+                            </Link>
+                          </li>
+                        );
+                      })}
                       {filteredUtilities && filteredUtilities.length === 0 && (
                         <li className="px-3 py-2 text-sm text-text-muted">No tools match &quot;{toolsQuery}&quot;.</li>
                       )}
@@ -189,7 +265,11 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
-            <div className="relative">
+            <div
+              className="relative"
+              onMouseEnter={() => openOnHover("converters")}
+              onMouseLeave={scheduleHoverClose}
+            >
               <button
                 type="button"
                 aria-expanded={openMenu === "converters"}
@@ -213,7 +293,7 @@ export default function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: reducedMotion ? 0 : 0.15 }}
-                    className="absolute left-0 top-full z-10 mt-2 w-[min(90vw,640px)] rounded-2xl border border-border-decorative bg-surface p-5 shadow-[0_16px_48px_rgba(31,36,39,0.14)]"
+                    className="absolute left-1/2 top-full z-10 mt-2 w-[min(94vw,820px)] -translate-x-1/2 rounded-2xl border border-border-decorative bg-surface p-5 shadow-[0_16px_48px_rgba(31,36,39,0.14)]"
                   >
                     <label className="mb-4 flex items-center gap-2 rounded-[10px] border border-border-control bg-surface-raised px-3 py-2">
                       <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
@@ -229,17 +309,26 @@ export default function Header() {
 
                     {filteredConverters ? (
                       <ul className="grid max-h-80 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2">
-                        {filteredConverters.map((tool) => (
-                          <li key={tool.slug}>
-                            <Link
-                              href={`/${tool.slug}/`}
-                              onClick={closeAll}
-                              className="block rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-primary-soft hover:text-primary"
-                            >
-                              {tool.name}
-                            </Link>
-                          </li>
-                        ))}
+                        {filteredConverters.map((tool) => {
+                          const Icon = toolIcon(tool.icon);
+                          const accentText = CATEGORY_ACCENT_TEXT[tool.category];
+                          const accentBg = CATEGORY_ACCENT_BG[tool.category];
+                          return (
+                            <li key={tool.slug}>
+                              <Link
+                                href={`/${tool.slug}/`}
+                                onClick={closeAll}
+                                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-surface-raised hover:text-primary"
+                              >
+                                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${accentBg} ${accentText}`}>
+                                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                                </span>
+                                {tool.name}
+                                {tool.isNew && <NewBadge />}
+                              </Link>
+                            </li>
+                          );
+                        })}
                         {filteredConverters.length === 0 && (
                           <li className="col-span-2 px-3 py-2 text-sm text-text-muted">
                             No converters match &quot;{convertersQuery}&quot;.
@@ -247,27 +336,38 @@ export default function Header() {
                         )}
                       </ul>
                     ) : (
-                      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                        {converterGroups.map(([category, items]) => (
-                          <div key={category}>
-                            <h3 className="mb-2 font-heading text-xs font-bold uppercase tracking-wide text-text-muted">
-                              {CONVERTER_CATEGORY_LABELS[category]}
-                            </h3>
-                            <ul className="flex flex-col gap-0.5">
-                              {items.map((tool) => (
-                                <li key={tool.slug}>
-                                  <Link
-                                    href={`/${tool.slug}/`}
-                                    onClick={closeAll}
-                                    className="block rounded-lg px-2 py-1.5 text-sm text-ink transition-colors hover:bg-primary-soft hover:text-primary"
-                                  >
-                                    {tool.name}
-                                  </Link>
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        ))}
+                      <div className="grid max-h-[70vh] grid-cols-2 gap-x-6 gap-y-5 overflow-y-auto sm:grid-cols-4">
+                        {converterGroups.map((group) => {
+                          const accentText = CATEGORY_ACCENT_TEXT[group.category];
+                          const accentBg = CATEGORY_ACCENT_BG[group.category];
+                          return (
+                            <div key={group.id}>
+                              <h3 className={`mb-2 font-heading text-xs font-bold uppercase tracking-wide ${accentText}`}>
+                                {group.label}
+                              </h3>
+                              <ul className="flex flex-col gap-0.5">
+                                {group.tools.map((tool) => {
+                                  const Icon = toolIcon(tool.icon);
+                                  return (
+                                    <li key={tool.slug}>
+                                      <Link
+                                        href={`/${tool.slug}/`}
+                                        onClick={closeAll}
+                                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-ink transition-colors hover:bg-primary-soft hover:text-primary"
+                                      >
+                                        <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${accentBg} ${accentText}`}>
+                                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                                        </span>
+                                        {tool.name}
+                                        {tool.isNew && <NewBadge />}
+                                      </Link>
+                                    </li>
+                                  );
+                                })}
+                              </ul>
+                            </div>
+                          );
+                        })}
                       </div>
                     )}
                     <Link
@@ -289,6 +389,19 @@ export default function Header() {
               Contact
             </Link>
           </nav>
+
+          <motion.span
+            animate={reducedMotion ? undefined : { scale: [1, 1.05, 1] }}
+            transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            className="hidden shrink-0 lg:inline-flex"
+          >
+            <Link
+              href="/tools/"
+              className="inline-flex h-11 items-center rounded-[12px] bg-primary px-5 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            >
+              Explore now
+            </Link>
+          </motion.span>
 
           <button
             type="button"
@@ -399,16 +512,23 @@ export default function Header() {
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col gap-0.5 py-1 pl-2">
-                          {utilityTools.map((tool) => (
-                            <Link
-                              key={tool.slug}
-                              href={`/${tool.slug}/`}
-                              onClick={closeAll}
-                              className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-raised"
-                            >
-                              {tool.name}
-                            </Link>
-                          ))}
+                          {utilityTools.map((tool) => {
+                            const Icon = toolIcon(tool.icon);
+                            return (
+                              <Link
+                                key={tool.slug}
+                                href={`/${tool.slug}/`}
+                                onClick={closeAll}
+                                className="flex items-center gap-2.5 rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-raised"
+                              >
+                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-category-utilities-tint text-category-utilities">
+                                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                                </span>
+                                {tool.name}
+                                {tool.isNew && <NewBadge />}
+                              </Link>
+                            );
+                          })}
                         </div>
                       </motion.div>
                     )}
@@ -440,25 +560,36 @@ export default function Header() {
                         className="overflow-hidden"
                       >
                         <div className="flex flex-col gap-3 py-1 pl-2">
-                          {converterGroups.map(([category, items]) => (
-                            <div key={category}>
-                              <h3 className="mb-1 font-heading text-[11px] font-bold uppercase tracking-wide text-text-muted">
-                                {CONVERTER_CATEGORY_LABELS[category]}
-                              </h3>
-                              <div className="flex flex-col gap-0.5">
-                                {items.map((tool) => (
-                                  <Link
-                                    key={tool.slug}
-                                    href={`/${tool.slug}/`}
-                                    onClick={closeAll}
-                                    className="rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-raised"
-                                  >
-                                    {tool.name}
-                                  </Link>
-                                ))}
+                          {converterGroups.map((group) => {
+                            const accentText = CATEGORY_ACCENT_TEXT[group.category];
+                            const accentBg = CATEGORY_ACCENT_BG[group.category];
+                            return (
+                              <div key={group.id}>
+                                <h3 className={`mb-1 font-heading text-[11px] font-bold uppercase tracking-wide ${accentText}`}>
+                                  {group.label}
+                                </h3>
+                                <div className="flex flex-col gap-0.5">
+                                  {group.tools.map((tool) => {
+                                    const Icon = toolIcon(tool.icon);
+                                    return (
+                                      <Link
+                                        key={tool.slug}
+                                        href={`/${tool.slug}/`}
+                                        onClick={closeAll}
+                                        className="flex items-center gap-2.5 rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-raised"
+                                      >
+                                        <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${accentBg} ${accentText}`}>
+                                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                                        </span>
+                                        {tool.name}
+                                        {tool.isNew && <NewBadge />}
+                                      </Link>
+                                    );
+                                  })}
+                                </div>
                               </div>
-                            </div>
-                          ))}
+                            );
+                          })}
                         </div>
                       </motion.div>
                     )}

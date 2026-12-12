@@ -1,12 +1,19 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { Download, RotateCcw, Upload } from "lucide-react";
+import { Download, Palette, RotateCcw, Upload } from "lucide-react";
 import { MAX_FILE_SIZE_BYTES } from "@/config/limits";
+
+// Kept as plain values (not imported from the engine module) so this file
+// doesn't pull pdf-lib into the main bundle - that only happens on convert,
+// via the dynamic import below (CLAUDE.md: lazy-load heavy libraries).
+const DEFAULT_COLORS = { text: "#1f2427", h1: "#1f2427", heading: "#1f2427", background: "#ffffff" };
 
 /**
  * Shared "paste or upload text, get a PDF" workspace for Text to PDF and
  * Markdown to PDF - only the render function and labels differ between them.
+ * Markdown also gets an optional colour panel (text, H1, other headings,
+ * page background) applied when the PDF is generated.
  */
 export default function TextToPdfWorkspace({
   kind,
@@ -26,6 +33,8 @@ export default function TextToPdfWorkspace({
   const [phase, setPhase] = useState<"idle" | "processing" | "success">("idle");
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [pdfSize, setPdfSize] = useState<number | null>(null);
+  const [colors, setColors] = useState(DEFAULT_COLORS);
+  const [showColors, setShowColors] = useState(false);
 
   const loadFile = async (file: File) => {
     setError(null);
@@ -44,7 +53,7 @@ export default function TextToPdfWorkspace({
       const blob =
         kind === "text"
           ? await (await import("@/engines/pdf/text-to-pdf")).textToPdf(text)
-          : await (await import("@/engines/pdf/markdown-to-pdf")).markdownToPdf(text);
+          : await (await import("@/engines/pdf/markdown-to-pdf")).markdownToPdf(text, colors);
       if (pdfUrl) URL.revokeObjectURL(pdfUrl);
       setPdfUrl(URL.createObjectURL(blob));
       setPdfSize(blob.size);
@@ -62,6 +71,8 @@ export default function TextToPdfWorkspace({
     setPdfSize(null);
     setError(null);
     setPhase("idle");
+    setColors(DEFAULT_COLORS);
+    setShowColors(false);
   };
 
   if (phase === "success" && pdfUrl) {
@@ -123,6 +134,42 @@ export default function TextToPdfWorkspace({
         className="w-full rounded-[10px] border border-border-control bg-surface-raised p-3 font-mono text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
       />
       {error && <p className="text-sm text-error">{error}</p>}
+
+      {kind === "markdown" && (
+        <div className="rounded-[12px] border border-border-decorative bg-surface-raised p-3">
+          <button
+            type="button"
+            onClick={() => setShowColors((v) => !v)}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-ink hover:text-primary"
+          >
+            <Palette className="h-3.5 w-3.5" aria-hidden="true" />
+            Customize colors
+          </button>
+          {showColors && (
+            <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+              {(
+                [
+                  ["text", "Body text"],
+                  ["h1", "Main heading (H1)"],
+                  ["heading", "Other headings"],
+                  ["background", "Page background"],
+                ] as const
+              ).map(([key, label]) => (
+                <label key={key} className="flex flex-col gap-1 text-xs text-text-muted">
+                  {label}
+                  <input
+                    type="color"
+                    value={colors[key]}
+                    onChange={(e) => setColors((c) => ({ ...c, [key]: e.target.value }))}
+                    className="h-9 w-full cursor-pointer rounded-md border border-border-control bg-transparent"
+                  />
+                </label>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"

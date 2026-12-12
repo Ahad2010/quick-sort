@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { publishedTools } from "@/tools/registry";
+import { publishedTools, newFirst } from "@/tools/registry";
 import type { ToolCategory } from "@/tools/types";
 import { toolContentBySlug } from "@/content/tools";
 import ToolsDirectory, { type DirectoryGroup } from "@/components/tools/ToolsDirectory";
@@ -47,14 +47,13 @@ export default function ToolsPage() {
     id,
     label,
     blurb,
-    tools: tools
-      .filter((tool) => tool.category === category)
-      .map((tool) => ({
-        slug: tool.slug,
-        name: tool.name,
-        icon: tool.icon,
-        description: toolContentBySlug(tool.slug)?.intro ?? "",
-      })),
+    tools: newFirst(tools.filter((tool) => tool.category === category)).map((tool) => ({
+      slug: tool.slug,
+      name: tool.name,
+      icon: tool.icon,
+      isNew: tool.isNew ?? false,
+      description: toolContentBySlug(tool.slug)?.intro ?? "",
+    })),
   })).filter((group) => group.tools.length > 0);
 
   return (

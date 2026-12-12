@@ -325,3 +325,44 @@ browser gets skipped (not published) and logged with its reason in
   expanded, and the footer/related-tools layout - all screenshotted, not
   just "build succeeded".
 - typecheck/lint/unit tests/build all green.
+
+## Mega menu rebuild, format badges everywhere, New tags, contact redesign (2026-12-12, owner-requested)
+
+- Converters dropdown was one long 18-row "Image Converters" column next to
+  a short 5-row PDF column - split the image category into 3 short
+  sub-groups (Popular Formats / Other Formats / Encoding & Icons) so it now
+  renders as 4 balanced columns, like Momentix's own multi-column menu.
+  Dropdown now opens on hover (with a short close delay so moving from the
+  button to the panel doesn't flicker) as well as on click, and the
+  Converters panel is centered under the nav instead of pinned to the left
+  edge, with each row keeping its category-accent color and icon.
+- Each tool page's hero now shows the two-format badge pair (file icon +
+  colored format label, e.g. "JPG -> PDF") for every real format-conversion
+  tool, not just the image-convert ones - added to images-to-pdf,
+  text-to-pdf, markdown-to-pdf, image-to-ico, image-to-base64 and
+  base64-to-image via a small `getFormatPair()` helper in
+  app/[tool]/page.tsx. A tool that isn't a format conversion (DPI setting)
+  correctly keeps the plain ToolHero.
+- Added an `isNew` registry flag, a pulsing `NewBadge` component, and a
+  `newFirst()` sort helper: the 5 PDF converters and 3 of the newer image
+  tools (avif-to-png, avif-to-webp, image-to-ico) are flagged, show a small
+  red "New" pill, and sort first within their menu/column/grid everywhere
+  they're listed (header dropdowns + mobile accordions, /tools/ directory).
+- Header gained a centered nav (logo left, links centered, "Explore now" CTA
+  button on the right, gently pulsing, linking to /tools/) and the
+  breadcrumb "Tools" crumb on every tool page is now a real link to /tools/
+  (it was plain text before that page existed).
+- Markdown to PDF got an optional colour panel (body text, H1, other
+  headings, page background) - markdownToPdf() now accepts a colors object
+  and fills/colors each page accordingly; default colors keep the old
+  near-black-on-white output unchanged when the panel isn't touched.
+- Contact page rebuilt as a two-panel layout (branded left panel with logo,
+  email and a decorative dot pattern; form on the right with First/Last
+  name, email, message, a required Privacy Policy/Terms checkbox) -
+  inspired by two reference screenshots the owner shared, adapted to our
+  tokens and with no fake avatars, logos or stats (CLAUDE.md: no fake data).
+- Verified with a real headless browser: the 4-column hover Converters
+  menu, the centered nav + CTA, format badges on a PDF/MD/ICO/Base64 tool
+  page each, New badges + new-first ordering on /tools/, and the new
+  contact page layout.
+- typecheck/lint/unit tests/build all green.

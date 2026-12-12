@@ -18,11 +18,11 @@ import type { ToolRegistryEntry } from "./types";
  */
 export const TOOLS: ToolRegistryEntry[] = [
   // --- PDF (release 1) ---
-  { id: "jpg-to-pdf", slug: "jpg-to-pdf", name: "JPG to PDF", aliases: ["jpeg to pdf"], category: "pdf", release: 1, icon: "FileOutput", status: "published", template: "converter", engine: { kind: "images-to-pdf" }, next: ["image-to-pdf"], related: ["png-to-pdf", "image-to-pdf", "text-to-pdf"] },
-  { id: "png-to-pdf", slug: "png-to-pdf", name: "PNG to PDF", aliases: [], category: "pdf", release: 1, icon: "FileOutput", status: "published", template: "converter", engine: { kind: "images-to-pdf" }, next: ["image-to-pdf"], related: ["jpg-to-pdf", "image-to-pdf", "text-to-pdf"] },
-  { id: "image-to-pdf", slug: "image-to-pdf", name: "Image to PDF", aliases: ["photos to pdf", "pictures to pdf"], category: "pdf", release: 1, icon: "FileOutput", status: "published", template: "converter", engine: { kind: "images-to-pdf" }, next: ["text-to-pdf"], related: ["jpg-to-pdf", "png-to-pdf", "text-to-pdf"] },
-  { id: "text-to-pdf", slug: "text-to-pdf", name: "Text to PDF", aliases: ["txt to pdf"], category: "pdf", release: 1, icon: "FileText", status: "published", template: "converter", engine: { kind: "text-to-pdf" }, next: ["markdown-to-pdf"], related: ["markdown-to-pdf", "image-to-pdf"] },
-  { id: "markdown-to-pdf", slug: "markdown-to-pdf", name: "Markdown to PDF", aliases: ["md to pdf"], category: "pdf", release: 1, icon: "FileText", status: "published", template: "converter", engine: { kind: "markdown-to-pdf" }, next: ["text-to-pdf"], related: ["text-to-pdf", "image-to-pdf"] },
+  { id: "jpg-to-pdf", slug: "jpg-to-pdf", name: "JPG to PDF", aliases: ["jpeg to pdf"], category: "pdf", release: 1, icon: "FileOutput", status: "published", template: "converter", engine: { kind: "images-to-pdf" }, next: ["image-to-pdf"], related: ["png-to-pdf", "image-to-pdf", "text-to-pdf"], isNew: true },
+  { id: "png-to-pdf", slug: "png-to-pdf", name: "PNG to PDF", aliases: [], category: "pdf", release: 1, icon: "FileOutput", status: "published", template: "converter", engine: { kind: "images-to-pdf" }, next: ["image-to-pdf"], related: ["jpg-to-pdf", "image-to-pdf", "text-to-pdf"], isNew: true },
+  { id: "image-to-pdf", slug: "image-to-pdf", name: "Image to PDF", aliases: ["photos to pdf", "pictures to pdf"], category: "pdf", release: 1, icon: "FileOutput", status: "published", template: "converter", engine: { kind: "images-to-pdf" }, next: ["text-to-pdf"], related: ["jpg-to-pdf", "png-to-pdf", "text-to-pdf"], isNew: true },
+  { id: "text-to-pdf", slug: "text-to-pdf", name: "Text to PDF", aliases: ["txt to pdf"], category: "pdf", release: 1, icon: "FileText", status: "published", template: "converter", engine: { kind: "text-to-pdf" }, next: ["markdown-to-pdf"], related: ["markdown-to-pdf", "image-to-pdf"], isNew: true },
+  { id: "markdown-to-pdf", slug: "markdown-to-pdf", name: "Markdown to PDF", aliases: ["md to pdf"], category: "pdf", release: 1, icon: "FileText", status: "published", template: "converter", engine: { kind: "markdown-to-pdf" }, next: ["text-to-pdf"], related: ["text-to-pdf", "image-to-pdf"], isNew: true },
   { id: "html-to-pdf", slug: "html-to-pdf", name: "HTML to PDF", aliases: [], category: "pdf", release: 1, icon: "FileCode", status: "planned", template: "converter", engine: { kind: "html-to-pdf" }, next: [], related: [] },
   { id: "pdf-to-jpg", slug: "pdf-to-jpg", name: "PDF to JPG", aliases: ["pdf to jpeg"], category: "pdf", release: 1, icon: "FileImage", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "pdf-to-png", slug: "pdf-to-png", name: "PDF to PNG", aliases: [], category: "pdf", release: 1, icon: "FileImage", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
@@ -87,10 +87,10 @@ export const TOOLS: ToolRegistryEntry[] = [
   // (see docs/DECISIONS.md, "Momentix converter catalogue") ---
   { id: "jpg-to-avif", slug: "jpg-to-avif", name: "JPG to AVIF", aliases: ["jpeg to avif"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "avif" }, next: [], related: [] },
   { id: "png-to-avif", slug: "png-to-avif", name: "PNG to AVIF", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "png", to: "avif" }, next: [], related: [] },
-  { id: "avif-to-png", slug: "avif-to-png", name: "AVIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "avif", to: "png" }, next: ["avif-to-jpg", "avif-to-webp"], related: ["avif-to-jpg", "avif-to-webp", "png-to-jpg"] },
+  { id: "avif-to-png", slug: "avif-to-png", name: "AVIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "avif", to: "png" }, next: ["avif-to-jpg", "avif-to-webp"], related: ["avif-to-jpg", "avif-to-webp", "png-to-jpg"], isNew: true },
   { id: "webp-to-avif", slug: "webp-to-avif", name: "WEBP to AVIF", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "avif" }, next: [], related: [] },
-  { id: "avif-to-webp", slug: "avif-to-webp", name: "AVIF to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "avif", to: "webp" }, next: ["avif-to-jpg", "avif-to-png"], related: ["avif-to-jpg", "avif-to-png", "png-to-webp"] },
-  { id: "image-to-ico", slug: "image-to-ico", name: "Image to ICO", aliases: ["favicon generator", "ico generator", "image to favicon"], category: "image", release: 1, icon: "Sparkles", status: "published", template: "converter", engine: { kind: "image-to-ico" }, next: ["convert-image-to-300-dpi", "jpg-to-png"], related: ["convert-image-to-300-dpi", "jpg-to-png", "png-to-jpg"] },
+  { id: "avif-to-webp", slug: "avif-to-webp", name: "AVIF to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "avif", to: "webp" }, next: ["avif-to-jpg", "avif-to-png"], related: ["avif-to-jpg", "avif-to-png", "png-to-webp"], isNew: true },
+  { id: "image-to-ico", slug: "image-to-ico", name: "Image to ICO", aliases: ["favicon generator", "ico generator", "image to favicon"], category: "image", release: 1, icon: "Sparkles", status: "published", template: "converter", engine: { kind: "image-to-ico" }, next: ["convert-image-to-300-dpi", "jpg-to-png"], related: ["convert-image-to-300-dpi", "jpg-to-png", "png-to-jpg"], isNew: true },
   { id: "case-converter", slug: "case-converter", name: "Case Converter", aliases: ["text case converter", "camelcase converter"], category: "utilities", release: 1, icon: "CaseSensitive", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
 ];
 
@@ -100,6 +100,10 @@ export const publishedTools = () => TOOLS.filter((tool) => tool.status === "publ
 
 export const toolsInCategory = (category: ToolRegistryEntry["category"]) =>
   publishedTools().filter((tool) => tool.category === category);
+
+/** Stable sort: tools flagged isNew first, everything else keeps its order. */
+export const newFirst = (tools: ToolRegistryEntry[]) =>
+  [...tools].sort((a, b) => Number(!!b.isNew) - Number(!!a.isNew));
 
 function assertRegistryIsValid(tools: ToolRegistryEntry[]) {
   const RESERVED_SLUGS = new Set([
