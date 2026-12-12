@@ -5,12 +5,16 @@ import type { ToolRegistryEntry } from "./types";
  * sitemap are all meant to read from here (see CLAUDE.md, Tool registry).
  * No heavy processing libraries are imported in this file.
  *
- * Release 1 is the 40 converters from docs/PRD.md, plus 7 extra converters
- * found while cataloguing github.com/Ahad2010/Momentix-Tool (see
- * docs/DECISIONS.md, "Momentix converter catalogue"). Release 2 and 3 tools
- * are intentionally left out of this file for now (CLAUDE.md only requires
- * them as placeholders "where useful for routing/menu-hiding tests", and we
- * have no header, menu or sitemap yet to test against).
+ * Release 1 is the owner's full Phase 1 list (docs/PROGRESS.md, "Release 1
+ * - full tool list"): the 40 converters from docs/PRD.md, plus extra
+ * converters found while cataloguing github.com/Ahad2010/Momentix-Tool and
+ * the owner's fuller tool list (see docs/DECISIONS.md). 58 tools total,
+ * grouped into 4 phases (image, PDF, document/data, utilities) - built in
+ * that order, in groups of 5, per CLAUDE.md's Release 1 build order.
+ * Release 2 and 3 tools are intentionally left out of this file for now
+ * (CLAUDE.md only requires them as placeholders "where useful for
+ * routing/menu-hiding tests", and we have no header, menu or sitemap yet to
+ * test against).
  */
 export const TOOLS: ToolRegistryEntry[] = [
   // --- PDF (release 1) ---
@@ -30,15 +34,15 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "jpg-to-png", slug: "jpg-to-png", name: "JPG to PNG", aliases: ["jpeg to png"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "png" }, next: ["png-to-jpg", "jpg-to-webp"], related: ["png-to-jpg", "jpg-to-webp"] },
   { id: "png-to-jpg", slug: "png-to-jpg", name: "PNG to JPG", aliases: ["png to jpeg"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "png", to: "jpg" }, next: ["jpg-to-png", "jpg-to-webp"], related: ["jpg-to-png", "jpg-to-webp"] },
   { id: "jpg-to-webp", slug: "jpg-to-webp", name: "JPG to WEBP", aliases: ["jpeg to webp"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "webp" }, next: ["jpg-to-png", "png-to-jpg"], related: ["jpg-to-png", "png-to-jpg"] },
-  { id: "webp-to-jpg", slug: "webp-to-jpg", name: "WEBP to JPG", aliases: ["webp to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "jpg" }, next: [], related: [] },
-  { id: "png-to-webp", slug: "png-to-webp", name: "PNG to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "png", to: "webp" }, next: [], related: [] },
-  { id: "webp-to-png", slug: "webp-to-png", name: "WEBP to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "png" }, next: [], related: [] },
+  { id: "webp-to-jpg", slug: "webp-to-jpg", name: "WEBP to JPG", aliases: ["webp to jpeg"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "webp", to: "jpg" }, next: ["webp-to-png", "png-to-jpg"], related: ["webp-to-png", "png-to-webp", "jpg-to-webp"] },
+  { id: "png-to-webp", slug: "png-to-webp", name: "PNG to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "png", to: "webp" }, next: ["webp-to-png", "jpg-to-webp"], related: ["webp-to-png", "jpg-to-webp", "png-to-jpg"] },
+  { id: "webp-to-png", slug: "webp-to-png", name: "WEBP to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "webp", to: "png" }, next: ["png-to-jpg", "webp-to-jpg"], related: ["webp-to-jpg", "png-to-webp", "jpg-to-png"] },
   { id: "svg-to-png", slug: "svg-to-png", name: "SVG to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "svg-to-jpg", slug: "svg-to-jpg", name: "SVG to JPG", aliases: ["svg to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "heic-to-jpg", slug: "heic-to-jpg", name: "HEIC to JPG", aliases: ["heic to jpeg", "iphone photos to jpg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "heic-to-png", slug: "heic-to-png", name: "HEIC to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "bmp-to-jpg", slug: "bmp-to-jpg", name: "BMP to JPG", aliases: ["bmp to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
-  { id: "avif-to-jpg", slug: "avif-to-jpg", name: "AVIF to JPG", aliases: ["avif to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "avif", to: "jpg" }, next: [], related: [] },
+  { id: "avif-to-jpg", slug: "avif-to-jpg", name: "AVIF to JPG", aliases: ["avif to jpeg"], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "avif", to: "jpg" }, next: ["jpg-to-png", "jpg-to-webp"], related: ["jpg-to-png", "jpg-to-webp", "png-to-jpg"] },
   { id: "convert-image-to-300-dpi", slug: "convert-image-to-300-dpi", name: "Convert Image to 300 DPI", aliases: ["image dpi converter"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "html-to-image", slug: "html-to-image", name: "HTML to Image", aliases: [], category: "image", release: 1, icon: "FileCode", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
   { id: "image-to-text", slug: "image-to-text", name: "Image to Text (OCR)", aliases: ["ocr", "picture to text"], category: "image", release: 1, icon: "ScanText", status: "planned", template: "advanced-workspace", engine: { kind: "none" }, next: [], related: [] },
@@ -47,7 +51,7 @@ export const TOOLS: ToolRegistryEntry[] = [
   // image converter, GIF/BMP pairs, and Base64 <-> image. See
   // docs/DECISIONS.md, "Owner's fuller tool list". ---
   { id: "image-converter", slug: "image-converter", name: "Image Converter", aliases: ["universal image converter", "convert any image"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "none" }, next: [], related: [] },
-  { id: "gif-to-png", slug: "gif-to-png", name: "GIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "gif", to: "png" }, next: [], related: [] },
+  { id: "gif-to-png", slug: "gif-to-png", name: "GIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "gif", to: "png" }, next: ["png-to-jpg", "webp-to-png"], related: ["png-to-jpg", "webp-to-png", "jpg-to-png"] },
   { id: "gif-to-jpg", slug: "gif-to-jpg", name: "GIF to JPG", aliases: ["gif to jpeg"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "gif", to: "jpg" }, next: [], related: [] },
   { id: "jpg-to-bmp", slug: "jpg-to-bmp", name: "JPG to BMP", aliases: ["jpeg to bmp"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "bmp" }, next: [], related: [] },
   { id: "png-to-bmp", slug: "png-to-bmp", name: "PNG to BMP", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "png", to: "bmp" }, next: [], related: [] },
@@ -86,7 +90,7 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "avif-to-png", slug: "avif-to-png", name: "AVIF to PNG", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "avif", to: "png" }, next: [], related: [] },
   { id: "webp-to-avif", slug: "webp-to-avif", name: "WEBP to AVIF", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "avif" }, next: [], related: [] },
   { id: "avif-to-webp", slug: "avif-to-webp", name: "AVIF to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "avif", to: "webp" }, next: [], related: [] },
-  { id: "favicon-generator", slug: "favicon-generator", name: "Favicon Generator", aliases: ["favicon maker", "ico generator"], category: "image", release: 1, icon: "Sparkles", status: "planned", template: "converter", engine: { kind: "image-to-ico" }, next: [], related: [] },
+  { id: "image-to-ico", slug: "image-to-ico", name: "Image to ICO", aliases: ["favicon generator", "ico generator", "image to favicon"], category: "image", release: 1, icon: "Sparkles", status: "planned", template: "converter", engine: { kind: "image-to-ico" }, next: [], related: [] },
   { id: "case-converter", slug: "case-converter", name: "Case Converter", aliases: ["text case converter", "camelcase converter"], category: "utilities", release: 1, icon: "CaseSensitive", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
 ];
 
