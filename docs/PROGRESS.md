@@ -99,7 +99,7 @@ leave header/footer for later).
 | 3 | Color Converter | /color-converter/ | planned | plain TypeScript |
 | 4 | Unit Converter | /unit-converter/ | planned | plain TypeScript |
 | 5 | Timestamp Converter | /timestamp-converter/ | planned | native Date API |
-| 6 | Case Converter | /case-converter/ | planned | plain TypeScript |
+| 6 | Case Converter | /case-converter/ | tested | plain TypeScript, 8 cases, verified via Playwright screenshot |
 
 ## Phase 2 (reference only - do not build now)
 

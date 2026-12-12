@@ -22,6 +22,7 @@ import urlEncoderDecoder from "./url-encoder-decoder";
 import colorConverter from "./color-converter";
 import unitConverter from "./unit-converter";
 import timestampConverter from "./timestamp-converter";
+import caseConverter from "./case-converter";
 import jpgToPdf from "./jpg-to-pdf";
 import pngToPdf from "./png-to-pdf";
 import imageToPdf from "./image-to-pdf";
@@ -52,6 +53,7 @@ const CONTENT: Record<string, ToolContent> = {
   "color-converter": colorConverter,
   "unit-converter": unitConverter,
   "timestamp-converter": timestampConverter,
+  "case-converter": caseConverter,
   "jpg-to-pdf": jpgToPdf,
   "png-to-pdf": pngToPdf,
   "image-to-pdf": imageToPdf,

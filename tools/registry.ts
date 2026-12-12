@@ -91,7 +91,7 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "webp-to-avif", slug: "webp-to-avif", name: "WEBP to AVIF", aliases: [], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "webp", to: "avif" }, next: [], related: [] },
   { id: "avif-to-webp", slug: "avif-to-webp", name: "AVIF to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "avif", to: "webp" }, next: ["avif-to-jpg", "avif-to-png"], related: ["avif-to-jpg", "avif-to-png", "png-to-webp"], isNew: true },
   { id: "image-to-ico", slug: "image-to-ico", name: "Image to ICO", aliases: ["favicon generator", "ico generator", "image to favicon"], category: "image", release: 1, icon: "Sparkles", status: "published", template: "converter", engine: { kind: "image-to-ico" }, next: ["convert-image-to-300-dpi", "jpg-to-png"], related: ["convert-image-to-300-dpi", "jpg-to-png", "png-to-jpg"], isNew: true },
-  { id: "case-converter", slug: "case-converter", name: "Case Converter", aliases: ["text case converter", "camelcase converter"], category: "utilities", release: 1, icon: "CaseSensitive", status: "planned", template: "text-workspace", engine: { kind: "none" }, next: [], related: [] },
+  { id: "case-converter", slug: "case-converter", name: "Case Converter", aliases: ["text case converter", "camelcase converter"], category: "utilities", release: 1, icon: "CaseSensitive", status: "published", template: "text-workspace", engine: { kind: "case-convert" }, next: [], related: ["base64-encoder-decoder", "url-encoder-decoder"], isNew: true },
 ];
 
 export const toolBySlug = (slug: string) => TOOLS.find((tool) => tool.slug === slug);
