@@ -26,6 +26,11 @@ export type ToolEngine =
   | { kind: "image-to-base64" }
   | { kind: "base64-to-image" }
   | { kind: "image-to-300-dpi" }
+  | { kind: "base64-text" }
+  | { kind: "url-encode-decode" }
+  | { kind: "color-convert" }
+  | { kind: "unit-convert" }
+  | { kind: "timestamp-convert" }
   | { kind: "none" };
 
 export type ToolRegistryEntry = {
