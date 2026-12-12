@@ -10,6 +10,8 @@ import TextTransformWorkspace from "@/components/tools/converter/TextTransformWo
 import ColorConverterWorkspace from "@/components/tools/converter/ColorConverterWorkspace";
 import UnitConverterWorkspace from "@/components/tools/converter/UnitConverterWorkspace";
 import TimestampConverterWorkspace from "@/components/tools/converter/TimestampConverterWorkspace";
+import ImagesToPdfWorkspace from "@/components/tools/converter/ImagesToPdfWorkspace";
+import TextToPdfWorkspace from "@/components/tools/converter/TextToPdfWorkspace";
 import ToolHero from "@/components/tools/ToolHero";
 import ConverterHero from "@/components/tools/converter/ConverterHero";
 import HowToAccordion from "@/components/tools/HowToAccordion";
@@ -73,6 +75,9 @@ export default async function ToolPage({
     "color-convert",
     "unit-convert",
     "timestamp-convert",
+    "images-to-pdf",
+    "text-to-pdf",
+    "markdown-to-pdf",
   ];
   if (!supportedEngineKinds.includes(tool.engine.kind)) notFound();
 
@@ -230,6 +235,27 @@ export default async function ToolPage({
             {tool.engine.kind === "color-convert" && <ColorConverterWorkspace />}
             {tool.engine.kind === "unit-convert" && <UnitConverterWorkspace />}
             {tool.engine.kind === "timestamp-convert" && <TimestampConverterWorkspace />}
+            {tool.engine.kind === "images-to-pdf" && (
+              <ImagesToPdfWorkspace
+                acceptHint={tool.slug === "jpg-to-pdf" ? "JPG" : tool.slug === "png-to-pdf" ? "PNG" : "image"}
+              />
+            )}
+            {tool.engine.kind === "text-to-pdf" && (
+              <TextToPdfWorkspace
+                kind="text"
+                placeholder="Type or paste your text here..."
+                accept=".txt,text/plain"
+                outputName="document.pdf"
+              />
+            )}
+            {tool.engine.kind === "markdown-to-pdf" && (
+              <TextToPdfWorkspace
+                kind="markdown"
+                placeholder="# Type or paste your Markdown here..."
+                accept=".md,.markdown,text/markdown,text/plain"
+                outputName="document.pdf"
+              />
+            )}
           </section>
         </div>
       </div>
