@@ -220,3 +220,71 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   sideways scroll and the existing /png-to-jpg/ content blueprint section
   unaffected. Waiting for the owner's OK before starting the first batch
   of 5 tools.
+- **2026-12-12** - Contact page: pill (fully rounded) buttons on the "Send
+  message" submit button and the email link, per an owner reference
+  screenshot of a rounded "Book Free Call" button. This is an explicit,
+  owner-approved deviation from CLAUDE.md's documented "10-12 px radius"
+  button rule, scoped to the Contact page only (as asked) - every other
+  button on the site keeps the standard 10-12px radius.
+  Also added a Contact-page-only sticky two-column FAQ
+  (`components/contact/ContactFaq.tsx`): a "FAQ" pill badge and "Contact
+  Questions" heading stay sticky in the left column while a right-column
+  accordion (one answer open at a time, +/- icon toggle) scrolls past it,
+  recolored into Quick Sort's own light tokens (not the dark reference the
+  owner showed). Every other page keeps its existing plain, single-open
+  `FaqAccordion` - this sticky layout is Contact-only, by the owner's own
+  instruction.
+- **2026-12-12** - Added a small playful "drag these tiles" banner to the
+  Contact page (`components/contact/ContactFallingWords.tsx`): short
+  phrases about Quick Sort (no login, no upload, 100% in your browser,
+  totally free...) fall in and can be dragged, built directly on
+  `matter-js` (MIT licensed, a real new dependency). This is a fresh,
+  from-scratch implementation of the "falling draggable text" idea the
+  owner asked for (a React Bits "FallingText" integration prompt was
+  pasted in full) rather than an adaptation of that component's exact
+  source, since that source wasn't available to vendor byte-for-byte at
+  build time - writing it fresh on `matter-js` directly also sidesteps the
+  MicroSlats-style Commons Clause question entirely (no React Bits code is
+  used here). Fully static (plain wrapped pills, no physics, no drag) when
+  `prefers-reduced-motion: reduce` is set. Home-page-hero-only rule in
+  CLAUDE.md is unaffected - this only ever renders on `/contact/`.
+  Fixed one real bug while building this: the physics world initially had
+  a top "ceiling" wall meant to keep dragged tiles from flying off-screen,
+  but every tile starts well above the visible box and has to fall down
+  *through* that space to land in it - so the tiles collided with their
+  own ceiling and froze a few dozen pixels above the box, never visible.
+  Removed the ceiling (floor + tall side walls only); verified with a
+  single Playwright session reading each tile's transform at several
+  points in time (not just comparing separate page loads, which hid the
+  bug behind normal per-load randomness).
+- **2026-12-12** - License exception: added the React Bits "HoldButton"
+  component (JS + CSS variant, dependency: none beyond React itself) to
+  replace every plain `<a download>` button with a "hold to download"
+  interaction across all converter tools and the Contact page's PDF
+  downloads, per the owner's request and pasted component source. Same
+  named exception as MicroSlats in CLAUDE.md's Tool rules license list
+  (React Bits code is MIT + Commons Clause, not plain MIT/Apache-2.0/BSD/
+  ISC) - approved by the owner, low risk for the same reason as MicroSlats:
+  Quick Sort's value is the converter tools, not a button's hold
+  animation. Vendored (not rewritten) at
+  `components/tools/converter/hold-button/HoldButton.tsx` (converted to
+  TypeScript) and `HoldButton.css` (unchanged), wrapped by
+  `components/tools/converter/HoldDownloadButton.tsx` which themes it with
+  Quick Sort's own red fill instead of the component's purple default and
+  triggers the real file download (a hidden `<a download>`) only once the
+  hold completes - a quick click no longer downloads anything by itself,
+  verified in a real browser (quick click: no download; holding past the
+  900ms threshold: download fires).
+- **2026-12-12** - Fixed the "no loading ring" bug the owner reported on
+  Markdown to PDF (and, on inspection, on Text to PDF and the images-to-PDF
+  tools too): those three workspaces never had the blurred
+  percent-ring loading overlay CLAUDE.md's Workspace flow section asks
+  for - they only swapped the button's own label to "Converting...". The
+  image-based converters already had this overlay, so it was pulled out
+  into one shared `components/tools/converter/ProgressOverlay.tsx`
+  (`ProgressRing`, `ProgressOverlay`, `useFakeProgress` for a single
+  whole-file task with no real step count, and `ensureMinDuration` so even
+  a near-instant one-file conversion still shows the overlay for a short,
+  honest moment instead of flashing) and wired into all four converter
+  workspaces, so every converter tool now shows the same ring, title,
+  progress bar and (where cancellable) Cancel button.

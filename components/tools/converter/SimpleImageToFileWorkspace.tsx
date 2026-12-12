@@ -3,8 +3,10 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Download, RotateCcw, Upload, X } from "lucide-react";
+import { RotateCcw, Upload, X } from "lucide-react";
 import { MAX_FILES_PER_BATCH, MAX_FILE_SIZE_BYTES } from "@/config/limits";
+import ProgressOverlay, { ensureMinDuration } from "@/components/tools/converter/ProgressOverlay";
+import HoldDownloadButton from "@/components/tools/converter/HoldDownloadButton";
 
 type FileItem = {
   id: string;
@@ -31,23 +33,6 @@ function outputName(originalName: string, extension: string): string {
     .replace(/[\\/:*?"<>|]+/g, "-")
     .trim();
   return `${base || "image"}.${extension}`;
-}
-
-function ProgressRing({ percent }: { percent: number }) {
-  return (
-    <div className="relative h-28 w-28 shrink-0">
-      <div
-        className="absolute inset-0 rounded-full transition-[background]"
-        style={{
-          background: `conic-gradient(var(--color-primary) ${percent * 3.6}deg, var(--color-border-decorative) 0deg)`,
-        }}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-[7px] flex items-center justify-center rounded-full bg-surface">
-        <span className="font-heading text-xl font-bold text-ink">{percent}%</span>
-      </div>
-    </div>
-  );
 }
 
 /**
@@ -181,6 +166,7 @@ export default function SimpleImageToFileWorkspace({
     setPhase("processing");
     setProgress({ done: 0, total: toRun.length });
     let succeeded = 0;
+    const startedAt = performance.now();
 
     for (const item of toRun) {
       if (cancelRef.current) break;
@@ -208,6 +194,7 @@ export default function SimpleImageToFileWorkspace({
       }
     }
 
+    await ensureMinDuration(startedAt);
     setPhase(cancelRef.current || succeeded === 0 ? "idle" : "success");
   };
 
@@ -306,14 +293,7 @@ export default function SimpleImageToFileWorkspace({
                   )}
                 </div>
                 {item.status === "done" && item.resultUrl && (
-                  <a
-                    href={item.resultUrl}
-                    download={item.resultName}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-[10px] border border-primary px-3 text-sm font-semibold text-primary transition-colors hover:bg-primary-soft"
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Download
-                  </a>
+                  <HoldDownloadButton href={item.resultUrl} download={item.resultName ?? "file"} size="sm" />
                 )}
                 <button
                   type="button"
@@ -382,44 +362,13 @@ export default function SimpleImageToFileWorkspace({
         </div>
       )}
 
-      <AnimatePresence>
-        {phase === "processing" && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: reducedMotion ? 0.1 : 0.25 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/20 p-4 backdrop-blur-sm"
-          >
-            <motion.div
-              initial={{ opacity: 0, scale: reducedMotion ? 1 : 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: reducedMotion ? 1 : 0.95 }}
-              transition={{ duration: reducedMotion ? 0.1 : 0.25 }}
-              className="flex w-full max-w-sm flex-col items-center gap-4 rounded-3xl bg-surface p-8 shadow-xl"
-            >
-              <ProgressRing percent={percent} />
-              <p className="font-heading text-lg font-semibold text-ink">Converting your images</p>
-              <p className="text-sm text-text-muted">
-                {progress.done === progress.total ? "Done!" : `${progress.done} of ${progress.total}`}
-              </p>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-border-decorative">
-                <div
-                  className="h-full rounded-full bg-primary transition-[width] duration-300"
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
-              <button
-                type="button"
-                onClick={cancel}
-                className="rounded-[10px] border border-border-control px-5 py-2 text-sm font-medium text-ink transition-colors hover:bg-surface-raised"
-              >
-                Cancel
-              </button>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <ProgressOverlay
+        open={phase === "processing"}
+        percent={percent}
+        title="Converting your images"
+        statusLine={progress.done === progress.total ? "Done!" : `${progress.done} of ${progress.total}`}
+        onCancel={cancel}
+      />
     </div>
   );
 }

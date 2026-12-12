@@ -1,9 +1,11 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
-import { Download, FolderOpen, RotateCcw, Upload, X } from "lucide-react";
+import { FolderOpen, RotateCcw, Upload, X } from "lucide-react";
 import { MAX_FILES_PER_BATCH, MAX_FILE_SIZE_BYTES } from "@/config/limits";
 import { detectRealFormat } from "@/engines/image/convert";
+import ProgressOverlay, { ensureMinDuration, useFakeProgress } from "@/components/tools/converter/ProgressOverlay";
+import HoldDownloadButton from "@/components/tools/converter/HoldDownloadButton";
 
 type Phase = "idle" | "processing" | "success";
 
@@ -25,6 +27,7 @@ export default function ImagesToPdfWorkspace({ acceptHint }: { acceptHint: strin
   const [phase, setPhase] = useState<Phase>("idle");
   const [pdfUrl, setPdfUrl] = useState<string | null>(null);
   const [pdfSize, setPdfSize] = useState<number | null>(null);
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const addFiles = async (incoming: FileList | File[]) => {
     setError(null);
@@ -75,12 +78,15 @@ export default function ImagesToPdfWorkspace({ acceptHint }: { acceptHint: strin
     if (files.length === 0) return;
     setPhase("processing");
     setError(null);
+    const startedAt = performance.now();
     try {
       const { imagesToPdf } = await import("@/engines/pdf/images-to-pdf");
       const blob = await imagesToPdf(files.map((f) => f.file));
       if (pdfUrl) URL.revokeObjectURL(pdfUrl);
       setPdfUrl(URL.createObjectURL(blob));
       setPdfSize(blob.size);
+      setPercent(100);
+      await ensureMinDuration(startedAt);
       setPhase("success");
     } catch (err) {
       setError(err instanceof Error ? err.message : "That couldn't be converted to a PDF.");
@@ -95,14 +101,7 @@ export default function ImagesToPdfWorkspace({ acceptHint }: { acceptHint: strin
           Your PDF is ready - {files.length} page{files.length === 1 ? "" : "s"}
         </p>
         <p className="text-sm text-text-muted">{((pdfSize ?? 0) / 1024).toFixed(0)} KB</p>
-        <a
-          href={pdfUrl}
-          download="images.pdf"
-          className="inline-flex h-12 items-center gap-2 rounded-[12px] bg-primary px-8 font-heading font-semibold text-white transition-colors hover:bg-primary-hover"
-        >
-          <Download className="h-4 w-4" aria-hidden="true" />
-          Download PDF
-        </a>
+        <HoldDownloadButton href={pdfUrl} download="images.pdf" label="Hold to download PDF" />
         <button
           type="button"
           onClick={startOver}
@@ -229,6 +228,13 @@ export default function ImagesToPdfWorkspace({ acceptHint }: { acceptHint: strin
           </div>
         </>
       )}
+
+      <ProgressOverlay
+        open={phase === "processing"}
+        percent={percent}
+        title="Converting your images"
+        statusLine={percent >= 100 ? "Done!" : "Working..."}
+      />
     </div>
   );
 }
