@@ -26,6 +26,10 @@ export const metadata: Metadata = {
   title: "Quick Sort - Free PDF and Image Tools Online",
   description:
     "Merge, split, convert and edit PDF and image files in your browser. Free, no sign up, no watermark. Everything you need, all in one place.",
+  // The site is still being built and tested - keep every page out of
+  // search engines until the owner is ready to launch. Remove this once
+  // launch-ready (see docs/PROGRESS.md).
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
