@@ -293,3 +293,35 @@ browser gets skipped (not published) and logged with its reason in
   use). Verified: all 6 new pages return 200 and build; typecheck/lint/
   unit tests green; real screenshots confirmed the logo, the fixed drawer,
   and the full footer all render correctly on both mobile and desktop.
+
+## Tools directory, header split, footer and hover polish (2026-12-12, owner-requested)
+
+- Built `/tools/` (`app/tools/page.tsx` + `components/tools/ToolsDirectory.tsx`):
+  a real "All Tools" page - search box with live count, jump-to-category
+  pills, and a card grid per category (Image Converters / PDF Tools /
+  Text & Code Tools), built from PUBLISHED registry entries only. Fixes the
+  footer/related-tools/header links that pointed at `/tools/` before it
+  existed (was 404ing on the live preview).
+- Split the header's single "Tools" dropdown into two, matching Momentix's
+  own Tools/Converters nav split: "Tools" (utility tools: Base64, URL,
+  Color, Unit, Timestamp) and "Converters" (image + PDF, grouped by
+  category with a search box), each a separate desktop dropdown and a
+  separate collapsible accordion section in the mobile drawer (tap to
+  expand/collapse, not always-open flat lists as before).
+- Renamed category labels across header/tools-page/footer to match
+  Momentix's own naming: "Image Converters", "PDF Tools", "Text & Code
+  Tools" (was "Utilities").
+- Rebuilt the footer's tool columns: dropped the per-file-category labels
+  ("Image Tools"/"PDF Tools") and replaced with a flat "Tools" column
+  (utilities) and a flat "Converters" column (image+pdf+document), each
+  capped and ending in a "View all tools"/"View all converters" link, plus
+  the existing Company column - matches the reference footer layout.
+- Added a subtle hover "lift" (translate-y + soft shadow + icon
+  micro-scale) to the related-tools cards and the new tools-directory
+  cards, and a "View all tools" link under every tool page's Related
+  tools section.
+- Verified with a real headless browser: `/tools/` desktop and mobile,
+  the Converters dropdown open, the mobile drawer's Converters accordion
+  expanded, and the footer/related-tools layout - all screenshotted, not
+  just "build succeeded".
+- typecheck/lint/unit tests/build all green.

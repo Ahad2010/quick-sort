@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { publishedTools } from "@/tools/registry";
+import type { ToolCategory } from "@/tools/types";
+import { toolContentBySlug } from "@/content/tools";
+import ToolsDirectory, { type DirectoryGroup } from "@/components/tools/ToolsDirectory";
+
+export const metadata: Metadata = {
+  title: "All Tools - Free Image, PDF and Utility Converters | Quick Sort",
+  description:
+    "Every free Quick Sort tool in one place: image converters, PDF converters and everyday utilities like Base64, URL, color, unit and timestamp conversion. Nothing is ever uploaded.",
+  alternates: { canonical: "/tools/" },
+};
+
+const GROUP_ORDER: { id: string; category: ToolCategory; label: string; blurb: string }[] = [
+  {
+    id: "image-converters",
+    category: "image",
+    label: "Image Converters",
+    blurb: "Switch between JPG, PNG, WEBP, AVIF, SVG, BMP, GIF and ICO, resize DPI and encode to Base64.",
+  },
+  {
+    id: "pdf-tools",
+    category: "pdf",
+    label: "PDF Tools",
+    blurb: "Turn images, plain text and Markdown into a PDF you can download straight away.",
+  },
+  {
+    id: "document-converters",
+    category: "document",
+    label: "Document Converters",
+    blurb: "Convert between everyday document and data formats.",
+  },
+  {
+    id: "text-code-tools",
+    category: "utilities",
+    label: "Text & Code Tools",
+    blurb: "Quick everyday conversions: Base64, URL encoding, color formats, units and timestamps.",
+  },
+];
+
+export default function ToolsPage() {
+  const tools = publishedTools();
+  const toolCount = tools.length;
+
+  const groups: DirectoryGroup[] = GROUP_ORDER.map(({ id, category, label, blurb }) => ({
+    id,
+    label,
+    blurb,
+    tools: tools
+      .filter((tool) => tool.category === category)
+      .map((tool) => ({
+        slug: tool.slug,
+        name: tool.name,
+        icon: tool.icon,
+        description: toolContentBySlug(tool.slug)?.intro ?? "",
+      })),
+  })).filter((group) => group.tools.length > 0);
+
+  return (
+    <main className="mx-auto w-full max-w-[1320px] px-4 py-12 sm:px-6 sm:py-16">
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-text-muted">
+        <Link href="/" className="hover:text-primary">
+          Home
+        </Link>
+        <span className="mx-2">/</span>
+        <span className="text-ink">All Tools</span>
+      </nav>
+
+      <div className="mb-10 flex flex-col gap-4">
+        <h1 className="font-heading text-3xl font-extrabold text-ink sm:text-4xl">All Quick Sort Tools</h1>
+        <p className="max-w-2xl text-lg text-text-muted">
+          {toolCount} free tools - image and PDF converters plus everyday utilities - all running fully in
+          your browser. No uploads, no sign-up, no watermark. Search below or jump to a category.
+        </p>
+      </div>
+
+      <ToolsDirectory groups={groups} />
+    </main>
+  );
+}

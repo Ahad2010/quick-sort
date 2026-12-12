@@ -339,9 +339,9 @@ export default async function ToolPage({
                 <Link
                   key={related.slug}
                   href={`/${related.slug}/`}
-                  className="flex flex-col gap-3 rounded-2xl border border-border-decorative bg-surface p-4 transition-colors hover:border-primary"
+                  className="group flex flex-col gap-3 rounded-2xl border border-border-decorative bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_8px_24px_rgba(31,36,39,0.08)]"
                 >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary">
+                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary transition-transform duration-200 group-hover:scale-105">
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span>
@@ -352,6 +352,12 @@ export default async function ToolPage({
               );
             })}
           </div>
+          <Link
+            href="/tools/"
+            className="mt-5 inline-block text-sm font-semibold text-primary hover:underline"
+          >
+            View all tools &rarr;
+          </Link>
         </section>
       )}
     </main>
