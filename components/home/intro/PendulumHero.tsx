@@ -201,7 +201,7 @@ export default function PendulumHero({ reducedMotion }: { reducedMotion: boolean
   const textKey = `${pairIndex}-${phase}`;
 
   return (
-    <div ref={stageRef} className="relative mx-auto w-full max-w-4xl px-4 pt-2 sm:pt-4">
+    <div ref={stageRef} className="relative mx-auto w-full max-w-4xl px-4">
       {!reducedMotion && (
         <div ref={anchorRef} className="pointer-events-none absolute left-1/2 top-0 h-0 w-0 -translate-x-1/2">
           <div

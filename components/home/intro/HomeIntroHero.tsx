@@ -62,6 +62,7 @@ export default function HomeIntroHero() {
     let target = 0;
     let running = false;
     let visible = !document.hidden;
+    let done = false;
 
     const isMobile = () => window.innerWidth < 640;
 
@@ -115,9 +116,15 @@ export default function HomeIntroHero() {
       }
 
       if (p > 0.85 && !heroVisible) setHeroVisible(true);
+      if (p >= 1) done = true;
     };
 
+    // Once the logo has fully docked into the header and the hero has
+    // revealed, the intro never plays in reverse: scrolling back up stays on
+    // the finished state (header + hero, no preloader) instead of replaying
+    // the reveal/hide animation a second time.
     const readProgress = () => {
+      if (done) return 1;
       const span = window.innerHeight * SCROLL_DISTANCE;
       const top = track.getBoundingClientRect().top;
       return clamp(-top / span, 0, 1);
@@ -237,7 +244,7 @@ export default function HomeIntroHero() {
       )}
 
       <section
-        className={`relative overflow-hidden pb-20 pt-6 transition-opacity duration-500 sm:pb-28 ${
+        className={`relative overflow-hidden pb-20 pt-0 transition-opacity duration-500 sm:pb-28 ${
           reducedMotion || heroVisible ? "opacity-100" : "opacity-0"
         }`}
       >
