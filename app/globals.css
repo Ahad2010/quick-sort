@@ -73,6 +73,76 @@ body {
   }
 }
 
+/* Home intro "scroll down" hint (components/home/intro/HomeIntroHero.tsx) -
+   a small bouncing dot inside the mouse pill and a soft moving line under it. */
+@keyframes qs-scroll-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(4px);
+    opacity: 0.4;
+  }
+}
+
+.qs-scroll-dot {
+  animation: qs-scroll-dot 1.6s infinite ease-in-out;
+  transform-origin: center;
+}
+
+@keyframes qs-scroll-line {
+  0% {
+    opacity: 0.2;
+    transform: scaleY(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  100% {
+    opacity: 0.2;
+    transform: scaleY(0.3);
+  }
+}
+
+.qs-scroll-line {
+  transform-origin: top;
+  animation: qs-scroll-line 1.8s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-scroll-dot,
+  .qs-scroll-line {
+    animation: none;
+  }
+}
+
+/* Hero pendulum headline swap (components/home/intro/PendulumHero.tsx) - a
+   quick crossfade + lift each time the rope's swing swaps the whole phrase,
+   instead of the words popping in instantly. */
+@keyframes qs-headline-swap {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.qs-headline-swap {
+  animation: qs-headline-swap 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-headline-swap {
+    animation: none;
+  }
+}
+
 /* Rich text editor extra fonts (engines/pdf/embedded-fonts.ts) - self-hosted
    @font-face rules so the live preview renders the exact fonts the PDF
    embeds, with no external request. */
