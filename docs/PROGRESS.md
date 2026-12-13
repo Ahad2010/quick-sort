@@ -665,3 +665,18 @@ Owner asked to check every tool page and the header at 320px, 375px and
   `reducedMotion: "reduce"` - `animationName` resolves to `none`).
 - Verified with real screenshots at 1280px and 375px: no overflow, button
   and heading sit comfortably inside the header/footer layout on both.
+
+## Branded download filenames + category-colored /tools/ icon tiles (owner request, 2026-12-13)
+- Generic download names ("document.pdf", "merged.pdf", "images.pdf",
+  "html-render.png", "compressed.{format}", "qrcode.png/svg") now carry a
+  "quicksort-" prefix, matching the convention already used for ZIP
+  downloads ("quicksort-files.zip" etc.) - per-file downloads that already
+  reuse the uploaded file's own name are left as-is (CLAUDE.md: safe
+  download names, never overwrite the original).
+- `/tools/` directory page: every tool's icon tile now uses its category's
+  accent color (same `CATEGORY_ACCENT_TEXT`/`CATEGORY_ACCENT_BG` maps as
+  the header's mega menu) instead of one flat primary-red tile for every
+  category - PDF tools red, Image tools purple, Document tools blue,
+  Utilities green. `DirectoryTool` gained a `category` field, threaded
+  through from `app/tools/page.tsx`. Verified with real screenshots: Image
+  Converters section renders purple tiles, PDF Tools renders red tiles.

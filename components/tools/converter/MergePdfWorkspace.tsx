@@ -187,7 +187,7 @@ export default function MergePdfWorkspace() {
             Merge {items.length > 1 ? `${items.length} PDFs` : "PDFs"}
           </button>
         )}
-        {phase === "success" && resultUrl && <HoldDownloadButton href={resultUrl} download="merged.pdf" />}
+        {phase === "success" && resultUrl && <HoldDownloadButton href={resultUrl} download="quicksort-merged.pdf" />}
         {items.length > 0 && (
           <button
             type="button"

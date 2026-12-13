@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search } from "lucide-react";
+import type { ToolCategory } from "@/tools/types";
 import { toolIcon } from "./toolIcons";
 import NewBadge from "./NewBadge";
 
@@ -11,7 +12,24 @@ export type DirectoryTool = {
   name: string;
   icon: string;
   description: string;
+  category: ToolCategory;
   isNew?: boolean;
+};
+
+// Same category accent mapping as the header's mega menu (components/layout/
+// Header.tsx) - static class-name maps, not a template string, so Tailwind
+// can see every class literally and won't tree-shake it out.
+const CATEGORY_ACCENT_TEXT: Record<ToolCategory, string> = {
+  image: "text-category-image",
+  pdf: "text-category-pdf",
+  document: "text-category-document",
+  utilities: "text-category-utilities",
+};
+const CATEGORY_ACCENT_BG: Record<ToolCategory, string> = {
+  image: "bg-category-image-tint",
+  pdf: "bg-category-pdf-tint",
+  document: "bg-category-document-tint",
+  utilities: "bg-category-utilities-tint",
 };
 
 export type DirectoryGroup = {
@@ -86,13 +104,17 @@ export default function ToolsDirectory({ groups }: { groups: DirectoryGroup[] })
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group.tools.map((tool) => {
               const Icon = toolIcon(tool.icon);
+              const accentText = CATEGORY_ACCENT_TEXT[tool.category];
+              const accentBg = CATEGORY_ACCENT_BG[tool.category];
               return (
                 <Link
                   key={tool.slug}
                   href={`/${tool.slug}/`}
                   className="group flex flex-col gap-3 rounded-2xl border border-border-decorative bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_8px_24px_rgba(31,36,39,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary transition-transform duration-200 group-hover:scale-105">
+                  <span
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${accentBg} ${accentText}`}
+                  >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <span>

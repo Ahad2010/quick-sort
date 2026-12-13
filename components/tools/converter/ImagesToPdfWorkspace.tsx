@@ -101,7 +101,7 @@ export default function ImagesToPdfWorkspace({ acceptHint }: { acceptHint: strin
           Your PDF is ready - {files.length} page{files.length === 1 ? "" : "s"}
         </p>
         <p className="text-sm text-text-muted">{((pdfSize ?? 0) / 1024).toFixed(0)} KB</p>
-        <HoldDownloadButton href={pdfUrl} download="images.pdf" label="Hold to download PDF" />
+        <HoldDownloadButton href={pdfUrl} download="quicksort-images.pdf" label="Hold to download PDF" />
         <button
           type="button"
           onClick={startOver}

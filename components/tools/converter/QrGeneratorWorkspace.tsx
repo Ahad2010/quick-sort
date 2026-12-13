@@ -119,8 +119,8 @@ export default function QrGeneratorWorkspace() {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={pngUrl} alt="Generated QR code" width={240} height={240} className="h-60 w-60 rounded-xl bg-white p-2" />
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <HoldDownloadButton href={pngUrl} download="qrcode.png" label="Hold to download PNG" size="sm" />
-            {svgUrl && <HoldDownloadButton href={svgUrl} download="qrcode.svg" label="Hold to download SVG" size="sm" />}
+            <HoldDownloadButton href={pngUrl} download="quicksort-qrcode.png" label="Hold to download PNG" size="sm" />
+            {svgUrl && <HoldDownloadButton href={svgUrl} download="quicksort-qrcode.svg" label="Hold to download SVG" size="sm" />}
           </div>
         </div>
       )}
