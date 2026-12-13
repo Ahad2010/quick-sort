@@ -739,3 +739,34 @@ Owner asked to check every tool page and the header at 320px, 375px and
   them to PNG with `pdftoppm` - each font visibly renders in its own
   distinct style with clean, non-overlapping text; `pdftotext` confirms
   the text is real, extractable text, not an image.
+
+## 2026-12-13: World Clock / Time Zone Comparison tool (new, Release 1 utilities)
+
+- New tool at `/world-clock/`: compares live time across countries against a
+  fixed Pakistan (Asia/Karachi) base, requested by name by the owner.
+- `engines/text/timezone.ts`: `TIMEZONE_COUNTRIES` (54 countries with real
+  IANA zone ids), `getOffsetMinutes` (live offset, correctly follows DST
+  since it's computed per-instant rather than hard-coded), `formatOffsetDiff`
+  (e.g. "3h 30m ahead of", "5h behind", "Same time as"), `formatZonedTime`.
+- `components/tools/converter/TimezoneCompareWorkspace.tsx`: Pakistan is a
+  fixed base card; add/remove any number of countries from a dropdown, each
+  with a live-ticking clock (updates every second) and its offset vs
+  Pakistan.
+- Registry entry `world-clock` (category: utilities, icon: Globe), wired into
+  `app/[tool]/page.tsx`'s `supportedEngineKinds` and render block, and into
+  `content/tools/index.ts` (this was missed on the first pass and caused a
+  404 until added - the registry/types/page wiring alone isn't enough, the
+  content map entry is required too).
+- `content/tools/world-clock.ts`: full content (title, intro, how-to,
+  features, limits, guide sections, FAQ).
+- Found and fixed a wording bug during verification: the offset line read
+  "X ahead of Pakistan" (correct) but also "X behind of Pakistan" (wrong
+  preposition) - `formatOffsetDiff` now returns the full phrase with the
+  right preposition for each direction ("ahead of" / "behind" / "Same time
+  as"), and the component appends "Pakistan" after it.
+- Verified with a real Playwright run: added USA/UK/Dubai/Japan/Saudi
+  Arabia, confirmed clocks tick live and offsets read correctly (e.g. "10h
+  behind Pakistan", "4h ahead of Pakistan"), confirmed screenshots at
+  1280px and 375px show no overflow and a clean layout.
+- Full quality gate passed: typecheck, lint, 27/27 unit tests,
+  `rm -rf out .next && pnpm run build` (73 static tool pages generated).

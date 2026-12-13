@@ -22,6 +22,7 @@ import urlEncoderDecoder from "./url-encoder-decoder";
 import colorConverter from "./color-converter";
 import unitConverter from "./unit-converter";
 import timestampConverter from "./timestamp-converter";
+import worldClock from "./world-clock";
 import caseConverter from "./case-converter";
 import imageConverter from "./image-converter";
 import qrCodeGenerator from "./qr-code-generator";
@@ -85,6 +86,7 @@ const CONTENT: Record<string, ToolContent> = {
   "color-converter": colorConverter,
   "unit-converter": unitConverter,
   "timestamp-converter": timestampConverter,
+  "world-clock": worldClock,
   "case-converter": caseConverter,
   "image-converter": imageConverter,
   "qr-code-generator": qrCodeGenerator,
