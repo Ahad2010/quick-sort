@@ -201,7 +201,7 @@ export default function PendulumHero({ reducedMotion }: { reducedMotion: boolean
   const textKey = `${pairIndex}-${phase}`;
 
   return (
-    <div ref={stageRef} className="relative mx-auto w-full max-w-4xl px-4 pt-10 sm:pt-16">
+    <div ref={stageRef} className="relative mx-auto w-full max-w-4xl px-4 pt-2 sm:pt-4">
       {!reducedMotion && (
         <div ref={anchorRef} className="pointer-events-none absolute left-1/2 top-0 h-0 w-0 -translate-x-1/2">
           <div
@@ -215,7 +215,7 @@ export default function PendulumHero({ reducedMotion }: { reducedMotion: boolean
               alt=""
               draggable={false}
               aria-hidden="true"
-              className="absolute left-1/2 top-full h-11 w-auto max-w-none -translate-x-1/2 select-none drop-shadow-[0_8px_16px_rgba(31,36,39,0.25)] sm:h-14"
+              className="absolute left-1/2 top-full h-12 w-auto max-w-none -translate-x-1/2 select-none drop-shadow-[0_8px_16px_rgba(31,36,39,0.25)] sm:h-16"
             />
           </div>
         </div>
