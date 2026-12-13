@@ -83,6 +83,10 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "unit-converter", slug: "unit-converter", name: "Unit Converter", aliases: [], category: "utilities", release: 1, icon: "Ruler", status: "published", template: "text-workspace", engine: { kind: "unit-convert" }, next: ["color-converter"], related: ["color-converter", "timestamp-converter"] },
   { id: "timestamp-converter", slug: "timestamp-converter", name: "Timestamp Converter", aliases: ["unix timestamp converter"], category: "utilities", release: 1, icon: "Clock", status: "published", template: "text-workspace", engine: { kind: "timestamp-convert" }, next: ["unit-converter"], related: ["unit-converter", "color-converter"] },
 
+  // --- Added from the owner's fuller tool list (2026-12-13): world clock /
+  // time zone comparison, requested by name. ---
+  { id: "world-clock", slug: "world-clock", name: "World Clock - Time Zone Converter", aliases: ["timezone converter", "time zone comparison", "pakistan time converter"], category: "utilities", release: 1, icon: "Globe", status: "published", template: "text-workspace", engine: { kind: "timezone-compare" }, next: ["timestamp-converter"], related: ["timestamp-converter", "unit-converter"], isNew: true },
+
   // --- Extra converters found in Momentix-Tool, not in the original 40
   // (see docs/DECISIONS.md, "Momentix converter catalogue") ---
   { id: "jpg-to-avif", slug: "jpg-to-avif", name: "JPG to AVIF", aliases: ["jpeg to avif"], category: "image", release: 1, icon: "Image", status: "planned", template: "converter", engine: { kind: "image-convert", from: "jpg", to: "avif" }, next: [], related: [] },

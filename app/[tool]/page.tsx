@@ -23,6 +23,7 @@ import ImageCompressorWorkspace from "@/components/tools/converter/ImageCompress
 import QrGeneratorWorkspace from "@/components/tools/converter/QrGeneratorWorkspace";
 import QrReaderWorkspace from "@/components/tools/converter/QrReaderWorkspace";
 import FontMakerWorkspace from "@/components/tools/converter/FontMakerWorkspace";
+import TimezoneCompareWorkspace from "@/components/tools/converter/TimezoneCompareWorkspace";
 import PdfToImageWorkspace from "@/components/tools/converter/PdfToImageWorkspace";
 import PdfToTextLikeWorkspace from "@/components/tools/converter/PdfToTextLikeWorkspace";
 import ImagesToPdfWorkspace from "@/components/tools/converter/ImagesToPdfWorkspace";
@@ -151,6 +152,7 @@ export default async function ToolPage({
     "qr-generate",
     "qr-read",
     "font-preview",
+    "timezone-compare",
     "images-to-pdf",
     "text-to-pdf",
     "markdown-to-pdf",
@@ -336,6 +338,7 @@ export default async function ToolPage({
             {tool.engine.kind === "qr-generate" && <QrGeneratorWorkspace />}
             {tool.engine.kind === "qr-read" && <QrReaderWorkspace />}
             {tool.engine.kind === "font-preview" && <FontMakerWorkspace />}
+            {tool.engine.kind === "timezone-compare" && <TimezoneCompareWorkspace />}
             {tool.engine.kind === "images-to-pdf" && (
               <ImagesToPdfWorkspace
                 acceptHint={tool.slug === "jpg-to-pdf" ? "JPG" : tool.slug === "png-to-pdf" ? "PNG" : "image"}
