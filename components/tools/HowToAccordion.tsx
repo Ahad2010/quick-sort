@@ -50,7 +50,7 @@ export default function HowToAccordion({ title, steps }: { title: string; steps:
                 transition={{ duration: 0.25, ease: "easeInOut" }}
                 className="overflow-hidden"
               >
-                <p className="px-5 pb-4 pl-14 text-text-muted">{detail}</p>
+                <p className="break-words px-5 pb-4 pl-14 text-text-muted">{detail}</p>
               </motion.div>
             </div>
           );

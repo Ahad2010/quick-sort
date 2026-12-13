@@ -266,29 +266,31 @@ export default function RichTextPdfWorkspace() {
 
   return (
     <div className="mx-auto flex w-full max-w-4xl flex-col gap-3 rounded-3xl border border-border-decorative bg-surface p-4 sm:p-6">
-      <div className="flex items-center justify-between gap-2 sm:hidden">
-        <div className="inline-flex rounded-[10px] border border-border-control p-1">
-          <button
-            type="button"
-            onClick={() => setMobileView("edit")}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-[7px] px-3 text-sm font-semibold transition-colors ${
-              mobileView === "edit" ? "bg-primary text-white" : "text-ink"
-            }`}
-          >
-            <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-            Edit
-          </button>
-          <button
-            type="button"
-            onClick={() => setMobileView("preview")}
-            className={`inline-flex h-8 items-center gap-1.5 rounded-[7px] px-3 text-sm font-semibold transition-colors ${
-              mobileView === "preview" ? "bg-primary text-white" : "text-ink"
-            }`}
-          >
-            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-            Preview
-          </button>
-        </div>
+      <div className="flex items-center gap-2 sm:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileView("edit")}
+          className={`inline-flex h-10 items-center gap-1.5 rounded-[12px] border px-4 text-sm font-semibold transition-colors ${
+            mobileView === "edit"
+              ? "border-primary bg-primary text-white"
+              : "border-border-control text-ink hover:bg-surface-raised"
+          }`}
+        >
+          <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+          Edit
+        </button>
+        <button
+          type="button"
+          onClick={() => setMobileView("preview")}
+          className={`inline-flex h-10 items-center gap-1.5 rounded-[12px] border px-4 text-sm font-semibold transition-colors ${
+            mobileView === "preview"
+              ? "border-primary bg-primary text-white"
+              : "border-border-control text-ink hover:bg-surface-raised"
+          }`}
+        >
+          <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+          Preview
+        </button>
       </div>
 
       <div

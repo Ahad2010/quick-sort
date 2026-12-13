@@ -40,7 +40,7 @@ export default function FaqAccordion({
               transition={{ duration: 0.25, ease: "easeInOut" }}
               className="overflow-hidden"
             >
-              <p className="pt-3 text-text-muted">{item.answer}</p>
+              <p className="break-words pt-3 text-text-muted">{item.answer}</p>
             </motion.div>
           </div>
         );

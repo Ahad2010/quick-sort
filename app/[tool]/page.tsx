@@ -263,7 +263,7 @@ export default async function ToolPage({
             aria-label="Quick answer"
             className="order-3 mx-auto w-full max-w-2xl rounded-2xl border-l-4 border-primary bg-primary-soft/40 p-4 text-left sm:order-2 sm:p-5"
           >
-            <p className="text-sm text-ink line-clamp-3 sm:line-clamp-none sm:text-base">
+            <p className="break-words text-sm text-ink line-clamp-3 sm:line-clamp-none sm:text-base">
               <span className="font-heading font-bold">Quick answer: </span>
               {content.quickAnswer}
             </p>
@@ -369,13 +369,13 @@ export default async function ToolPage({
 
       <HowToAccordion title={`How do you use the ${content.h1}?`} steps={content.howTo} />
 
-      <section className="mx-auto flex max-w-3xl min-w-0 flex-col gap-8">
+      <section className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-8">
         {content.guideSections.map((guideSection, index) => (
           <div key={guideSection.heading} className="min-w-0">
-            <h2 className="font-heading text-xl font-bold text-ink">{guideSection.heading}</h2>
+            <h2 className="break-words font-heading text-xl font-bold text-ink">{guideSection.heading}</h2>
             <div className="mt-3 flex flex-col gap-3 text-text-muted">
               {guideSection.paragraphs.map((paragraph, pIndex) => (
-                <p key={pIndex}>{paragraph}</p>
+                <p key={pIndex} className="break-words">{paragraph}</p>
               ))}
             </div>
 
@@ -421,7 +421,7 @@ export default async function ToolPage({
           <h2 className="font-heading text-xl font-bold text-ink">Features and limits</h2>
           <ul className="mt-3 flex flex-col gap-2 text-text-muted">
             {[...content.features, ...content.limits].map((line) => (
-              <li key={line}>- {line}</li>
+              <li key={line} className="break-words">- {line}</li>
             ))}
           </ul>
         </div>
