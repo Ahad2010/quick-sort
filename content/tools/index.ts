@@ -38,6 +38,10 @@ import pdfToText from "./pdf-to-text";
 import pdfToHtml from "./pdf-to-html";
 import pdfToMarkdown from "./pdf-to-markdown";
 import htmlToPdf from "./html-to-pdf";
+import jpgToBmp from "./jpg-to-bmp";
+import pngToBmp from "./png-to-bmp";
+import heicToJpg from "./heic-to-jpg";
+import heicToPng from "./heic-to-png";
 
 const CONTENT: Record<string, ToolContent> = {
   "jpg-to-png": jpgToPng,
@@ -79,6 +83,10 @@ const CONTENT: Record<string, ToolContent> = {
   "pdf-to-html": pdfToHtml,
   "pdf-to-markdown": pdfToMarkdown,
   "html-to-pdf": htmlToPdf,
+  "jpg-to-bmp": jpgToBmp,
+  "png-to-bmp": pngToBmp,
+  "heic-to-jpg": heicToJpg,
+  "heic-to-png": heicToPng,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];

@@ -58,6 +58,7 @@ export function outputFileName(originalName: string, toFormat: ImageFormat): str
 
 /** Feature-detects whether this browser can encode a canvas to the given format. */
 export async function canEncodeTo(format: ImageFormat): Promise<boolean> {
+  if (format === "bmp") return true; // encoded manually, not via canvas.toBlob
   if (typeof document === "undefined") return false;
   const canvas = document.createElement("canvas");
   canvas.width = 1;
@@ -133,6 +134,54 @@ async function decodeSvg(file: File): Promise<ImageBitmap> {
 }
 
 /**
+ * No browser can encode to BMP via canvas.toBlob, so a minimal uncompressed
+ * 24-bit BMP is built directly from the canvas's pixel data.
+ */
+function encodeBmp(canvas: HTMLCanvasElement): Blob {
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new ImageConversionError("Your browser could not draw this image.");
+  }
+  const { width, height } = canvas;
+  const { data } = ctx.getImageData(0, 0, width, height);
+  const rowSize = Math.ceil((width * 3) / 4) * 4; // rows padded to a multiple of 4 bytes
+  const pixelArraySize = rowSize * height;
+  const fileSize = 54 + pixelArraySize;
+
+  const buffer = new ArrayBuffer(fileSize);
+  const view = new DataView(buffer);
+
+  // BITMAPFILEHEADER
+  view.setUint8(0, 0x42); // 'B'
+  view.setUint8(1, 0x4d); // 'M'
+  view.setUint32(2, fileSize, true);
+  view.setUint32(10, 54, true); // pixel data offset
+
+  // BITMAPINFOHEADER
+  view.setUint32(14, 40, true); // header size
+  view.setInt32(18, width, true);
+  view.setInt32(22, height, true);
+  view.setUint16(26, 1, true); // planes
+  view.setUint16(28, 24, true); // bits per pixel
+  view.setUint32(34, pixelArraySize, true);
+
+  // BMP rows are bottom-to-top, pixels are BGR.
+  for (let y = 0; y < height; y++) {
+    const srcRow = height - 1 - y;
+    const rowOffset = 54 + y * rowSize;
+    for (let x = 0; x < width; x++) {
+      const srcIndex = (srcRow * width + x) * 4;
+      const dstIndex = rowOffset + x * 3;
+      view.setUint8(dstIndex, data[srcIndex + 2]); // B
+      view.setUint8(dstIndex + 1, data[srcIndex + 1]); // G
+      view.setUint8(dstIndex + 2, data[srcIndex]); // R
+    }
+  }
+
+  return new Blob([buffer], { type: "image/bmp" });
+}
+
+/**
  * Converts one image file to another raster format entirely in the browser:
  * decode -> draw on a canvas -> re-encode. No file data leaves the device.
  */
@@ -171,6 +220,10 @@ export async function convertImage(
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }
     ctx.drawImage(bitmap, 0, 0);
+
+    if (toFormat === "bmp") {
+      return encodeBmp(canvas);
+    }
 
     const blob: Blob | null = await new Promise((resolve) =>
       canvas.toBlob(resolve, IMAGE_MIME_TYPES[toFormat], quality),

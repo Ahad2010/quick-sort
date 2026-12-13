@@ -25,6 +25,7 @@ const TARGET_OPTIONS: { value: TargetFormat; label: string }[] = [
   { value: "jpg", label: "JPG" },
   { value: "png", label: "PNG" },
   { value: "webp", label: "WEBP" },
+  { value: "bmp", label: "BMP" },
   { value: "pdf", label: "PDF" },
 ];
 
