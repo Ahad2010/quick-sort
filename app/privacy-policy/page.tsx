@@ -4,7 +4,7 @@ import LegalPage from "@/components/legal/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy - Quick Sort (UK & US)",
   description:
-    "Quick Sort's privacy policy: your files are processed entirely in your browser and never uploaded. Covers UK GDPR, EU GDPR and US (CCPA) privacy rights, and our use of cookies and advertising.",
+    "Quick Sort's privacy policy: your files are processed in your browser and never uploaded. Covers UK GDPR, EU GDPR, US (CCPA) rights and cookies.",
   alternates: { canonical: "/privacy-policy/" },
 };
 
@@ -36,6 +36,12 @@ export default function PrivacyPolicyPage() {
           paragraphs: [
             "Like most websites, our hosting provider and any analytics or advertising service we use may automatically receive standard technical information when you visit - such as your IP address, browser type, device type, approximate location (derived from your IP address), the pages you visit, and referring/exit pages. This is standard web server and analytics log information, not something our tools read from your files.",
             "If this site later carries advertising (for example, Google AdSense) or analytics, those providers may set cookies or use similar technologies to measure traffic and serve relevant ads, as described in our Cookie Policy.",
+          ],
+        },
+        {
+          heading: "When you contact us",
+          paragraphs: [
+            "If you use the contact form, the name, email address and message you type are sent to us by email through our email delivery provider, Resend, so we can read and answer it. We use these details only to reply to you. The form doesn't store your message on this website, and you can ask us to delete our copy of your emails at any time.",
           ],
         },
         {

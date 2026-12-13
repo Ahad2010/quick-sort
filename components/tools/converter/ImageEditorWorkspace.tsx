@@ -195,6 +195,8 @@ export default function ImageEditorWorkspace() {
               crop={crop}
               zoom={zoom}
               rotation={rotation}
+              // Same order as the export (flip, then rotate), so the preview matches the download.
+              transform={`translate(${crop.x}px, ${crop.y}px) rotate(${rotation}deg) scale(${zoom * (flipHorizontal ? -1 : 1)}, ${zoom * (flipVertical ? -1 : 1)})`}
               aspect={aspect ?? naturalAspect ?? undefined}
               onCropChange={setCrop}
               onZoomChange={setZoom}

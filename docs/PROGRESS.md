@@ -980,3 +980,4 @@ Reduced motion: no CSS keyframes, no rotation/autoplay, scroll effects
 show final state. Checked: no sideways scroll at 320/375/768/1024/1440,
 no console errors, typecheck, lint, tests and static build (74 pages).
 Preloader / logo-into-header animation: not built yet (owner: later).
+- 2026-12-13 (round 2): faster tool tabs, TextLoop ribbons in place of the CSS marquee, word-by-word heading animation, hero search typewriter + quick-pick icons, elastic "Quick Sort" wordmark, sphere loads in ~1 s with a placeholder, image editor flip preview fixed, meta title/description fixes (home canonical + own title, 404 title, long/short descriptions).

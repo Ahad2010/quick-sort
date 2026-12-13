@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ALLOW_INDEXING, SITE_NAME, SITE_URL } from "@/config/site";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -23,13 +24,16 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Quick Sort - Free PDF and Image Tools Online",
+  metadataBase: new URL(SITE_URL),
+  title: "Quick Sort - Free PDF, Image and File Converters Online",
   description:
-    "Merge, split, convert and edit PDF and image files in your browser. Free, no sign up, no watermark. Everything you need, all in one place.",
-  // The site is still being built and tested - keep every page out of
-  // search engines until the owner is ready to launch. Remove this once
-  // launch-ready (see docs/PROGRESS.md).
-  robots: { index: false, follow: false },
+    "Free PDF, image and file converters that work in your browser. Convert, compress and edit files with no sign-up, no watermark and no uploads.",
+  applicationName: SITE_NAME,
+  openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
+  twitter: { card: "summary" },
+  // Search engines stay out until launch day: set NEXT_PUBLIC_ALLOW_INDEXING=true
+  // in Vercel to open the site up (config/site.ts).
+  robots: ALLOW_INDEXING ? { index: true, follow: true } : { index: false, follow: false },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

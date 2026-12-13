@@ -435,9 +435,9 @@ body {
     transform: rotate(360deg);
   }
 }
-@keyframes qs-marquee {
-  to {
-    transform: translateX(-50%);
+@keyframes qs-caret {
+  50% {
+    opacity: 0;
   }
 }
 @keyframes qs-flow {
@@ -478,11 +478,8 @@ body {
 .qs-spin-slow {
   animation: qs-spin 60s linear infinite;
 }
-.qs-marquee {
-  animation: qs-marquee 40s linear infinite;
-}
-.qs-marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
+.qs-caret {
+  animation: qs-caret 1s steps(1) infinite;
 }
 .qs-flow {
   animation: qs-flow 2.2s ease-in-out infinite;
@@ -499,12 +496,9 @@ body {
   .qs-float,
   .qs-drift,
   .qs-spin-slow,
-  .qs-marquee,
+  .qs-caret,
   .qs-flow,
   .qs-ping {
     animation: none;
-  }
-  .qs-marquee-mask {
-    overflow-x: auto;
   }
 }

@@ -36,6 +36,8 @@ import HowToAccordion from "@/components/tools/HowToAccordion";
 import FaqAccordion from "@/components/tools/FaqAccordion";
 import { toolIcon } from "@/components/tools/toolIcons";
 import type { ToolRegistryEntry } from "@/tools/types";
+import { SITE_NAME, absoluteUrl } from "@/config/site";
+import FinalCta from "@/components/home/FinalCta";
 
 export const dynamicParams = false;
 
@@ -103,18 +105,21 @@ export async function generateMetadata({
   const { tool: slug } = await params;
   const found = getToolAndContent(slug);
   if (!found) return {};
-  const { content } = found;
+  const { tool, content } = found;
   const path = `/${slug}/`;
   return {
     title: content.title,
     description: content.metaDescription,
+    keywords: [...new Set([tool.name.replace(/ - .*/, ""), ...tool.aliases, "free", "online", "no upload"])],
     alternates: { canonical: path },
     openGraph: {
       title: content.title,
       description: content.metaDescription,
       url: path,
+      siteName: SITE_NAME,
       type: "website",
     },
+    twitter: { card: "summary", title: content.title, description: content.metaDescription },
   };
 }
 
@@ -178,28 +183,34 @@ export default async function ToolPage({
     description: toolContentBySlug(related.slug)?.intro ?? "",
   }));
 
+  const pageUrl = absoluteUrl(`/${slug}/`);
   const jsonLd = [
-    {
-      "@context": "https://schema.org",
-      "@type": "WebSite",
-      name: "Quick Sort",
-      url: "/",
-    },
     {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: "/" },
-        { "@type": "ListItem", position: 2, name: content.h1, item: `/${slug}/` },
+        { "@type": "ListItem", position: 1, name: "Home", item: absoluteUrl("/") },
+        { "@type": "ListItem", position: 2, name: "Tools", item: absoluteUrl("/tools/") },
+        { "@type": "ListItem", position: 3, name: content.h1, item: pageUrl },
       ],
     },
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
       name: content.h1,
-      applicationCategory: "BrowserApplication",
-      operatingSystem: "Any",
+      description: content.metaDescription,
+      url: pageUrl,
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "Any (runs in a web browser)",
+      isAccessibleForFree: true,
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+      publisher: { "@type": "Organization", name: SITE_NAME, url: absoluteUrl("/") },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      name: `How to use ${content.h1}`,
+      step: content.howTo.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
     },
     {
       "@context": "https://schema.org",
@@ -215,6 +226,7 @@ export default async function ToolPage({
   const formatPair = getFormatPair(tool);
 
   return (
+    <>
     <main className="mx-auto flex w-full min-w-0 max-w-[1320px] flex-1 flex-col gap-12 px-4 py-10 sm:px-6">
       <script
         type="application/ld+json"
@@ -460,5 +472,7 @@ export default async function ToolPage({
         </section>
       )}
     </main>
+    <FinalCta toolCount={publishedTools().length} />
+    </>
   );
 }

@@ -19,7 +19,8 @@ import { ArrowUpRight } from "lucide-react";
 
 import "./InfiniteMenu.css";
 
-export type MenuItem = { image: string; title: string; description: string; link: string };
+/** `image` is a URL, or a ready canvas (drawn straight into the atlas: no encode/decode round trip). */
+export type MenuItem = { image: string | HTMLCanvasElement; title: string; description: string; link: string };
 
 type Vec3 = [number, number, number];
 type Quat = [number, number, number, number];
@@ -176,6 +177,7 @@ export default function InfiniteMenu({
   grayscale = true,
   dim = 0.5,
   intro = true,
+  onReady,
   className = "",
   style,
 }: {
@@ -191,6 +193,8 @@ export default function InfiniteMenu({
   grayscale?: boolean;
   dim?: number;
   intro?: boolean;
+  /** Called once, when the first tiles are on screen. */
+  onReady?: () => void;
   className?: string;
   style?: CSSProperties;
 }) {
@@ -217,9 +221,11 @@ export default function InfiniteMenu({
   };
   const settingsRef = useRef(settings);
   const itemsRef = useRef(items);
+  const onReadyRef = useRef(onReady);
   useEffect(() => {
     settingsRef.current = settings;
     itemsRef.current = items;
+    onReadyRef.current = onReady;
   });
 
   useEffect(() => {
@@ -365,7 +371,12 @@ export default function InfiniteMenu({
       gl.generateMipmap(gl.TEXTURE_2D);
     };
 
+    let loaded: MenuItem[] | null = null;
+    let ready = false;
     const loadItems = (list: MenuItem[]) => {
+      // The mount effect and the [items] effect both ask on first render: build the atlas once.
+      if (list === loaded) return;
+      loaded = list;
       const request = ++atlas.request;
       const total = Math.max(1, list.length);
       atlas.cells = Math.ceil(Math.sqrt(total));
@@ -379,7 +390,29 @@ export default function InfiniteMenu({
       layout();
       let pending = list.length;
       if (!pending) state.started = true;
+      const place = (source: CanvasImageSource, w: number, h: number, index: number) => {
+        if (!ctx) return;
+        const size = atlas.cell;
+        const scale = Math.max(size / w, size / h);
+        const width = w * scale;
+        const height = h * scale;
+        const x = (index % atlas.cells) * size;
+        const y = Math.floor(index / atlas.cells) * size;
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(x, y, size, size);
+        ctx.clip();
+        ctx.drawImage(source, x + (size - width) / 2, y + (size - height) / 2, width, height);
+        ctx.restore();
+        atlas.dirty = true;
+      };
       list.forEach((item, index) => {
+        if (typeof item.image !== "string") {
+          place(item.image, item.image.width, item.image.height, index);
+          pending -= 1;
+          if (pending <= 0) state.started = true;
+          return;
+        }
         const image = new Image();
         image.decoding = "async";
         const done = () => {
@@ -389,19 +422,7 @@ export default function InfiniteMenu({
         };
         image.onload = () => {
           if (!alive || request !== atlas.request || !ctx) return;
-          const size = atlas.cell;
-          const scale = Math.max(size / image.naturalWidth, size / image.naturalHeight);
-          const width = image.naturalWidth * scale;
-          const height = image.naturalHeight * scale;
-          const x = (index % atlas.cells) * size;
-          const y = Math.floor(index / atlas.cells) * size;
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(x, y, size, size);
-          ctx.clip();
-          ctx.drawImage(image, x + (size - width) / 2, y + (size - height) / 2, width, height);
-          ctx.restore();
-          atlas.dirty = true;
+          place(image, image.naturalWidth, image.naturalHeight, index);
           done();
         };
         image.onerror = () => {
@@ -568,6 +589,10 @@ export default function InfiniteMenu({
       layout();
       if (atlas.dirty) uploadAtlas();
       if (state.started) state.reveal = Math.min(1, state.reveal + dt / (reduce ? 0.01 : 0.7));
+      if (state.started && !ready) {
+        ready = true;
+        onReadyRef.current?.();
+      }
       const minSide = Math.min(state.width, state.height);
 
       if (drag.active) {

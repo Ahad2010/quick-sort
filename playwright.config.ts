@@ -10,8 +10,8 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   webServer: {
-    // output: "export" has no server to start - serve the static build instead.
-    command: "pnpm build && pnpm exec serve -l 3100 out",
+    // Production build + server (pages are prerendered; /api/contact is the only server route).
+    command: "pnpm build && pnpm start -p 3100",
     url: "http://localhost:3100",
     reuseExistingServer: false,
     timeout: 180_000,

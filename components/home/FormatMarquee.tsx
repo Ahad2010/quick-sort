@@ -1,32 +1,39 @@
+import TextLoop from "./text-loop/TextLoop";
+
 const FORMATS = [
   "PDF", "JPG", "PNG", "WEBP", "HEIC", "AVIF", "SVG", "GIF", "BMP", "ICO",
   "CSV", "XLSX", "JSON", "XML", "YAML", "Markdown", "HTML", "TXT", "DOCX", "Base64",
 ];
 
-/** A slow, endless strip of the formats the live tools read and write. CSS only; static under reduced motion. */
+/**
+ * The formats the live tools read and write, as two crossing ribbons
+ * (React Bits TextLoop). Pauses on hover, can be dragged, speeds up while
+ * the page scrolls, and stands still under reduced motion. The SVG never
+ * gets narrower than 880 px, so the type stays readable on phones (the
+ * sides are cropped instead).
+ */
 export default function FormatMarquee() {
-  const row = (hidden: boolean) => (
-    <ul aria-hidden={hidden || undefined} className="flex shrink-0 items-center gap-3 pr-3">
-      {FORMATS.map((format) => (
-        <li
-          key={format}
-          className="flex items-center gap-3 font-heading text-lg font-bold text-ink/35 sm:text-2xl"
-        >
-          {format}
-          <span className="text-primary/60" aria-hidden="true">✦</span>
-        </li>
-      ))}
-    </ul>
-  );
-
   return (
-    <section aria-label="File formats supported" className="border-y border-border-decorative bg-surface py-5 sm:py-6">
-      <div className="qs-marquee-mask flex overflow-hidden">
-        <div className="qs-marquee flex shrink-0">
-          {row(false)}
-          {row(true)}
-        </div>
-      </div>
+    <section aria-label="File formats supported" className="relative -mt-6 overflow-hidden sm:-mt-10">
+      <TextLoop
+        text={FORMATS.join(" ✦ ")}
+        label={`File formats supported: ${FORMATS.join(", ")}`}
+        shape="wave"
+        viewHeight={200}
+        curviness={22}
+        ribbonWidth={64}
+        fontSize={30}
+        fontWeight={800}
+        letterSpacing={1.5}
+        speed={70}
+        ribbonColor="var(--color-ink)"
+        cross
+        crossAngle={7}
+        crossColor="var(--color-primary)"
+        draggable
+        scrollBoost={1}
+        className="font-heading [&_.text-loop-svg]:relative [&_.text-loop-svg]:left-1/2 [&_.text-loop-svg]:w-[max(100%,880px)] [&_.text-loop-svg]:-translate-x-1/2"
+      />
     </section>
   );
 }

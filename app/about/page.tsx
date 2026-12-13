@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd, { breadcrumb, organization } from "@/components/seo/JsonLd";
 import Link from "next/link";
 import { publishedTools } from "@/tools/registry";
 
@@ -14,6 +15,7 @@ export default function AboutPage() {
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-10 px-4 py-12 sm:px-6 sm:py-16">
+      <JsonLd data={[breadcrumb("About", "/about/"), organization]} />
       <nav aria-label="Breadcrumb" className="text-sm text-text-muted">
         <Link href="/" className="hover:text-primary">
           Home

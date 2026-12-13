@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Check, FileText, Image as ImageIcon } from "lucide-react";
+import { Check, FileText, Image as ImageIcon, Zap } from "lucide-react";
+import { toolIcon } from "@/components/tools/toolIcons";
 import HeroSearch from "./HeroSearch";
 import HeroVisual from "./HeroVisual";
 import RotatingText from "./rotating-text/RotatingText";
-import type { HomeTool } from "./homeData";
+import { CATEGORY_TEXT, CATEGORY_TINT, type HomeTool } from "./homeData";
 
 const TRUST = ["Free", "No watermark", "No sign-up", "Processed on your device"];
 
@@ -112,24 +113,46 @@ export default function HomeHero({ tools, quickPicks }: { tools: HomeTool[]; qui
           </div>
 
           {quickPicks.length > 0 && (
-            <div className="qs-rise mt-5 flex max-w-xl flex-wrap items-center gap-2" style={{ animationDelay: "880ms" }}>
-              <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-text-muted">Quick picks</span>
-              {quickPicks.map((tool) => (
-                <Link
-                  key={tool.slug}
-                  href={`/${tool.slug}/`}
-                  className="rounded-full border border-border-decorative bg-surface px-3.5 py-1.5 text-xs font-medium text-ink transition-all hover:-translate-y-0.5 hover:border-primary/50 hover:text-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:text-sm"
-                >
-                  {tool.name}
-                </Link>
-              ))}
+            <div className="mt-5 flex max-w-xl flex-wrap items-center gap-2">
+              <span
+                className="qs-rise mr-1 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-text-muted"
+                style={{ animationDelay: "860ms" }}
+              >
+                <Zap className="h-3.5 w-3.5 text-warning" aria-hidden="true" />
+                Quick picks
+              </span>
+              {quickPicks.map((tool, i) => {
+                const Icon = toolIcon(tool.icon);
+                return (
+                  <Link
+                    key={tool.slug}
+                    href={`/${tool.slug}/`}
+                    className="qs-pop group inline-flex items-center gap-1.5 rounded-full border border-border-decorative bg-surface py-1 pl-1 pr-3.5 text-xs font-medium text-ink shadow-[0_1px_2px_rgb(31_36_39/0.05)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-border-control/50 hover:shadow-[0_8px_20px_-10px_rgb(31_36_39/0.3)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:text-sm"
+                    style={{ animationDelay: `${900 + i * 60}ms` }}
+                  >
+                    <span
+                      className={`flex h-6 w-6 items-center justify-center rounded-full transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 ${CATEGORY_TINT[tool.category]} ${CATEGORY_TEXT[tool.category]}`}
+                    >
+                      <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    {tool.name}
+                  </Link>
+                );
+              })}
             </div>
           )}
 
-          <ul className="qs-rise mt-8 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-ink sm:flex sm:flex-wrap" style={{ animationDelay: "960ms" }}>
-            {TRUST.map((item) => (
-              <li key={item} className="flex items-center gap-2">
-                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-success/10 text-success">
+          <ul className="mt-8 flex flex-wrap gap-2 text-sm text-ink">
+            {TRUST.map((item, i) => (
+              <li
+                key={item}
+                className="qs-rise flex items-center gap-2 rounded-full bg-surface/70 py-1 pl-1 pr-3 ring-1 ring-inset ring-border-decorative backdrop-blur"
+                style={{ animationDelay: `${1150 + i * 80}ms` }}
+              >
+                <span
+                  className="qs-pop flex h-5 w-5 items-center justify-center rounded-full bg-success text-white"
+                  style={{ animationDelay: `${1300 + i * 80}ms` }}
+                >
                   <Check className="h-3 w-3" strokeWidth={3} aria-hidden="true" />
                 </span>
                 {item}
