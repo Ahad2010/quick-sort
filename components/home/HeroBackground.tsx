@@ -70,8 +70,6 @@ export default function HeroBackground() {
         cursorStrength={0.9}
         cursorSize={isMobile ? 0 : 55}
         trail={1.3}
-        intro
-        introDuration={1.8}
       />
     </div>
   );
