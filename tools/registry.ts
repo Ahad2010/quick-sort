@@ -98,6 +98,12 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "qr-code-generator", slug: "qr-code-generator", name: "QR Code Generator", aliases: ["qr generator", "make a qr code"], category: "utilities", release: 3, icon: "QrCode", status: "published", template: "generator", engine: { kind: "qr-generate" }, next: ["qr-code-reader"], related: ["qr-code-reader"], isNew: true },
   { id: "qr-code-reader", slug: "qr-code-reader", name: "QR Code Reader", aliases: ["qr scanner", "decode qr code", "read qr code"], category: "utilities", release: 3, icon: "ScanLine", status: "published", template: "converter", engine: { kind: "qr-read" }, next: ["qr-code-generator"], related: ["qr-code-generator"], isNew: true },
   { id: "font-maker", slug: "font-maker", name: "Font Maker", aliases: ["font preview tool", "font previewer", "test a font"], category: "utilities", release: 3, icon: "Type", status: "published", template: "advanced-workspace", engine: { kind: "font-preview" }, next: [], related: [], isNew: true },
+
+  // --- Release 2 tools, built ahead of their normal phase by explicit
+  // owner Scope Lock override (see docs/DECISIONS.md, 2026-12-13). ---
+  { id: "merge-pdf", slug: "merge-pdf", name: "Merge PDF", aliases: ["combine pdf", "join pdf files"], category: "pdf", release: 2, icon: "Layers", status: "published", template: "file-processing", engine: { kind: "merge-pdf" }, next: ["split-pdf"], related: ["split-pdf", "pdf-to-jpg"], isNew: true },
+  { id: "split-pdf", slug: "split-pdf", name: "Split PDF", aliases: ["separate pdf pages", "pdf to pages"], category: "pdf", release: 2, icon: "Scissors", status: "published", template: "file-processing", engine: { kind: "split-pdf" }, next: ["merge-pdf"], related: ["merge-pdf", "pdf-to-jpg"], isNew: true },
+  { id: "image-compressor", slug: "image-compressor", name: "Image Compressor", aliases: ["compress image", "reduce image size", "shrink photo"], category: "image", release: 2, icon: "Minimize2", status: "published", template: "converter", engine: { kind: "image-compress" }, next: ["image-converter"], related: ["image-converter", "jpg-to-webp"], isNew: true },
 ];
 
 export const toolBySlug = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

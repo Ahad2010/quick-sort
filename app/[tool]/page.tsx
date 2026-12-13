@@ -17,6 +17,9 @@ import TextConvertWorkspace from "@/components/tools/converter/TextConvertWorksp
 import SpreadsheetFileWorkspace from "@/components/tools/converter/SpreadsheetFileWorkspace";
 import HtmlToImageWorkspace from "@/components/tools/converter/HtmlToImageWorkspace";
 import ImageToTextWorkspace from "@/components/tools/converter/ImageToTextWorkspace";
+import MergePdfWorkspace from "@/components/tools/converter/MergePdfWorkspace";
+import SplitPdfWorkspace from "@/components/tools/converter/SplitPdfWorkspace";
+import ImageCompressorWorkspace from "@/components/tools/converter/ImageCompressorWorkspace";
 import QrGeneratorWorkspace from "@/components/tools/converter/QrGeneratorWorkspace";
 import QrReaderWorkspace from "@/components/tools/converter/QrReaderWorkspace";
 import FontMakerWorkspace from "@/components/tools/converter/FontMakerWorkspace";
@@ -130,6 +133,9 @@ export default async function ToolPage({
     "text-to-word",
     "html-to-image",
     "image-to-text",
+    "merge-pdf",
+    "split-pdf",
+    "image-compress",
     "image-to-ico",
     "image-to-300-dpi",
     "image-to-base64",
@@ -283,6 +289,9 @@ export default async function ToolPage({
             )}
             {tool.engine.kind === "html-to-image" && <HtmlToImageWorkspace />}
             {tool.engine.kind === "image-to-text" && <ImageToTextWorkspace />}
+            {tool.engine.kind === "merge-pdf" && <MergePdfWorkspace />}
+            {tool.engine.kind === "split-pdf" && <SplitPdfWorkspace />}
+            {tool.engine.kind === "image-compress" && <ImageCompressorWorkspace />}
             {tool.engine.kind === "image-to-ico" && (
               <SimpleImageToFileWorkspace
                 kind="image-to-ico"

@@ -57,6 +57,9 @@ import jsonToCsv from "./json-to-csv";
 import textToWord from "./text-to-word";
 import htmlToImage from "./html-to-image";
 import imageToText from "./image-to-text";
+import mergePdf from "./merge-pdf";
+import splitPdf from "./split-pdf";
+import imageCompressor from "./image-compressor";
 
 const CONTENT: Record<string, ToolContent> = {
   "jpg-to-png": jpgToPng,
@@ -117,6 +120,9 @@ const CONTENT: Record<string, ToolContent> = {
   "text-to-word": textToWord,
   "html-to-image": htmlToImage,
   "image-to-text": imageToText,
+  "merge-pdf": mergePdf,
+  "split-pdf": splitPdf,
+  "image-compressor": imageCompressor,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];

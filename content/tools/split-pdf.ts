@@ -1,0 +1,51 @@
+import type { ToolContent } from "./types";
+
+const content: ToolContent = {
+  slug: "split-pdf",
+  title: "Split PDF - Separate Pages Free Online | Quick Sort",
+  metaDescription:
+    "Split a PDF into separate single-page PDF files, free, right in your browser. No sign up, no watermark.",
+  h1: "Split PDF",
+  intro: "Turn every page of a PDF into its own single-page PDF file - right in your browser, with nothing uploaded.",
+  quickAnswer:
+    "Upload your PDF and select Split PDF. Your browser creates one single-page PDF per page, then downloads each page or all of them together as a ZIP. Nothing is uploaded, no account is needed.",
+  howTo: [
+    "Choose your PDF file or drag it into the box.",
+    "Select Split PDF to separate every page.",
+    "Download an individual page, or hold to download the ZIP of all pages.",
+  ],
+  features: [
+    "Runs fully in your browser - your PDF is never uploaded anywhere.",
+    "Every page becomes its own single-page PDF, in full quality.",
+    "A ZIP download with all the split pages included.",
+  ],
+  limits: [
+    "Up to 200 pages are processed per PDF.",
+    "A one-page PDF has nothing to split.",
+    "Up to 50 MB per file.",
+  ],
+  guideSections: [
+    {
+      heading: "Why split a PDF into separate pages",
+      paragraphs: [
+        "Splitting is useful when only certain pages of a longer document are needed - a signed page, a specific form, or a chapter - without sending the whole file to someone who only needs one part of it.",
+      ],
+    },
+  ],
+  faq: [
+    {
+      question: "Can I download just one page instead of all of them?",
+      answer: "Yes - each page gets its own download button, so you only need to save the ones you want.",
+    },
+    {
+      question: "What happens to a one-page PDF?",
+      answer: "There's nothing to split - a single-page PDF is already as separated as it can be.",
+    },
+    {
+      question: "Is my PDF uploaded to a server?",
+      answer: "No. The file is split entirely in your browser - nothing is sent anywhere.",
+    },
+  ],
+};
+
+export default content;
