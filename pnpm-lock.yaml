@@ -185,6 +185,75 @@ importers:
 
   .:
     dependencies:
+      '@fontsource/anton':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/arimo':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/dancing-script':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/fira-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/gelasio':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/inter':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource/jetbrains-mono':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/lato':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/merriweather':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/montserrat':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/noto-sans-thaana':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/nunito':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/open-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/oswald':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/patrick-hand':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/playfair-display':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/poppins':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/pt-sans':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/raleway':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/roboto':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@fontsource/source-sans-3':
+        specifier: ^5.3.2
+        version: 5.3.2
+      '@fontsource/ubuntu':
+        specifier: ^5.3.1
+        version: 5.3.1
+      '@pdf-lib/fontkit':
+        specifier: ^1.1.1
+        version: 1.1.1
       clsx:
         specifier: ^2.1.1
         version: 2.1.1
@@ -452,6 +521,72 @@ packages:
     peerDependenciesMeta:
       '@noble/hashes':
         optional: true
+
+  '@fontsource/anton@5.3.1':
+    resolution: {integrity: sha512-pwBxmiujC534yqy9tn2AXtBTavn9tXFADurVOSJmcu6W3QFTNr4A9r+u/BP50dJBDljkByH+neXr7ISteKt0Fg==}
+
+  '@fontsource/arimo@5.3.1':
+    resolution: {integrity: sha512-lmRWOGRXT8x7GdxZF0OGdxVNyRdwhXWn9ovwkW5qiFacvBSbNqOdvdyaZU7T4OtTNEBctjoowK49ZNoyqWsOMA==}
+
+  '@fontsource/dancing-script@5.3.1':
+    resolution: {integrity: sha512-BwWzi5Q+zNZkjrGdO0Ttwjnp5VgM6O3tSyeiyZzZFhTmXI2l2CLC3cpqYwBnstcCYezylbgK6dJPbwur6NkW2Q==}
+
+  '@fontsource/fira-sans@5.3.1':
+    resolution: {integrity: sha512-sBUso9lfQLENKKZXRPOesCtp7t/JmiivYGGI0lmK2s4eVneQxD1gkDcu8MoU39ovpJilcfU0VYraKLBMa2MHZA==}
+
+  '@fontsource/gelasio@5.3.1':
+    resolution: {integrity: sha512-ZYEJaVp8K7Dj3iz9erCMfNYxMtXUWUSineYCKYVI78feNPxT8vqqOUUVlEmoQnFs0Br+FFDvlUeVRKuGdshd8A==}
+
+  '@fontsource/inter@5.3.2':
+    resolution: {integrity: sha512-I+pXQo1WKffhFiryhbijhnUhoTYAy5WXaAXrRWe7VzMFEKUyQEnSrbNB3IogsYpw1rD0RUNm5SzrV5CCuBMQ7w==}
+
+  '@fontsource/jetbrains-mono@5.3.1':
+    resolution: {integrity: sha512-3OfoLKmS/+uhTMWUhJRlrzkw/1L0fFQ76nMa6KEa4XooF2vI1h8kFIf2G7LOt9GMiYnXWHBfFKwDjrpjqy/5bQ==}
+
+  '@fontsource/lato@5.3.1':
+    resolution: {integrity: sha512-3fCexcl0jgsXaKforqhq4OW8R+Fumi0hJMwQGFfbr6yOBWpKhv8HF5DeLnNMB2LKGbTnh8Mv2jvXIXSsEeZHGg==}
+
+  '@fontsource/merriweather@5.3.1':
+    resolution: {integrity: sha512-pdgsIA85WYDkEGRhnquVIo6xZ8VC0idOmvprCmy6mb1FTDEdsIxelaXG2jSf+EYrtiAr/Me6/Gz3fUFo6nYeTQ==}
+
+  '@fontsource/montserrat@5.3.1':
+    resolution: {integrity: sha512-VdIu3cnNYsyqT7MNt6IV9vLdSjFnoI+ZoZwSoY6Rs28fWKsd9kZ76JcwE2i9ONC98Tkadvrhjy838WMnGa+NwQ==}
+
+  '@fontsource/noto-sans-thaana@5.3.1':
+    resolution: {integrity: sha512-6JJdcEsDwe7TxsD9943AwviexJ8alCOSulsliW8YyTzVwt5ZYMn/bHyvIF4puFdWFDjPDNZzPvuQJ8KiNmnQoA==}
+
+  '@fontsource/nunito@5.3.1':
+    resolution: {integrity: sha512-3/rJbalkzyF1Hj6lXnS15AJc+B8fLWLmSGtseDLYFKaNyamJXz6fMNUMbvpnkAQShRaLiS+su5t7oap4UpvlIA==}
+
+  '@fontsource/open-sans@5.3.1':
+    resolution: {integrity: sha512-wlDkPKQM9qrD98W/7UfeAMv3fBcBX8WZo+EqhFK4ePRCvEAe1LELSz6KJ1UQYa44x9fTXMBOolQZ8lsGx4Q5Rw==}
+
+  '@fontsource/oswald@5.3.1':
+    resolution: {integrity: sha512-O361rZh0GFNCui7R9o8i2meojQS0u5INNqZdSk5hQ0lRRmoz5Ua4Q8qu2Bl2F97R7rz7oupTsQPeUW4rEwFPSw==}
+
+  '@fontsource/patrick-hand@5.3.1':
+    resolution: {integrity: sha512-09gcMbAZtSC6L2zNQbG8gzk/F/899zlTAHTaKZk0J3YepQf0q1XLgWlWztijKfXyg/wTOG2psBgsMd+aPMAkAw==}
+
+  '@fontsource/playfair-display@5.3.1':
+    resolution: {integrity: sha512-PiMKXAJBm2zIICOFnOMVF/RR4i3ebwyrS/YSMq6w1qLEkQchKAJjHuDG73ikB0VPQ5yZk/h2K6tUxX+oFrubiQ==}
+
+  '@fontsource/poppins@5.3.1':
+    resolution: {integrity: sha512-sH7ktN6Hs8VatX6SgvQCVDXk3HonZZNMPhjJT3PaY/4qhzDWKDcqydQG/550sqbjiSLrEqHTsr0EnAT+zcgq/A==}
+
+  '@fontsource/pt-sans@5.3.1':
+    resolution: {integrity: sha512-lP/x+zYRxN6xv1JmADS/XAJfRSPGnDa21MtUsE6/+x7PsHjZC1kk/4xL9xnvP93GG0bJffYoU5INJ+t4148AoA==}
+
+  '@fontsource/raleway@5.3.1':
+    resolution: {integrity: sha512-DD+vark8UwlwxrG0J5Ish9v+6JqCfE8WxqM1iVIWrsnV72Bes7TTDc4v/kavZU+KL4xEJnNmA4rVpfCisWSYbw==}
+
+  '@fontsource/roboto@5.3.1':
+    resolution: {integrity: sha512-tkzW42hwQnrcWdr3yjZldgTslD3z9l8z93BE478r/hAWTDKoq4fZR6tgAaGVheYH8j+M/ffa8R8iaDPsau2fyw==}
+
+  '@fontsource/source-sans-3@5.3.2':
+    resolution: {integrity: sha512-outzgu8IAX3zQ/YI5IxjDQ1Ibg7ksY/2lsqF2IoLWcy7awDHm6SuPVJCoqpLak8RIQbWvzqJqcx0b9tY8PSQKg==}
+
+  '@fontsource/ubuntu@5.3.1':
+    resolution: {integrity: sha512-AZ5H+B8rfUn9to13UsIG5olX+PX4f6kEMXqcHdL37n4cQqui8eL5aFvv/DnpLjJkpmZU4vK90yuUuGkUISlANQ==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -887,6 +1022,9 @@ packages:
 
   '@oxc-project/types@0.161.0':
     resolution: {integrity: sha512-9vJdwWhmlmA/bqykS4fdREI7aDvCjoYucXAB8ARsIZWFLx/1NeNXhTPgQab6ZuDp99exJXBlY1mY/oJf7rXYqg==}
+
+  '@pdf-lib/fontkit@1.1.1':
+    resolution: {integrity: sha512-KjMd7grNapIWS/Dm0gvfHEilSyAmeLvrEGVcqLGi0VYebuqqzTbgF29efCx7tvx+IEbG3zQciRSWl3GkUSvjZg==}
 
   '@pdf-lib/standard-fonts@1.0.0':
     resolution: {integrity: sha512-hU30BK9IUN/su0Mn9VdlVKsWBS6GyhVfqjwl1FjZN4TxP6cCw0jP2w7V3Hf5uX7M0AZJ16vey9yE0ny7Sa59ZA==}
@@ -3727,6 +3865,50 @@ snapshots:
 
   '@exodus/bytes@1.16.0': {}
 
+  '@fontsource/anton@5.3.1': {}
+
+  '@fontsource/arimo@5.3.1': {}
+
+  '@fontsource/dancing-script@5.3.1': {}
+
+  '@fontsource/fira-sans@5.3.1': {}
+
+  '@fontsource/gelasio@5.3.1': {}
+
+  '@fontsource/inter@5.3.2': {}
+
+  '@fontsource/jetbrains-mono@5.3.1': {}
+
+  '@fontsource/lato@5.3.1': {}
+
+  '@fontsource/merriweather@5.3.1': {}
+
+  '@fontsource/montserrat@5.3.1': {}
+
+  '@fontsource/noto-sans-thaana@5.3.1': {}
+
+  '@fontsource/nunito@5.3.1': {}
+
+  '@fontsource/open-sans@5.3.1': {}
+
+  '@fontsource/oswald@5.3.1': {}
+
+  '@fontsource/patrick-hand@5.3.1': {}
+
+  '@fontsource/playfair-display@5.3.1': {}
+
+  '@fontsource/poppins@5.3.1': {}
+
+  '@fontsource/pt-sans@5.3.1': {}
+
+  '@fontsource/raleway@5.3.1': {}
+
+  '@fontsource/roboto@5.3.1': {}
+
+  '@fontsource/source-sans-3@5.3.2': {}
+
+  '@fontsource/ubuntu@5.3.1': {}
+
   '@humanfs/core@0.19.2':
     dependencies:
       '@humanfs/types': 0.15.0
@@ -4025,6 +4207,10 @@ snapshots:
   '@nolyfill/is-core-module@1.0.39': {}
 
   '@oxc-project/types@0.161.0': {}
+
+  '@pdf-lib/fontkit@1.1.1':
+    dependencies:
+      pako: 1.0.11
 
   '@pdf-lib/standard-fonts@1.0.0':
     dependencies:

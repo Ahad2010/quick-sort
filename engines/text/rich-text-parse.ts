@@ -1,4 +1,5 @@
 import type { RichAlign, RichBlock, RichFontFamily, RichRun } from "@/engines/pdf/rich-text-to-pdf";
+import { CUSTOM_FONT_FAMILIES, type CustomFontFamily } from "@/engines/pdf/embedded-fonts";
 
 interface RunState {
   bold?: boolean;
@@ -20,6 +21,10 @@ function rgbToHex(value: string): string | undefined {
 
 function mapFontFamily(value: string): RichFontFamily | undefined {
   const lower = value.toLowerCase();
+  const customMatch = lower.match(/qs-([a-z0-9-]+)/);
+  if (customMatch && (CUSTOM_FONT_FAMILIES as readonly string[]).includes(customMatch[1])) {
+    return customMatch[1] as CustomFontFamily;
+  }
   if (lower.includes("times") || lower.includes("georgia") || lower.includes("serif")) return "times";
   if (lower.includes("courier") || lower.includes("mono")) return "courier";
   if (lower.includes("helvetica") || lower.includes("arial") || lower.includes("sans")) return "helvetica";
@@ -81,7 +86,13 @@ function collectRuns(node: Node, state: RunState): RichRun[] {
     for (const child of Array.from(current.childNodes)) visit(child, next);
   };
 
-  for (const child of Array.from(node.childNodes)) visit(child, state);
+  // Visits the container itself, not just its children: when a top-level
+  // block ends up being a single inline element directly (e.g. selecting
+  // the editor's entire content and changing its font can leave a bare
+  // <span style="font-family:..."> as the only child of the editor root,
+  // with no wrapping <p>), the element's own inline style still needs to
+  // be read, not skipped past straight to its text.
+  visit(node, state);
   return runs;
 }
 

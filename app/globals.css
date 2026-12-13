@@ -72,3 +72,301 @@ body {
     animation: none;
   }
 }
+
+/* Rich text editor extra fonts (engines/pdf/embedded-fonts.ts) - self-hosted
+   @font-face rules so the live preview renders the exact fonts the PDF
+   embeds, with no external request. */
+@font-face {
+  font-family: "qs-arimo";
+  src: url("/fonts/pdf/arimo-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-arimo";
+  src: url("/fonts/pdf/arimo-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-gelasio";
+  src: url("/fonts/pdf/gelasio-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-gelasio";
+  src: url("/fonts/pdf/gelasio-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-anton";
+  src: url("/fonts/pdf/anton-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-patrick-hand";
+  src: url("/fonts/pdf/patrick-hand-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-noto-sans-thaana";
+  src: url("/fonts/pdf/noto-sans-thaana-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-noto-sans-thaana";
+  src: url("/fonts/pdf/noto-sans-thaana-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-inter";
+  src: url("/fonts/pdf/inter-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-inter";
+  src: url("/fonts/pdf/inter-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-roboto";
+  src: url("/fonts/pdf/roboto-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-roboto";
+  src: url("/fonts/pdf/roboto-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-open-sans";
+  src: url("/fonts/pdf/open-sans-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-open-sans";
+  src: url("/fonts/pdf/open-sans-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-lato";
+  src: url("/fonts/pdf/lato-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-lato";
+  src: url("/fonts/pdf/lato-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-montserrat";
+  src: url("/fonts/pdf/montserrat-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-montserrat";
+  src: url("/fonts/pdf/montserrat-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-poppins";
+  src: url("/fonts/pdf/poppins-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-poppins";
+  src: url("/fonts/pdf/poppins-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-merriweather";
+  src: url("/fonts/pdf/merriweather-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-merriweather";
+  src: url("/fonts/pdf/merriweather-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-playfair-display";
+  src: url("/fonts/pdf/playfair-display-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-playfair-display";
+  src: url("/fonts/pdf/playfair-display-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-nunito";
+  src: url("/fonts/pdf/nunito-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-nunito";
+  src: url("/fonts/pdf/nunito-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-oswald";
+  src: url("/fonts/pdf/oswald-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-oswald";
+  src: url("/fonts/pdf/oswald-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-raleway";
+  src: url("/fonts/pdf/raleway-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-raleway";
+  src: url("/fonts/pdf/raleway-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-source-sans-3";
+  src: url("/fonts/pdf/source-sans-3-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-source-sans-3";
+  src: url("/fonts/pdf/source-sans-3-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-ubuntu";
+  src: url("/fonts/pdf/ubuntu-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-ubuntu";
+  src: url("/fonts/pdf/ubuntu-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-pt-sans";
+  src: url("/fonts/pdf/pt-sans-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-pt-sans";
+  src: url("/fonts/pdf/pt-sans-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-dancing-script";
+  src: url("/fonts/pdf/dancing-script-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-dancing-script";
+  src: url("/fonts/pdf/dancing-script-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-jetbrains-mono";
+  src: url("/fonts/pdf/jetbrains-mono-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-jetbrains-mono";
+  src: url("/fonts/pdf/jetbrains-mono-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-fira-sans";
+  src: url("/fonts/pdf/fira-sans-regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "qs-fira-sans";
+  src: url("/fonts/pdf/fira-sans-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
