@@ -628,3 +628,21 @@ Owner asked to check every tool page and the header at 320px, 375px and
   selection-loss bug. Re-verified with a real click + keyboard selection
   on both Font and Size: both now correctly wrap the selected text in a
   styled span.
+
+## 404 page (owner request, 2026-12-13)
+- Added `app/not-found.tsx` - a themed 404 page using Next.js App Router's
+  built-in not-found convention (shown for any unmatched route under the
+  static export).
+- The owner supplied a dark, mouse-spotlight-reveal reference design.
+  Adapted it to the site's light theme (CLAUDE.md: light theme only, no
+  dark tokens) and to accessibility: instead of a black overlay that hides
+  the whole page until the mouse moves over it (unusable with no mouse -
+  keyboard nav, touch devices, prefers-reduced-motion), it's a soft
+  primary-tinted radial glow that follows the cursor behind content that
+  is always fully visible. The mousemove listener is skipped entirely
+  under `prefers-reduced-motion: reduce`.
+- "Page not found" heading, message, a primary "Go Home" button and a
+  "Browse all tools" link to `/tools/`, inside the existing Header/Footer
+  layout. Verified with real Playwright screenshots at desktop (1280px,
+  with the glow visible under the cursor) and mobile (375px, no overflow,
+  buttons stacked and readable).
