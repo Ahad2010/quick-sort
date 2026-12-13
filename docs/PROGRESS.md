@@ -770,3 +770,62 @@ Owner asked to check every tool page and the header at 320px, 375px and
   1280px and 375px show no overflow and a clean layout.
 - Full quality gate passed: typecheck, lint, 27/27 unit tests,
   `rm -rf out .next && pnpm run build` (73 static tool pages generated).
+
+## 2026-12-13: Image Editor tool (new, owner-approved Release 3 scope override)
+
+- New tool at `/image-editor/`: upload a photo, zoom/drag to frame it, crop
+  to a preset shape or freely, rotate/flip, adjust brightness/contrast/
+  saturation, export as PNG/JPG or as a PDF - requested by name by the
+  owner, who explicitly approved overriding CLAUDE.md's Release 1 scope
+  lock for this one tool (image edit is normally Release 3).
+- Library: `react-easy-crop` (MIT) for the drag/pinch-zoom crop UI with
+  aspect-ratio presets (Free, 1:1, 4:5, 3:4, 9:16, 16:9) - a mobile-style
+  crop experience, matching the owner's request.
+- `engines/image/crop.ts`: `cropImage()` draws the full image rotated/
+  flipped onto an offscreen canvas first (bounding-box sized so nothing is
+  clipped), then draws the crop region from that onto the final output
+  canvas with `ctx.filter` set for brightness/contrast/saturation (applied
+  via `drawImage`, since `putImageData` ignores canvas filters).
+- `components/tools/converter/ImageEditorWorkspace.tsx`: crop/zoom/rotate/
+  flip controls, 3 adjustment sliders, PNG/JPG output format picker, and
+  two export buttons - "Export image" (PNG/JPG) and "Export as PDF" (reuses
+  `imageToPdf()` from the images-to-pdf engine, so the PDF goes through the
+  exact same embedding code as every other image-to-PDF tool).
+- Registry entry `image-editor` (category: image, icon: Crop, template:
+  image-editor), wired into `app/[tool]/page.tsx` and `content/tools/
+  index.ts` (added the content map entry up front this time, having been
+  bitten by missing it for World Clock earlier today).
+- `content/tools/image-editor.ts`: full content (title, intro, how-to,
+  features, limits, guide sections, FAQ).
+- Verified with a real Playwright run using a generated test image: crop
+  to 9:16 with zoom produces a correctly-cropped, correctly-proportioned
+  PNG; rotate-left + flip-horizontal + brightness 130% all visibly apply
+  correctly in both the live preview and the final export; "Export as PDF"
+  produces a valid PDF (`pdftoppm`-rendered to confirm the edited image is
+  embedded correctly, rotated and flipped as expected). Checked at 1280px
+  and 375px - both clean, no overflow.
+- Full quality gate passed: typecheck, lint, 27/27 tests, production build
+  (74 static pages, up from 73).
+
+## 2026-12-13: Logo image compression (performance)
+
+- `public/logo/icon.png` (header logo, loaded on every single page) was
+  450x460px / 111KB for a ~44px-tall display; `public/logo/logo.png`
+  (homepage only) was 1344x756px / 352KB for a ~176px-wide display. Since
+  `next.config.ts` sets `images.unoptimized: true` (required for static
+  export), these files were served at their full original size regardless
+  of how small they're actually displayed.
+- Resized both to a sane 2x-retina size for their real display size
+  (icon.png to 200x204, logo.png to 440x248) and re-compressed, cutting
+  icon.png to 34KB (-70%) and logo.png to 61KB (-83%), with no visible
+  quality loss (checked side by side).
+- Checked the rest of the site's real-world speed with Lighthouse: most
+  metrics (FCP/LCP ~0.1-0.2s, CLS 0) are excellent; the Total Blocking
+  Time figure Lighthouse reported was absurdly high (~12s) for how little
+  JS actually runs on the homepage, and got *worse*, not better, with
+  Lighthouse's "provided" (unsimulated) throttling mode - concluded this is
+  a CPU-throttling artifact of Lighthouse running inside this sandboxed
+  build container, not a real issue; the one real, actionable finding was
+  the oversized logo files above, which are now fixed. The only other
+  Lighthouse flag (SEO: "blocked from indexing") is the deliberate
+  site-wide noindex kept on during this testing phase, not a bug.
