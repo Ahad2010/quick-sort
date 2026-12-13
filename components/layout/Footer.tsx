@@ -115,13 +115,13 @@ export default function Footer() {
       </div>
 
       {/* Big wordmark you can grab, stretch and let go (it bounces back), fading into the bottom bar. */}
-      <div className="overflow-x-clip px-4 pt-4 sm:px-6">
+      <div className="overflow-x-clip px-4 pt-6 sm:px-6 sm:pt-4">
         <ElasticLetters
           words={[
             { text: "Quick", className: "bg-gradient-to-b from-white via-white/80 to-white/5 bg-clip-text text-transparent" },
             { text: "Sort", className: "bg-gradient-to-b from-primary via-primary/80 to-primary/5 bg-clip-text text-transparent" },
           ]}
-          className="mx-auto -mb-[0.12em] max-w-[1320px] select-none whitespace-nowrap text-center font-heading text-[18.5vw] font-extrabold leading-[1] tracking-[-0.04em] xl:text-[15.5rem]"
+          className="mx-auto mb-5 max-w-[1320px] sm:mb-6 select-none whitespace-nowrap text-center font-heading text-[18.5vw] font-extrabold leading-[1] tracking-[-0.04em] xl:text-[15.5rem]"
         />
       </div>
 
