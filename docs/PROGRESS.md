@@ -101,6 +101,17 @@ leave header/footer for later).
 | 5 | Timestamp Converter | /timestamp-converter/ | planned | native Date API |
 | 6 | Case Converter | /case-converter/ | tested | plain TypeScript, 8 cases, verified via Playwright screenshot |
 
+## Release 3 tools built ahead of schedule (owner Scope Lock override, 2026-12-12)
+
+See docs/DECISIONS.md for the override note. Not part of the normal Release 1
+build order above - added because the owner explicitly asked for them.
+
+| # | Tool | URL | Status | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | QR Code Generator | /qr-code-generator/ | tested | `qrcode` (MIT); PNG+SVG hold-to-download verified |
+| 2 | QR Code Reader | /qr-code-reader/ | tested | `jsqr` (Apache-2.0); verified full round trip (generate -> download -> re-upload -> decode matches) |
+| 3 | Font Maker | /font-maker/ | tested | no library, browser FontFace API; verified with a real .ttf upload |
+
 ## Phase 2 (reference only - do not build now)
 
 Kept here as the owner's full list, for registry/menu-hiding reference. Not

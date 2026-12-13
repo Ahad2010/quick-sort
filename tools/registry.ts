@@ -92,6 +92,12 @@ export const TOOLS: ToolRegistryEntry[] = [
   { id: "avif-to-webp", slug: "avif-to-webp", name: "AVIF to WEBP", aliases: [], category: "image", release: 1, icon: "Image", status: "published", template: "converter", engine: { kind: "image-convert", from: "avif", to: "webp" }, next: ["avif-to-jpg", "avif-to-png"], related: ["avif-to-jpg", "avif-to-png", "png-to-webp"], isNew: true },
   { id: "image-to-ico", slug: "image-to-ico", name: "Image to ICO", aliases: ["favicon generator", "ico generator", "image to favicon"], category: "image", release: 1, icon: "Sparkles", status: "published", template: "converter", engine: { kind: "image-to-ico" }, next: ["convert-image-to-300-dpi", "jpg-to-png"], related: ["convert-image-to-300-dpi", "jpg-to-png", "png-to-jpg"], isNew: true },
   { id: "case-converter", slug: "case-converter", name: "Case Converter", aliases: ["text case converter", "camelcase converter"], category: "utilities", release: 1, icon: "CaseSensitive", status: "published", template: "text-workspace", engine: { kind: "case-convert" }, next: [], related: ["base64-encoder-decoder", "url-encoder-decoder"], isNew: true },
+
+  // --- Release 3 tools, built ahead of their normal phase by explicit
+  // owner Scope Lock override (see docs/DECISIONS.md, 2026-12-12). ---
+  { id: "qr-code-generator", slug: "qr-code-generator", name: "QR Code Generator", aliases: ["qr generator", "make a qr code"], category: "utilities", release: 3, icon: "QrCode", status: "published", template: "generator", engine: { kind: "qr-generate" }, next: ["qr-code-reader"], related: ["qr-code-reader"], isNew: true },
+  { id: "qr-code-reader", slug: "qr-code-reader", name: "QR Code Reader", aliases: ["qr scanner", "decode qr code", "read qr code"], category: "utilities", release: 3, icon: "ScanLine", status: "published", template: "converter", engine: { kind: "qr-read" }, next: ["qr-code-generator"], related: ["qr-code-generator"], isNew: true },
+  { id: "font-maker", slug: "font-maker", name: "Font Maker", aliases: ["font preview tool", "font previewer", "test a font"], category: "utilities", release: 3, icon: "Type", status: "published", template: "advanced-workspace", engine: { kind: "font-preview" }, next: [], related: [], isNew: true },
 ];
 
 export const toolBySlug = (slug: string) => TOOLS.find((tool) => tool.slug === slug);

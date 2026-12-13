@@ -24,6 +24,9 @@ import unitConverter from "./unit-converter";
 import timestampConverter from "./timestamp-converter";
 import caseConverter from "./case-converter";
 import imageConverter from "./image-converter";
+import qrCodeGenerator from "./qr-code-generator";
+import qrCodeReader from "./qr-code-reader";
+import fontMaker from "./font-maker";
 import jpgToPdf from "./jpg-to-pdf";
 import pngToPdf from "./png-to-pdf";
 import imageToPdf from "./image-to-pdf";
@@ -56,6 +59,9 @@ const CONTENT: Record<string, ToolContent> = {
   "timestamp-converter": timestampConverter,
   "case-converter": caseConverter,
   "image-converter": imageConverter,
+  "qr-code-generator": qrCodeGenerator,
+  "qr-code-reader": qrCodeReader,
+  "font-maker": fontMaker,
   "jpg-to-pdf": jpgToPdf,
   "png-to-pdf": pngToPdf,
   "image-to-pdf": imageToPdf,
