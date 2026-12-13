@@ -53,8 +53,8 @@ leave header/footer for later).
 | 24 | Image to Base64 | /image-to-base64/ | tested | group 3, `FileReader.readAsDataURL`; full content blueprint applied |
 | 25 | Base64 to Image | /base64-to-image/ | tested | group 3, decodes data URI or raw base64; full content blueprint applied |
 | 26 | Convert to 300 DPI | /convert-image-to-300-dpi/ | tested | group 3, hand-written PNG `pHYs` chunk patch (verified with sharp, pixels byte-identical); full content blueprint applied |
-| 27 | HTML to Image | /html-to-image/ | planned | needs the `html-to-image` library (MIT) added as a dependency |
-| 28 | Image to Text (OCR) | /image-to-text/ | planned | heavy (`tesseract.js`); build last, per the owner's own instruction |
+| 27 | HTML to Image | /html-to-image/ | tested | `html2canvas` (MIT), `engines/image/html-to-image.ts`; verified by rendering real HTML (colored background, border, heading) and confirming the captured PNG visually matches it |
+| 28 | Image to Text (OCR) | /image-to-text/ | tested | `tesseract.js` (Apache-2.0), `engines/image/ocr.ts`; verified with a generated image reading "HELLO WORLD" - OCR output matched exactly |
 
 ## Phase 1B: PDF (11 tools)
 

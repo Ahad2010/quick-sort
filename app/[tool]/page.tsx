@@ -15,6 +15,8 @@ import AnyImageConverterWorkspace from "@/components/tools/converter/AnyImageCon
 import HeicConverterWorkspace from "@/components/tools/converter/HeicConverterWorkspace";
 import TextConvertWorkspace from "@/components/tools/converter/TextConvertWorkspace";
 import SpreadsheetFileWorkspace from "@/components/tools/converter/SpreadsheetFileWorkspace";
+import HtmlToImageWorkspace from "@/components/tools/converter/HtmlToImageWorkspace";
+import ImageToTextWorkspace from "@/components/tools/converter/ImageToTextWorkspace";
 import QrGeneratorWorkspace from "@/components/tools/converter/QrGeneratorWorkspace";
 import QrReaderWorkspace from "@/components/tools/converter/QrReaderWorkspace";
 import FontMakerWorkspace from "@/components/tools/converter/FontMakerWorkspace";
@@ -56,6 +58,8 @@ function getFormatPair(tool: ToolRegistryEntry): { from: string; to: string } | 
     return { from, to };
   }
   if (tool.engine.kind === "text-to-word") return { from: "txt", to: "docx" };
+  if (tool.engine.kind === "html-to-image") return { from: "html", to: "png" };
+  if (tool.engine.kind === "image-to-text") return { from: "img", to: "txt" };
   if (tool.engine.kind === "images-to-pdf") {
     const from = tool.slug === "jpg-to-pdf" ? "jpg" : tool.slug === "png-to-pdf" ? "png" : "img";
     return { from, to: "pdf" };
@@ -124,6 +128,8 @@ export default async function ToolPage({
     "text-convert",
     "spreadsheet-file-convert",
     "text-to-word",
+    "html-to-image",
+    "image-to-text",
     "image-to-ico",
     "image-to-300-dpi",
     "image-to-base64",
@@ -275,6 +281,8 @@ export default async function ToolPage({
             {tool.engine.kind === "text-to-word" && (
               <TextToPdfWorkspace kind="word" placeholder="Type or paste your text here..." accept=".txt,text/plain" outputName="document.docx" />
             )}
+            {tool.engine.kind === "html-to-image" && <HtmlToImageWorkspace />}
+            {tool.engine.kind === "image-to-text" && <ImageToTextWorkspace />}
             {tool.engine.kind === "image-to-ico" && (
               <SimpleImageToFileWorkspace
                 kind="image-to-ico"
