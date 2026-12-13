@@ -103,7 +103,7 @@ export default function CookieBanner() {
           transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 32 }}
           className="fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[420px]"
         >
-          <div className="relative max-h-[calc(100dvh-1.5rem)] overflow-y-auto overscroll-contain rounded-2xl bg-surface p-4 shadow-[0_24px_60px_-12px_rgb(31_36_39/0.35),0_0_0_1px_rgb(31_36_39/0.06)] sm:rounded-3xl sm:p-6">
+          <div className="qs-scroll relative max-h-[calc(100dvh-1.5rem)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-2xl bg-surface p-4 shadow-[0_24px_60px_-12px_rgb(31_36_39/0.35),0_0_0_1px_rgb(31_36_39/0.06)] sm:rounded-3xl sm:p-6">
             {/* soft brand glow */}
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />
 
