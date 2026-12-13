@@ -15,6 +15,8 @@ import AnyImageConverterWorkspace from "@/components/tools/converter/AnyImageCon
 import QrGeneratorWorkspace from "@/components/tools/converter/QrGeneratorWorkspace";
 import QrReaderWorkspace from "@/components/tools/converter/QrReaderWorkspace";
 import FontMakerWorkspace from "@/components/tools/converter/FontMakerWorkspace";
+import PdfToImageWorkspace from "@/components/tools/converter/PdfToImageWorkspace";
+import PdfToTextLikeWorkspace from "@/components/tools/converter/PdfToTextLikeWorkspace";
 import ImagesToPdfWorkspace from "@/components/tools/converter/ImagesToPdfWorkspace";
 import TextToPdfWorkspace from "@/components/tools/converter/TextToPdfWorkspace";
 import ToolHero from "@/components/tools/ToolHero";
@@ -47,6 +49,12 @@ function getFormatPair(tool: ToolRegistryEntry): { from: string; to: string } | 
   }
   if (tool.engine.kind === "text-to-pdf") return { from: "txt", to: "pdf" };
   if (tool.engine.kind === "markdown-to-pdf") return { from: "md", to: "pdf" };
+  if (tool.engine.kind === "html-to-pdf") return { from: "html", to: "pdf" };
+  if (tool.engine.kind === "pdf-to-jpg") return { from: "pdf", to: "jpg" };
+  if (tool.engine.kind === "pdf-to-png") return { from: "pdf", to: "png" };
+  if (tool.engine.kind === "pdf-to-text") return { from: "pdf", to: "txt" };
+  if (tool.engine.kind === "pdf-to-html") return { from: "pdf", to: "html" };
+  if (tool.engine.kind === "pdf-to-markdown") return { from: "pdf", to: "md" };
   if (tool.engine.kind === "image-to-ico") return { from: "img", to: "ico" };
   if (tool.engine.kind === "image-to-base64") return { from: "img", to: "b64" };
   if (tool.engine.kind === "base64-to-image") return { from: "b64", to: "img" };
@@ -116,6 +124,12 @@ export default async function ToolPage({
     "images-to-pdf",
     "text-to-pdf",
     "markdown-to-pdf",
+    "html-to-pdf",
+    "pdf-to-jpg",
+    "pdf-to-png",
+    "pdf-to-text",
+    "pdf-to-html",
+    "pdf-to-markdown",
   ];
   if (!supportedEngineKinds.includes(tool.engine.kind)) notFound();
 
@@ -298,6 +312,19 @@ export default async function ToolPage({
                 outputName="document.pdf"
               />
             )}
+            {tool.engine.kind === "html-to-pdf" && (
+              <TextToPdfWorkspace
+                kind="html"
+                placeholder="<p>Paste your HTML here...</p>"
+                accept=".html,.htm,text/html"
+                outputName="document.pdf"
+              />
+            )}
+            {tool.engine.kind === "pdf-to-jpg" && <PdfToImageWorkspace format="jpg" />}
+            {tool.engine.kind === "pdf-to-png" && <PdfToImageWorkspace format="png" />}
+            {tool.engine.kind === "pdf-to-text" && <PdfToTextLikeWorkspace kind="text" />}
+            {tool.engine.kind === "pdf-to-html" && <PdfToTextLikeWorkspace kind="html" />}
+            {tool.engine.kind === "pdf-to-markdown" && <PdfToTextLikeWorkspace kind="markdown" />}
           </section>
         </div>
       </div>

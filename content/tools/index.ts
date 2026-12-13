@@ -32,6 +32,12 @@ import pngToPdf from "./png-to-pdf";
 import imageToPdf from "./image-to-pdf";
 import textToPdf from "./text-to-pdf";
 import markdownToPdf from "./markdown-to-pdf";
+import pdfToJpg from "./pdf-to-jpg";
+import pdfToPng from "./pdf-to-png";
+import pdfToText from "./pdf-to-text";
+import pdfToHtml from "./pdf-to-html";
+import pdfToMarkdown from "./pdf-to-markdown";
+import htmlToPdf from "./html-to-pdf";
 
 const CONTENT: Record<string, ToolContent> = {
   "jpg-to-png": jpgToPng,
@@ -67,6 +73,12 @@ const CONTENT: Record<string, ToolContent> = {
   "image-to-pdf": imageToPdf,
   "text-to-pdf": textToPdf,
   "markdown-to-pdf": markdownToPdf,
+  "pdf-to-jpg": pdfToJpg,
+  "pdf-to-png": pdfToPng,
+  "pdf-to-text": pdfToText,
+  "pdf-to-html": pdfToHtml,
+  "pdf-to-markdown": pdfToMarkdown,
+  "html-to-pdf": htmlToPdf,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];
