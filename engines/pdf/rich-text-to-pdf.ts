@@ -1,6 +1,8 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from "pdf-lib";
+import type { CustomFontFamily } from "./embedded-fonts";
+import { loadCustomFontBytes } from "./embedded-fonts";
 
-export type RichFontFamily = "helvetica" | "times" | "courier";
+export type RichFontFamily = "helvetica" | "times" | "courier" | CustomFontFamily;
 export type RichAlign = "left" | "center" | "right" | "justify";
 
 export interface RichRun {
@@ -47,7 +49,21 @@ interface FontSet {
   boldItalic: PDFFont;
 }
 
-async function loadFonts(pdfDoc: PDFDocument): Promise<Record<RichFontFamily, FontSet>> {
+function collectFontFamilies(blocks: RichBlock[]): Set<RichFontFamily> {
+  const families = new Set<RichFontFamily>();
+  for (const block of blocks) {
+    for (const run of block.runs) {
+      if (run.fontFamily) families.add(run.fontFamily);
+    }
+  }
+  return families;
+}
+
+async function loadFonts(pdfDoc: PDFDocument, blocks: RichBlock[]): Promise<Map<RichFontFamily, FontSet>> {
+  const fonts = new Map<RichFontFamily, FontSet>();
+  const fontkitMod = await import("@pdf-lib/fontkit");
+  pdfDoc.registerFontkit(fontkitMod.default);
+
   const [hR, hB, hI, hBI, tR, tB, tI, tBI, cR, cB, cI, cBI] = await Promise.all([
     pdfDoc.embedFont(StandardFonts.Helvetica),
     pdfDoc.embedFont(StandardFonts.HelveticaBold),
@@ -62,15 +78,35 @@ async function loadFonts(pdfDoc: PDFDocument): Promise<Record<RichFontFamily, Fo
     pdfDoc.embedFont(StandardFonts.CourierOblique),
     pdfDoc.embedFont(StandardFonts.CourierBoldOblique),
   ]);
-  return {
-    helvetica: { regular: hR, bold: hB, italic: hI, boldItalic: hBI },
-    times: { regular: tR, bold: tB, italic: tI, boldItalic: tBI },
-    courier: { regular: cR, bold: cB, italic: cI, boldItalic: cBI },
-  };
+  fonts.set("helvetica", { regular: hR, bold: hB, italic: hI, boldItalic: hBI });
+  fonts.set("times", { regular: tR, bold: tB, italic: tI, boldItalic: tBI });
+  fonts.set("courier", { regular: cR, bold: cB, italic: cI, boldItalic: cBI });
+
+  // Only fetch + embed the custom (non-standard) font families the document
+  // actually uses, instead of all 22 every time.
+  const usedFamilies = collectFontFamilies(blocks);
+
+  for (const family of usedFamilies) {
+    if (family === "helvetica" || family === "times" || family === "courier") continue;
+    const loaded = await loadCustomFontBytes(family);
+    if (!loaded) continue; // fall back to Helvetica via pickFont if the font failed to load
+    // embedFont() mutates pdfDoc's internal ref/object-number state - two
+    // concurrent embeds (Promise.all) on the same document raced and
+    // corrupted it (observed as a bogus "NaN" font type error), so these
+    // run one at a time instead.
+    const regular = await pdfDoc.embedFont(loaded.regular);
+    const bold = loaded.bold === loaded.regular ? regular : await pdfDoc.embedFont(loaded.bold);
+    // These Google Fonts only ship regular + bold .ttf files (see
+    // embedded-fonts.ts) - italic/bold-italic reuse the closest weight
+    // rather than faking a synthetic slant pdf-lib doesn't support.
+    fonts.set(family, { regular, bold, italic: regular, boldItalic: bold });
+  }
+
+  return fonts;
 }
 
-function pickFont(fonts: Record<RichFontFamily, FontSet>, run: RichRun): PDFFont {
-  const set = fonts[run.fontFamily ?? "helvetica"];
+function pickFont(fonts: Map<RichFontFamily, FontSet>, run: RichRun): PDFFont {
+  const set = fonts.get(run.fontFamily ?? "helvetica") ?? fonts.get("helvetica")!;
   if (run.bold && run.italic) return set.boldItalic;
   if (run.bold) return set.bold;
   if (run.italic) return set.italic;
@@ -113,7 +149,7 @@ interface Line {
 
 function layoutBlockLines(
   block: RichBlock,
-  fonts: Record<RichFontFamily, FontSet>,
+  fonts: Map<RichFontFamily, FontSet>,
   maxWidth: number,
 ): Line[] {
   const isList = block.type === "list-item";
@@ -236,7 +272,7 @@ export async function richTextToPdf(blocks: RichBlock[], options?: { marginPt?: 
   const contentWidth = RICH_PAGE_WIDTH - margin * 2;
 
   const pdfDoc = await PDFDocument.create();
-  const fonts = await loadFonts(pdfDoc);
+  const fonts = await loadFonts(pdfDoc, blocks);
 
   let page = pdfDoc.addPage([RICH_PAGE_WIDTH, RICH_PAGE_HEIGHT]);
   let y = RICH_PAGE_HEIGHT - margin;

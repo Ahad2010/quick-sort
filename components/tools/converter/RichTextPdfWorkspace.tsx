@@ -23,13 +23,18 @@ import {
 import ProgressOverlay, { ensureMinDuration, useFakeProgress } from "@/components/tools/converter/ProgressOverlay";
 import HoldDownloadButton from "@/components/tools/converter/HoldDownloadButton";
 import { isEditorEmpty, parseRichEditor } from "@/engines/text/rich-text-parse";
+import { CUSTOM_FONT_FAMILIES, CUSTOM_FONT_LABELS, customFontCssValue } from "@/engines/pdf/embedded-fonts";
 import { MAX_FILE_SIZE_BYTES } from "@/config/limits";
 
-const FONT_FAMILIES = [
+const STANDARD_FONT_FAMILIES = [
   { value: "Helvetica, Arial, sans-serif", label: "Helvetica" },
   { value: "'Times New Roman', Times, serif", label: "Times New Roman" },
   { value: "'Courier New', Courier, monospace", label: "Courier New" },
 ];
+const CUSTOM_FONT_OPTIONS = CUSTOM_FONT_FAMILIES.map((family) => ({
+  value: customFontCssValue(family),
+  label: CUSTOM_FONT_LABELS[family],
+}));
 
 const FONT_SIZES = [10, 11, 12, 14, 16, 18, 20, 24, 28, 32];
 const LINE_HEIGHTS = [
@@ -442,11 +447,20 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
           <option value="" disabled>
             Font
           </option>
-          {FONT_FAMILIES.map((f) => (
-            <option key={f.value} value={f.value}>
-              {f.label}
-            </option>
-          ))}
+          <optgroup label="Standard">
+            {STANDARD_FONT_FAMILIES.map((f) => (
+              <option key={f.value} value={f.value}>
+                {f.label}
+              </option>
+            ))}
+          </optgroup>
+          <optgroup label="More fonts">
+            {CUSTOM_FONT_OPTIONS.map((f) => (
+              <option key={f.value} value={f.value}>
+                {f.label}
+              </option>
+            ))}
+          </optgroup>
         </select>
 
         <select

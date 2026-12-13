@@ -680,3 +680,62 @@ Owner asked to check every tool page and the header at 320px, 375px and
   Utilities green. `DirectoryTool` gained a `category` field, threaded
   through from `app/tools/page.tsx`. Verified with real screenshots: Image
   Converters section renders purple tiles, PDF Tools renders red tiles.
+
+## Rich editor: 21 more fonts + two real parsing/embedding bugs fixed (owner request, 2026-12-13)
+- The owner asked for 20+ more fonts in the rich text editor (Text/Markdown/
+  HTML to PDF), naming Arial, Georgia, Impact, Bradley Hand ITC and Mv Boli
+  specifically. Those five are proprietary Microsoft/Monotype fonts under
+  copyright - their font files cannot legally be redistributed/embedded, so
+  the closest free, open-license (SIL OFL) Google Fonts are used instead
+  and clearly labeled by their real name, not the proprietary one: Arimo
+  (Arial-style), Gelasio (Georgia-style), Anton (Impact-style), Patrick
+  Hand (Bradley Hand-style), Noto Sans Thaana (the actual Thaana/Dhivehi
+  script Mv Boli covers). 16 more mainstream fonts were added on top:
+  Inter, Roboto, Open Sans, Lato, Montserrat, Poppins, Merriweather,
+  Playfair Display, Nunito, Oswald, Raleway, Source Sans 3, Ubuntu, PT
+  Sans, Dancing Script, JetBrains Mono, Fira Sans - 21 new fonts (24 total
+  with the 3 PDF-standard ones).
+- New `engines/pdf/embedded-fonts.ts` fetches each font's regular/bold
+  .ttf bytes from `/fonts/pdf/` on demand (only the families actually used
+  in the document, not all 21 every time) and `rich-text-to-pdf.ts` embeds
+  them via `@pdf-lib/fontkit` so the PDF text stays real, selectable text -
+  not an image. The .ttf files themselves were converted once, at build
+  time, from `@fontsource`'s `.woff2` files using `fonttools` (MIT/BSD) -
+  `@fontsource` (the npm packaging, MIT-licensed) only ships woff/woff2,
+  and pdf-lib's bundled fontkit can PARSE woff2 fine for text layout, but a
+  PDF viewer's own renderer expects a plain TrueType/OpenType program as
+  the embedded font, so poppler (and, by the PDF spec, any strict reader)
+  rejected a woff2 byte stream embedded as-is even though pdf-lib accepted
+  it without complaint - confirmed by rendering a test PDF both ways.
+  `app/globals.css` gained self-hosted `@font-face` rules (`qs-<slug>`)
+  from the same files, so the live preview renders the exact font the PDF
+  will embed, no external request.
+- Two real bugs surfaced while testing this and were fixed:
+  1. **Concurrent `pdfDoc.embedFont()` calls corrupt pdf-lib's internal ref
+     state.** Embedding a custom font's regular + bold weights via
+     `Promise.all` (mirroring how the Standard-14 fonts load) intermittently
+     produced a bogus "`font` must be of type ... but was NaN" error.
+     Fixed by embedding them one at a time, and registering the fontkit
+     instance once up front instead of lazily mid-loop.
+  2. **Selecting the editor's entire contents and changing the font did
+     nothing to the exported PDF** (silently fell back to Helvetica) even
+     though the live preview looked right. Cause: selecting all of a
+     single-paragraph editor and running `fontName` can leave the browser's
+     DOM with a bare `<span style="font-family:...">` as the *only* direct
+     child of the editor root, with no wrapping `<p>` - `parseRichEditor`'s
+     walk treated that top-level span as a block *container* and only
+     inspected its children, never the span's own inline style. Fixed by
+     having `collectRuns` visit the container node itself as well as its
+     children, which is a strict improvement for every other case too
+     (a block element's own inline styles are no longer silently skipped).
+  3. One of the originally chosen fonts (Caveat) rendered with overlapping,
+     garbled glyphs once embedded, despite fontkit reporting sane
+     individual glyph widths - some specific issue in that font file
+     itself (not our width/layout code, confirmed against per-character
+     and whole-word measurements matching). Swapped it for Patrick Hand,
+     which renders cleanly and still reads as a casual handwriting style.
+- Verified by generating real PDFs for several fonts (Anton, Dancing
+  Script, Patrick Hand, and a one-page sample of all 21) and rendering
+  them to PNG with `pdftoppm` - each font visibly renders in its own
+  distinct style with clean, non-overlapping text; `pdftotext` confirms
+  the text is real, extractable text, not an image.
