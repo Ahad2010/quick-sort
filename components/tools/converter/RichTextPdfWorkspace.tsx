@@ -386,7 +386,7 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border-decorative bg-surface p-6 text-center sm:p-8">
         <p className="font-heading text-lg font-semibold text-ink">Your PDF is ready</p>
         <p className="text-sm text-text-muted">{((pdfSize ?? 0) / 1024).toFixed(0)} KB</p>
-        <HoldDownloadButton href={pdfUrl} download="document.pdf" label="Hold to download PDF" />
+        <HoldDownloadButton href={pdfUrl} download="quicksort-document.pdf" label="Hold to download PDF" />
         <button
           type="button"
           onClick={startOver}

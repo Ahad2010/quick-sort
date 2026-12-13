@@ -51,6 +51,7 @@ export default function ToolsPage() {
       slug: tool.slug,
       name: tool.name,
       icon: tool.icon,
+      category: tool.category,
       isNew: tool.isNew ?? false,
       description: toolContentBySlug(tool.slug)?.intro ?? "",
     })),

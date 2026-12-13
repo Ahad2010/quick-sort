@@ -179,7 +179,7 @@ export default function ImageCompressorWorkspace() {
           </button>
         )}
         {phase === "success" && resultUrl && (
-          <HoldDownloadButton href={resultUrl} download={`compressed.${format}`} />
+          <HoldDownloadButton href={resultUrl} download={`quicksort-compressed.${format}`} />
         )}
         {(file || error) && (
           <button

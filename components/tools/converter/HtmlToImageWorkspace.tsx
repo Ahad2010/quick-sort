@@ -47,7 +47,7 @@ export default function HtmlToImageWorkspace() {
         <p className="font-heading text-lg font-semibold text-ink">Your image is ready</p>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={imageUrl} alt="Rendered HTML" className="max-h-96 rounded-xl border border-border-decorative object-contain" />
-        <HoldDownloadButton href={imageUrl} download="html-render.png" label="Hold to download PNG" />
+        <HoldDownloadButton href={imageUrl} download="quicksort-html-render.png" label="Hold to download PNG" />
         <button
           type="button"
           onClick={startOver}
