@@ -90,13 +90,13 @@ export default function ColorConverterWorkspace() {
       <label htmlFor={inputId} className="text-sm font-medium text-ink">
         Color (hex, rgb(), or hsl()) - or pick one below
       </label>
-      <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3">
         <input
           id={inputId}
           value={input}
           onChange={(e) => convert(e.target.value)}
           placeholder="#D7262B, rgb(215, 38, 43), or hsl(357, 70%, 50%)"
-          className="h-12 flex-1 rounded-[10px] border border-border-control bg-surface-raised px-3 font-mono text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+          className="h-12 min-w-0 flex-1 basis-full rounded-[10px] border border-border-control bg-surface-raised px-3 font-mono text-sm text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus sm:basis-auto"
         />
         <input
           type="color"

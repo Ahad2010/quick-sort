@@ -49,7 +49,7 @@ export default function ConverterHero({
         <span className="text-primary">{match}</span>
         {after}
       </h1>
-      <p className="max-w-xl text-sm text-text-muted sm:text-base">{intro}</p>
+      <p className="max-w-xl break-words text-sm text-text-muted sm:text-base">{intro}</p>
     </section>
   );
 }

@@ -10,7 +10,7 @@ export default function ToolHero({
       <h1 className="max-w-2xl font-heading text-3xl font-extrabold text-ink sm:text-4xl">
         {h1}
       </h1>
-      <p className="max-w-xl text-text-muted">{intro}</p>
+      <p className="max-w-xl break-words text-text-muted">{intro}</p>
     </section>
   );
 }

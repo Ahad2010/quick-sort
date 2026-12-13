@@ -514,3 +514,45 @@ least 1.5 seconds without adding long fake delays.
   smoothly 0% -> 90%+ over about 1.2s, then holds past 100% before the
   success panel appears at ~1.7s total - comfortably over the 1.5s floor,
   with no added artificial delay beyond it.
+
+## Responsive audit at 320px, 375px and 768px (owner request, 2026-12-13)
+
+Owner asked to check every tool page and the header at 320px, 375px and
+768px and fix overflow, small buttons and layout problems.
+
+- Wrote a Playwright script that loaded all 64 registry slugs at all three
+  widths (every one that resolves to a real page), checking for page-level
+  horizontal overflow, elements whose content visually overflows their own
+  box without a page-level scrollbar forming (the real bug class found
+  here), and tap targets under WCAG 2.2 AA's 24x24px minimum.
+- Found and fixed 3 real bugs:
+  1. **Color Converter**: the color input + hex/rgb/hsl text field +
+     "Random" button sat in one non-wrapping flex row, so the Random
+     button was pushed off the right edge below ~420px wide - the row now
+     wraps the text input onto its own line first on narrow screens
+     (`flex-wrap`, `basis-full sm:basis-auto` on the input).
+  2. **Every tool page's guide section** (`<section className="mx-auto
+     max-w-3xl ...">` in `app/[tool]/page.tsx`): without `w-full`, this
+     flex item sized itself by shrink-to-fit, which (per the CSS spec)
+     uses an element's *min-content* width whenever that is larger than
+     the available space - and a single unbroken technical term in a
+     Features/Limits list item (e.g. "encodeURIComponent/
+     decodeURIComponent") was wide enough to force the whole section 65px
+     wider than the viewport at 320px, even though nothing visibly
+     "scrolled". Fixed with `w-full` on the section, plus `break-words` on
+     every paragraph/heading/list-item/intro that renders raw content
+     text (guide paragraphs and headings, FAQ answers, how-to steps,
+     quick answer, hero intros, features/limits list items) so no future
+     long word or filename in any tool's content can reintroduce this.
+  3. **Text to PDF's mobile Edit/Preview toggle**: restyled from a single
+     bordered segmented-control pill into two separate, spaced-out
+     outlined buttons per the owner's reference screenshot.
+- Re-ran the full 64-slug x 3-viewport sweep after the fixes: 0 pages with
+  page-level overflow, 0 with a visually-overflowing element. The only
+  remaining "small target" hits are ordinary 17-20px-tall text links in
+  the header/footer nav and content body (Home, Tools, footer tool
+  links, "Upload a file instead", etc.) - these are inline text links,
+  which WCAG 2.2's 2.5.8 Target Size minimum explicitly exempts, not
+  buttons or icon-only controls.
+- Spot-checked the mobile nav drawer at 320px: comfortable spacing, no
+  overflow, no issues.
