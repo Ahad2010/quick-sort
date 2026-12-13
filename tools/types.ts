@@ -21,6 +21,7 @@ export type ImageFormat = "jpg" | "png" | "webp" | "avif" | "gif" | "bmp" | "svg
 /** What a tool's workspace actually does, so the page can pick the right engine and UI. */
 export type ToolEngine =
   | { kind: "image-convert"; from: ImageFormat; to: ImageFormat }
+  | { kind: "heic-convert"; to: "jpg" | "png" }
   | { kind: "image-to-ico" }
   | { kind: "images-to-pdf" }
   | { kind: "image-to-base64" }

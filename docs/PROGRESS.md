@@ -36,8 +36,8 @@ leave header/footer for later).
 | 7 | WEBP to PNG | /webp-to-png/ | tested | group 1, full content blueprint applied |
 | 8 | SVG to PNG | /svg-to-png/ | tested | group 2 - added SVG decode support to the shared engine (rasterized via an `<img>` element, since `createImageBitmap(file)` can't read SVG directly in every browser); a "paste SVG code" box was also added for this tool, not just file upload |
 | 9 | SVG to JPG | /svg-to-jpg/ | tested | group 2, same SVG decode support and paste-code box as SVG to PNG |
-| 10 | HEIC to JPG | /heic-to-jpg/ | planned | needs `heic2any` (MIT) added as a dependency and tested for real - not done yet |
-| 11 | HEIC to PNG | /heic-to-png/ | planned | same as above |
+| 10 | HEIC to JPG | /heic-to-jpg/ | tested | `heic2any` (MIT, no runtime deps) added; `engines/image/heic-convert.ts` + `HeicConverterWorkspace`; verified with a real downloaded HEIC sample (ISO Media / HEIF Image, confirmed via `file`) converting to a real JPG in a real browser |
+| 11 | HEIC to PNG | /heic-to-png/ | tested | same engine/workspace, PNG output, verified the same way |
 | 12 | BMP to JPG | /bmp-to-jpg/ | tested | group 2 - BMP decode confirmed working via `createImageBitmap(file)` directly, no engine change needed |
 | 13 | AVIF to JPG | /avif-to-jpg/ | tested | group 1, full content blueprint applied |
 | 14 | AVIF to PNG | /avif-to-png/ | tested | group 2, full content blueprint applied |
@@ -47,8 +47,8 @@ leave header/footer for later).
 | 18 | AVIF to WEBP | /avif-to-webp/ | tested | group 2, full content blueprint applied |
 | 19 | GIF to PNG | /gif-to-png/ | tested | group 1, full content blueprint applied; only the first frame of an animated GIF converts (documented on the page) |
 | 20 | GIF to JPG | /gif-to-jpg/ | tested | group 3, full content blueprint applied; Playwright + sharp verified |
-| 21 | JPG to BMP | /jpg-to-bmp/ | skip (BMP encode not supported) | confirmed via a real browser test: `canvas.toBlob(..., "image/bmp")` silently falls back to PNG in Chromium - needs a small hand-written BMP encoder (no new dependency, no license question) before this can work |
-| 22 | PNG to BMP | /png-to-bmp/ | skip (BMP encode not supported) | same BMP-encode blocker as above |
+| 21 | JPG to BMP | /jpg-to-bmp/ | tested | added a small hand-written 24-bit BMP encoder in `engines/image/convert.ts` (`encodeBmp`, reads canvas pixel data directly, no dependency) since `canvas.toBlob` can't produce real BMP - verified the downloaded file starts with the real "BM" BMP magic bytes, not a disguised PNG |
+| 22 | PNG to BMP | /png-to-bmp/ | tested | same BMP encoder, verified the same way |
 | 23 | Image to ICO | /image-to-ico/ | tested | group 3, hand-written ICO encoder (16/32/48px, verified with PIL); full content blueprint applied |
 | 24 | Image to Base64 | /image-to-base64/ | tested | group 3, `FileReader.readAsDataURL`; full content blueprint applied |
 | 25 | Base64 to Image | /base64-to-image/ | tested | group 3, decodes data URI or raw base64; full content blueprint applied |

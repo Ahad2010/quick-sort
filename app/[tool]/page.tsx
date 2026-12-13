@@ -12,6 +12,7 @@ import UnitConverterWorkspace from "@/components/tools/converter/UnitConverterWo
 import TimestampConverterWorkspace from "@/components/tools/converter/TimestampConverterWorkspace";
 import CaseConverterWorkspace from "@/components/tools/converter/CaseConverterWorkspace";
 import AnyImageConverterWorkspace from "@/components/tools/converter/AnyImageConverterWorkspace";
+import HeicConverterWorkspace from "@/components/tools/converter/HeicConverterWorkspace";
 import QrGeneratorWorkspace from "@/components/tools/converter/QrGeneratorWorkspace";
 import QrReaderWorkspace from "@/components/tools/converter/QrReaderWorkspace";
 import FontMakerWorkspace from "@/components/tools/converter/FontMakerWorkspace";
@@ -43,6 +44,7 @@ const CATEGORY_GLOW: Record<ToolRegistryEntry["category"], string> = {
  */
 function getFormatPair(tool: ToolRegistryEntry): { from: string; to: string } | null {
   if (tool.engine.kind === "image-convert") return { from: tool.engine.from, to: tool.engine.to };
+  if (tool.engine.kind === "heic-convert") return { from: "heic", to: tool.engine.to };
   if (tool.engine.kind === "images-to-pdf") {
     const from = tool.slug === "jpg-to-pdf" ? "jpg" : tool.slug === "png-to-pdf" ? "png" : "img";
     return { from, to: "pdf" };
@@ -107,6 +109,7 @@ export default async function ToolPage({
 
   const supportedEngineKinds = [
     "image-convert",
+    "heic-convert",
     "image-to-ico",
     "image-to-300-dpi",
     "image-to-base64",
@@ -248,6 +251,9 @@ export default async function ToolPage({
               />
             )}
             {tool.engine.kind === "any-image-convert" && <AnyImageConverterWorkspace relatedTools={relatedTools} />}
+            {tool.engine.kind === "heic-convert" && (
+              <HeicConverterWorkspace to={tool.engine.to} relatedTools={relatedTools} />
+            )}
             {tool.engine.kind === "image-to-ico" && (
               <SimpleImageToFileWorkspace
                 kind="image-to-ico"
