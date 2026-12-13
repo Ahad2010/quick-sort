@@ -86,6 +86,8 @@ export const TOOLS: ToolRegistryEntry[] = [
   // --- Added from the owner's fuller tool list (2026-12-13): world clock /
   // time zone comparison, requested by name. ---
   { id: "world-clock", slug: "world-clock", name: "World Clock - Time Zone Converter", aliases: ["timezone converter", "time zone comparison", "pakistan time converter"], category: "utilities", release: 1, icon: "Globe", status: "published", template: "text-workspace", engine: { kind: "timezone-compare" }, next: ["timestamp-converter"], related: ["timestamp-converter", "unit-converter"], isNew: true },
+  // --- Added from the owner's fuller tool list (2026-12-13): image editor (zoom/crop/basic edit), requested by name, owner approved overriding the Release 3 scope lock for this one tool. ---
+  { id: "image-editor", slug: "image-editor", name: "Image Editor - Crop, Zoom & Adjust", aliases: ["crop image", "resize image", "image cropper", "photo editor"], category: "image", release: 1, icon: "Crop", status: "published", template: "image-editor", engine: { kind: "image-editor" }, next: ["image-compressor"], related: ["image-compressor", "image-to-pdf"], isNew: true },
 
   // --- Extra converters found in Momentix-Tool, not in the original 40
   // (see docs/DECISIONS.md, "Momentix converter catalogue") ---

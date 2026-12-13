@@ -28,8 +28,8 @@ export default function ComingSoonCard() {
       <Image
         src="/logo/logo.png"
         alt="Quick Sort"
-        width={220}
-        height={126}
+        width={440}
+        height={248}
         priority
         className="h-auto w-36 sm:w-44"
       />

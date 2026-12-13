@@ -13,8 +13,8 @@ export default function Logo({ className = "h-9 w-auto sm:h-11" }: { className?:
       <Image
         src="/logo/icon.png"
         alt=""
-        width={450}
-        height={460}
+        width={200}
+        height={204}
         priority
         className="h-full w-auto"
         aria-hidden="true"

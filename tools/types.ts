@@ -66,6 +66,7 @@ export type ToolEngine =
   | { kind: "qr-read" }
   | { kind: "font-preview" }
   | { kind: "timezone-compare" }
+  | { kind: "image-editor" }
   | { kind: "none" };
 
 export type ToolRegistryEntry = {
