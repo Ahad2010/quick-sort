@@ -31,9 +31,10 @@ function Pill({ i, tone, children }: { i: number; tone: string; children: React.
 
 export default function HomeHero({ tools, quickPicks }: { tools: HomeTool[]; quickPicks: HomeTool[] }) {
   return (
-    <section aria-labelledby="home-h1" className="relative isolate overflow-hidden">
+    <section aria-labelledby="home-h1" className="relative overflow-x-clip">
+      {/* The search dropdown must spill past this section, so it only clips sideways; the background clips itself. */}
       {/* Calm, light background: dot grid + three soft, slow-drifting tints. */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(31_36_39/0.08)_1px,transparent_0)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_75%_65%_at_50%_35%,black,transparent)]" />
         <div className="qs-drift absolute -left-24 top-10 h-80 w-80 rounded-full bg-primary/10 blur-3xl" />
         <div className="qs-drift absolute right-[-6rem] top-[-4rem] h-96 w-96 rounded-full bg-category-image/10 blur-3xl [animation-delay:-6s]" />
@@ -41,7 +42,7 @@ export default function HomeHero({ tools, quickPicks }: { tools: HomeTool[]; qui
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-bg" />
       </div>
 
-      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.12fr_1fr] lg:gap-8 lg:pb-24 lg:pt-16">
+      <div className="relative mx-auto grid w-full max-w-[1320px] items-center gap-12 px-4 pb-16 pt-10 sm:px-6 sm:pt-14 lg:grid-cols-[1.12fr_1fr] lg:gap-8 lg:pb-24 lg:pt-16">
         <div className="flex min-w-0 flex-col items-start">
           <Link
             href="/tools/"
@@ -108,7 +109,7 @@ export default function HomeHero({ tools, quickPicks }: { tools: HomeTool[]; qui
             Everything you need, all in one place - PDFs, photos and data. Your files stay on your device the whole time.
           </p>
 
-          <div className="qs-rise mt-8 w-full max-w-xl" style={{ animationDelay: "800ms" }}>
+          <div className="qs-rise relative z-40 mt-8 w-full max-w-xl" style={{ animationDelay: "800ms" }}>
             <HeroSearch tools={tools} />
           </div>
 
