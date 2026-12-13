@@ -435,7 +435,6 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
       >
         <select
           aria-label="Font family"
-          onMouseDown={(e) => e.preventDefault()}
           onChange={(e) => exec("fontName", e.target.value)}
           className="h-8 shrink-0 rounded-[8px] border border-border-control bg-surface px-2 text-sm text-ink sm:h-9"
           defaultValue=""
@@ -452,7 +451,6 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
 
         <select
           aria-label="Font size"
-          onMouseDown={(e) => e.preventDefault()}
           onChange={(e) => {
             restoreSelection();
             applyFontSize(Number(e.target.value));
@@ -473,7 +471,6 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
 
         <select
           aria-label="Heading"
-          onMouseDown={(e) => e.preventDefault()}
           onChange={(e) => exec("formatBlock", e.target.value)}
           className="h-8 shrink-0 rounded-[8px] border border-border-control bg-surface px-2 text-sm text-ink sm:h-9"
           defaultValue=""
@@ -579,7 +576,6 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
 
         <select
           aria-label="Line spacing"
-          onMouseDown={(e) => e.preventDefault()}
           onChange={(e) => {
             restoreSelection();
             if (editorRef.current) applyLineHeight(editorRef.current, e.target.value);
@@ -600,7 +596,6 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
 
         <select
           aria-label="Page margins"
-          onMouseDown={(e) => e.preventDefault()}
           value={String(marginPt)}
           onChange={(e) => setMarginPt(Number(e.target.value))}
           className="h-8 shrink-0 rounded-[8px] border border-border-control bg-surface px-2 text-sm text-ink sm:h-9"

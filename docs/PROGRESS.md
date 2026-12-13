@@ -607,3 +607,24 @@ Owner asked to check every tool page and the header at 320px, 375px and
   No missing-tool bug found in the registry, menu or `/tools/` page as of
   this commit - the 58 the owner saw was from before the last batch (Merge
   PDF, Split PDF, Image Compressor) had been merged.
+
+## Rich editor: Font and Size dropdowns were not clickable (owner bug report, 2026-12-13)
+- The owner reported the Font and Size dropdowns in the rich editor (Text
+  to PDF / Markdown to PDF / HTML to PDF) didn't do anything when clicked,
+  while Style, Line spacing and Margins looked fine.
+- Root cause: every toolbar `<select>` had `onMouseDown={(e) =>
+  e.preventDefault()}`, copied from the icon toolbar buttons (where it's
+  needed, to stop a button click from stealing focus away from the
+  editor). On a native `<select>`, though, preventing the default
+  mousedown is what actually opens its option list - so a real mouse click
+  on Font or Size silently did nothing instead of opening the dropdown.
+  Reproduced with a real Playwright click (not the `selectOption()` test
+  helper, which bypasses this and made the bug invisible during earlier
+  testing).
+- Fixed by removing `onMouseDown` from all 5 toolbar selects (Font, Size,
+  Style, Line spacing, Margins) - restoring the user's text selection
+  after a select changes still works via the existing `restoreSelection()`
+  call in each handler, so this didn't reintroduce the earlier
+  selection-loss bug. Re-verified with a real click + keyboard selection
+  on both Font and Size: both now correctly wrap the selected text in a
+  styled span.
