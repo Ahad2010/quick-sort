@@ -63,7 +63,7 @@ leave header/footer for later).
 | 1 | JPG to PDF | /jpg-to-pdf/ | planned | `engines/pdf/images-to-pdf.ts` (pdf-lib) already exists and is reused by the converter workspace's "Convert to PDF" option - needs its own registry/content pass |
 | 2 | PNG to PDF | /png-to-pdf/ | planned | same engine as above |
 | 3 | Image to PDF | /image-to-pdf/ | planned | same engine, accepts any image format |
-| 4 | Text to PDF | /text-to-pdf/ | planned | pdf-lib or jsPDF, not yet added |
+| 4 | Text to PDF | /text-to-pdf/ | tested | Rebuilt as a Word-like rich editor (owner request) - see the dedicated changelog entry below |
 | 5 | Markdown to PDF | /markdown-to-pdf/ | planned | needs `marked` (MIT) + jsPDF |
 | 6 | HTML to PDF | /html-to-pdf/ | tested | DOM-text extraction (`engines/pdf/html-to-pdf.ts`) reusing the existing `textToPdf` engine - text content only, no CSS/layout |
 | 7 | PDF to JPG | /pdf-to-jpg/ | tested | `pdfjs-dist` renders each page to canvas (`engines/pdf/pdf-to-image.ts`), shared `PdfToImageWorkspace`, ZIP for multi-page |
@@ -439,3 +439,55 @@ via AskUserQuestion (see docs/DECISIONS.md, 2026-12-13 entry).
 | 1 | Merge PDF | /merge-pdf/ | tested | `pdf-lib` (already a dependency), `engines/pdf/merge-pdf.ts`, new `MergePdfWorkspace` with up/down reordering; verified by merging two real 1-page PDFs and confirming the output has 2 pages |
 | 2 | Split PDF | /split-pdf/ | tested | `pdf-lib`, `engines/pdf/split-pdf.ts`, new `SplitPdfWorkspace` with a ZIP of all pages; verified by splitting a real 3-page PDF into 3 separate downloadable pages |
 | 3 | Image Compressor | /image-compressor/ | tested | `engines/image/compress.ts` (canvas re-encode at a chosen JPG/WEBP quality, same mechanism as every other image converter here, no new dependency), new `ImageCompressorWorkspace` with a quality slider; verified on a real detailed PNG, 72 KB -> 20 KB (72% smaller) at 50% quality |
+
+## Text to PDF: rebuilt as a Word-like rich editor (owner request, 2026-12-13)
+
+Owner asked for Text to PDF to become "a simple editor like Microsoft Word":
+a formatting toolbar, a live A4 preview, a PDF that matches the preview with
+selectable text and correct page breaks, only MIT-type libraries loaded on
+this page only, and a mobile Edit/Preview toggle with a scrollable toolbar.
+
+- New `engines/pdf/rich-text-to-pdf.ts`: lays a block/run model (paragraphs,
+  headings, bullet/numbered list items, each with alignment and line
+  height; runs carry bold/italic/underline/strikethrough/color/
+  highlight/font family/font size) onto real A4 pages using pdf-lib's
+  built-in Standard-14 fonts (Helvetica, Times New Roman, Courier New,
+  each in regular/bold/italic/bold-italic) - always selectable text, no
+  font files to load, no license to track.
+- New `engines/text/rich-text-parse.ts`: walks the editor's live
+  contenteditable DOM into that same block/run model, recursing past the
+  wrapper `<div>`s the browser's own list/heading commands sometimes
+  insert.
+- New `components/tools/converter/RichTextPdfWorkspace.tsx`: a
+  `contenteditable` A4 page doubles as both the typing surface and the
+  live preview, driven by `document.execCommand` for
+  bold/italic/underline/strikethrough/headings/alignment/lists/undo/redo/
+  clear-formatting, plus two small from-scratch helpers for font size
+  (execCommand's legacy "fontSize" only offers 7 fixed steps) and line
+  spacing (no execCommand for that at all). Dashed page-break guides are
+  computed from the editor's own real rendered block heights. On narrow
+  screens the toolbar scrolls horizontally and an Edit/Preview toggle
+  switches between editing and a toolbar-free view of the same page.
+- Text to PDF's `text-to-pdf` engine kind in `app/[tool]/page.tsx` now
+  renders `RichTextPdfWorkspace` instead of the old plain-textarea
+  `TextToPdfWorkspace` (which Markdown to PDF, HTML to PDF and Text to
+  Word keep using, unchanged).
+- Content file rewritten to describe the new formatting toolbar, live
+  preview and page-break behaviour.
+- Verified with real Playwright runs: heading + bold + underline + red
+  text color + green highlight + a two-item bullet list downloaded and
+  rendered correctly (bullet markers, correct line breaks, matching
+  colors) once two real bugs found during testing were fixed:
+  (1) `execCommand('fontSize')` writes a CSS keyword (e.g. "xxx-large")
+  straight onto a span instead of the expected legacy `<font size="7">`
+  wrapper whenever `styleWithCSS` is on - fixed by switching
+  `styleWithCSS` off for just that one command, then back on; (2) a
+  native `<input type="color">` steals focus to open its picker, which
+  collapsed the text selection before the color could apply - fixed with
+  a `document.addEventListener("selectionchange", ...)`-driven saved
+  Range that every formatting control restores before running its
+  command. Also verified: font family + font size changes over a real
+  selection, a numbered list, a long document correctly splitting into 2
+  real PDF pages (pypdf page count), and the mobile toolbar scrolling
+  horizontally with no page overflow at 320px and 375px (the Preview
+  toggle had hidden the whole page instead of just the toolbar - fixed).

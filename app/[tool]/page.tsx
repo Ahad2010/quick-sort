@@ -27,6 +27,7 @@ import PdfToImageWorkspace from "@/components/tools/converter/PdfToImageWorkspac
 import PdfToTextLikeWorkspace from "@/components/tools/converter/PdfToTextLikeWorkspace";
 import ImagesToPdfWorkspace from "@/components/tools/converter/ImagesToPdfWorkspace";
 import TextToPdfWorkspace from "@/components/tools/converter/TextToPdfWorkspace";
+import RichTextPdfWorkspace from "@/components/tools/converter/RichTextPdfWorkspace";
 import ToolHero from "@/components/tools/ToolHero";
 import ConverterHero from "@/components/tools/converter/ConverterHero";
 import HowToAccordion from "@/components/tools/HowToAccordion";
@@ -340,14 +341,7 @@ export default async function ToolPage({
                 acceptHint={tool.slug === "jpg-to-pdf" ? "JPG" : tool.slug === "png-to-pdf" ? "PNG" : "image"}
               />
             )}
-            {tool.engine.kind === "text-to-pdf" && (
-              <TextToPdfWorkspace
-                kind="text"
-                placeholder="Type or paste your text here..."
-                accept=".txt,text/plain"
-                outputName="document.pdf"
-              />
-            )}
+            {tool.engine.kind === "text-to-pdf" && <RichTextPdfWorkspace />}
             {tool.engine.kind === "markdown-to-pdf" && (
               <TextToPdfWorkspace
                 kind="markdown"
