@@ -435,6 +435,24 @@ body {
     transform: rotate(360deg);
   }
 }
+@keyframes qs-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
 @keyframes qs-caret {
   50% {
     opacity: 0;

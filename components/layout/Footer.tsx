@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { publishedTools } from "@/tools/registry";
 import Logo from "./Logo";
+import CookieSettingsLink from "@/components/consent/CookieSettingsLink";
 import ElasticLetters from "@/components/home/elastic/ElasticLetters";
 
 const CONVERTER_CATEGORIES = new Set(["image", "pdf", "document"]);
@@ -141,6 +142,7 @@ export default function Footer() {
             <Link href="/disclaimer/" className="transition-colors hover:text-white">
               Disclaimer
             </Link>
+            <CookieSettingsLink className="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
           </nav>
         </div>
       </div>

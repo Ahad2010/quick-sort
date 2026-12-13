@@ -12,7 +12,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPage
       title="Cookie Policy"
-      updated="12 December 2026"
+      updated="13 December 2026"
       intro="This policy explains what cookies are, which ones Quick Sort may use, and how you can control them - wherever you're visiting from."
       sections={[
         {
@@ -39,6 +39,7 @@ export default function CookiePolicyPage() {
         {
           heading: "How to control cookies",
           paragraphs: [
+            "When you first visit, a banner lets you accept all, reject all, or choose per purpose (analytics, advertising). Non-essential cookies stay off until you agree, and Google services on this site are told your choice through Google Consent Mode. You can change it at any time with \"Cookie settings\" at the bottom of every page. Your choice is saved on your device for up to 12 months.",
             "Most browsers let you see what cookies are stored and delete them individually, or block cookies from particular or all sites. Blocking all cookies may affect the functionality of this and most other websites. Check your browser's help section for instructions specific to the browser you use."],
         },
         {

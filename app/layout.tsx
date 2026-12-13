@@ -3,6 +3,8 @@ import { ALLOW_INDEXING, SITE_NAME, SITE_URL } from "@/config/site";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import CookieBanner from "@/components/consent/CookieBanner";
+import { CONSENT_BOOT_SCRIPT } from "@/components/consent/consent";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     "Free PDF, image and file converters that work in your browser. Convert, compress and edit files with no sign-up, no watermark and no uploads.",
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
-  twitter: { card: "summary" },
+  twitter: { card: "summary_large_image" },
   // Search engines stay out until launch day: set NEXT_PUBLIC_ALLOW_INDEXING=true
   // in Vercel to open the site up (config/site.ts).
   robots: ALLOW_INDEXING ? { index: true, follow: true } : { index: false, follow: false },
@@ -42,10 +44,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
+      <head>
+        {/* Google Consent Mode v2: everything "denied" until the visitor chooses (components/consent). */}
+        <script dangerouslySetInnerHTML={{ __html: CONSENT_BOOT_SCRIPT }} />
+      </head>
       <body className="min-h-full flex flex-col bg-bg text-ink font-body">
         <Header />
         <div className="flex min-w-0 flex-1 flex-col">{children}</div>
         <Footer />
+        <CookieBanner />
       </body>
     </html>
   );
