@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JsonLd, { breadcrumb, organization } from "@/components/seo/JsonLd";
 import Link from "next/link";
 import { Mail } from "lucide-react";
 import Logo from "@/components/layout/Logo";
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <main className="mx-auto w-full max-w-5xl px-4 py-12 sm:px-6 sm:py-16">
+      <JsonLd data={[breadcrumb("Contact", "/contact/"), organization]} />
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-text-muted">
         <Link href="/" className="hover:text-primary">
           Home

@@ -5,6 +5,9 @@ Free online file tools (PDF, image, document, utilities) like iLovePDF.
 Phase 1 is frontend only. NO backend, NO API routes, NO database, NO login,
 NO payments, NO cloud storage, NO AI API, NO ads.
 All file work happens in the browser. Files are never uploaded.
+One owner-approved exception (2026-12-13): the contact form posts to a
+single server route, app/api/contact/route.ts, which emails the message via
+Resend. No other API routes, no database, no file data on the server.
 Read docs/PRD.md before every task. docs/DECISIONS.md lists later decisions.
 
 ## Scope lock (read this first)
@@ -26,7 +29,9 @@ Read docs/PRD.md before every task. docs/DECISIONS.md lists later decisions.
   (no site chrome) is fine until that milestone starts.
 
 ## Stack
-- Next.js App Router, output: "export", trailingSlash: true
+- Next.js App Router, trailingSlash: true. Every page is prerendered static
+  HTML; `output: "export"` was dropped on 2026-12-13 only so the contact
+  route can run on Vercel (see docs/DECISIONS.md).
 - TypeScript strict mode
 - Tailwind CSS with design tokens as CSS variables (docs/PRD.md, Design system)
 - LIGHT THEME ONLY. No dark mode, no theme toggle, no next-themes, no dark
@@ -74,7 +79,10 @@ Read docs/PRD.md before every task. docs/DECISIONS.md lists later decisions.
   RotatingText and InfiniteMenu (ported to TypeScript in components/home/).
   FadeContent and ScrollReveal are rebuilt on Motion, so no GSAP. See
   docs/DECISIONS.md for why and the adaptation rules. Home page only,
-  never on tool pages. Any other Commons Clause or non-standard-license
+  never on tool pages - except the shared closing CTA band
+  (components/home/FinalCta.tsx, RotatingText + CircularText), which the
+  owner asked for above the footer on every tool page and /tools/
+  (2026-12-13). TextLoop is also owner-approved for the home page. Any other Commons Clause or non-standard-license
   component still needs the same kind of explicit owner approval and a
   DECISIONS.md entry before use.
 

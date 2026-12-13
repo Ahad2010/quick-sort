@@ -348,3 +348,12 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
 - **Elastic lettering** - the owner asked for React Bits Pro "Elastic Lettering". That needs a paid licence key and the Pro registry, which we don't have, so `components/home/elastic/ElasticLetters.tsx` is our own build on Motion (no Pro code used).
 - **Tool sphere loading** - tiles are now canvases drawn straight into the WebGL atlas (no PNG encode/decode), the engine chunk is prefetched on idle, and a placeholder shows until the first frame. It went from several seconds of empty space to about 1 s.
 - **Image editor flip** - flip was applied to the export but not the preview, so the buttons looked broken. The cropper now gets the same flip transform as the export.
+
+## 2026-12-13: Launch setup (owner request)
+
+- **Domain:** https://quicksort.site (config/site.ts; `NEXT_PUBLIC_SITE_URL` can override it). Canonicals, Open Graph, JSON-LD, sitemap.xml, robots.txt and llms.txt all use it.
+- **Indexing switch:** pages stay `noindex` and robots.txt says `Disallow: /` until `NEXT_PUBLIC_ALLOW_INDEXING=true` is set in Vercel on launch day.
+- **Contact form via Resend:** the owner asked for form messages to arrive by email. That needs a server, so `output: "export"` is dropped and one route, `/api/contact`, calls the Resend REST API with `fetch` (no new library). It validates input, has a honeypot and a per-IP rate limit, logs nothing, and falls back to a mailto: link if it isn't configured. Env vars are listed in `.env.example`. The privacy policy now says what the form sends.
+- **Closing CTA on tool pages:** the home page's "Ready to ___ your files?" band (RotatingText + CircularText) now sits above the footer on every tool page and /tools/, as the owner asked. CLAUDE.md's named exception is updated to match.
+- **Footer:** now dark (ink), with the grab-and-stretch "Quick Sort" wordmark (own Motion build) above the legal bar, as in the owner's "Automate Rise" reference, in our colours.
+- **Schema:** tool pages: BreadcrumbList (Home > Tools > tool), SoftwareApplication (free offer), HowTo (the 3 real steps), FAQPage (the real FAQ). Home: WebSite, Organization, FAQPage. /tools/: BreadcrumbList + ItemList of published tools. About/Contact: BreadcrumbList + Organization. All URLs absolute.

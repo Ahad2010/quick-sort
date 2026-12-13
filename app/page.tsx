@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd, { organization } from "@/components/seo/JsonLd";
+import { SITE_NAME, absoluteUrl } from "@/config/site";
 import { publishedTools } from "@/tools/registry";
 import { toolContentBySlug } from "@/content/tools";
 import HomeHero from "@/components/home/HomeHero";
@@ -7,7 +9,7 @@ import ScrollStatement from "@/components/home/ScrollStatement";
 import ProblemsGrid from "@/components/home/ProblemsGrid";
 import ToolExplorer from "@/components/home/ToolExplorer";
 import HowItWorks from "@/components/home/HowItWorks";
-import HomeFaq from "@/components/home/HomeFaq";
+import HomeFaq, { HOME_FAQS } from "@/components/home/HomeFaq";
 import DarkFinale from "@/components/home/DarkFinale";
 import { QUICK_PICK_SLUGS, pickTools, type HomeTool } from "@/components/home/homeData";
 
@@ -15,6 +17,7 @@ export const metadata: Metadata = {
   title: "Quick Sort - Free PDF, Image and File Converters Online",
   description:
     "Free PDF, image and file converters that work in your browser. Convert, compress and edit files with no sign-up, no watermark and no uploads.",
+  keywords: ["free file converter", "PDF converter", "image converter", "JPG to PDF", "HEIC to JPG", "compress image", "merge PDF", "online converter no upload"],
   alternates: { canonical: "/" },
 };
 
@@ -37,6 +40,28 @@ export default function Home() {
 
   return (
     <main className="relative flex flex-1 flex-col">
+      <JsonLd
+        data={[
+          {
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: SITE_NAME,
+            url: absoluteUrl("/"),
+            description: "Free PDF, image and file converters that work in your browser. No uploads, no sign-up, no watermark.",
+            inLanguage: "en",
+          },
+          organization,
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: HOME_FAQS.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+          },
+        ]}
+      />
       <HomeHero tools={tools} quickPicks={pickTools(tools, QUICK_PICK_SLUGS)} />
       <FormatMarquee />
       <ScrollStatement />

@@ -39,6 +39,12 @@ export default function PrivacyPolicyPage() {
           ],
         },
         {
+          heading: "When you contact us",
+          paragraphs: [
+            "If you use the contact form, the name, email address and message you type are sent to us by email through our email delivery provider, Resend, so we can read and answer it. We use these details only to reply to you. The form doesn't store your message on this website, and you can ask us to delete our copy of your emails at any time.",
+          ],
+        },
+        {
           heading: "Cookies and advertising",
           paragraphs: [
             "We may use cookies for basic site functionality, and third-party vendors - including Google - may use cookies to serve ads based on your prior visits to this site or other sites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits here and/or other sites on the internet.",

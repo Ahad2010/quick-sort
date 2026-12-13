@@ -3,6 +3,9 @@ import Link from "next/link";
 import { publishedTools, newFirst } from "@/tools/registry";
 import type { ToolCategory } from "@/tools/types";
 import { toolContentBySlug } from "@/content/tools";
+import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
+import FinalCta from "@/components/home/FinalCta";
+import { absoluteUrl } from "@/config/site";
 import ToolsDirectory, { type DirectoryGroup } from "@/components/tools/ToolsDirectory";
 
 export const metadata: Metadata = {
@@ -58,7 +61,25 @@ export default function ToolsPage() {
   })).filter((group) => group.tools.length > 0);
 
   return (
+    <>
     <main className="mx-auto w-full max-w-[1320px] px-4 py-12 sm:px-6 sm:py-16">
+      <JsonLd
+        data={[
+          breadcrumb("All Tools", "/tools/"),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "All Quick Sort tools",
+            numberOfItems: tools.length,
+            itemListElement: tools.map((tool, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: tool.name,
+              url: absoluteUrl(`/${tool.slug}/`),
+            })),
+          },
+        ]}
+      />
       <nav aria-label="Breadcrumb" className="mb-4 text-sm text-text-muted">
         <Link href="/" className="hover:text-primary">
           Home
@@ -77,5 +98,7 @@ export default function ToolsPage() {
 
       <ToolsDirectory groups={groups} />
     </main>
+    <FinalCta toolCount={tools.length} />
+    </>
   );
 }
