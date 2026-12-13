@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 import { ALLOW_INDEXING, SITE_NAME, SITE_URL } from "@/config/site";
 import { Plus_Jakarta_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
-import CookieBanner from "@/components/consent/CookieBanner";
 import { CONSENT_BOOT_SCRIPT } from "@/components/consent/consent";
 import "./globals.css";
+
+/**
+ * Client-only and loaded off the main bundle: the banner already waits ~1s
+ * after load before it can open (components/consent/CookieBanner), so there
+ * is no point shipping its JS (plus the Motion animation library) in the
+ * critical bundle every page pays for. Consent Mode itself still defaults
+ * to "denied" immediately via the inline boot script below, before this
+ * chunk even starts loading.
+ */
+const CookieBanner = dynamic(() => import("@/components/consent/CookieBanner"));
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-heading",
