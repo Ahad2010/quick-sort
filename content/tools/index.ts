@@ -42,6 +42,19 @@ import jpgToBmp from "./jpg-to-bmp";
 import pngToBmp from "./png-to-bmp";
 import heicToJpg from "./heic-to-jpg";
 import heicToPng from "./heic-to-png";
+import xmlToJson from "./xml-to-json";
+import jsonToXml from "./json-to-xml";
+import yamlToJson from "./yaml-to-json";
+import jsonToYaml from "./json-to-yaml";
+import markdownToHtml from "./markdown-to-html";
+import txtToHtml from "./txt-to-html";
+import htmlToTxt from "./html-to-txt";
+import csvToExcel from "./csv-to-excel";
+import excelToCsv from "./excel-to-csv";
+import excelToJson from "./excel-to-json";
+import csvToJson from "./csv-to-json";
+import jsonToCsv from "./json-to-csv";
+import textToWord from "./text-to-word";
 
 const CONTENT: Record<string, ToolContent> = {
   "jpg-to-png": jpgToPng,
@@ -87,6 +100,19 @@ const CONTENT: Record<string, ToolContent> = {
   "png-to-bmp": pngToBmp,
   "heic-to-jpg": heicToJpg,
   "heic-to-png": heicToPng,
+  "xml-to-json": xmlToJson,
+  "json-to-xml": jsonToXml,
+  "yaml-to-json": yamlToJson,
+  "json-to-yaml": jsonToYaml,
+  "markdown-to-html": markdownToHtml,
+  "txt-to-html": txtToHtml,
+  "html-to-txt": htmlToTxt,
+  "csv-to-excel": csvToExcel,
+  "excel-to-csv": excelToCsv,
+  "excel-to-json": excelToJson,
+  "csv-to-json": csvToJson,
+  "json-to-csv": jsonToCsv,
+  "text-to-word": textToWord,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];

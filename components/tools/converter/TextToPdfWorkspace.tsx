@@ -23,7 +23,7 @@ export default function TextToPdfWorkspace({
   accept,
   outputName,
 }: {
-  kind: "text" | "markdown" | "html";
+  kind: "text" | "markdown" | "html" | "word";
   placeholder: string;
   accept: string;
   outputName: string;
@@ -59,7 +59,9 @@ export default function TextToPdfWorkspace({
           ? await (await import("@/engines/pdf/text-to-pdf")).textToPdf(text)
           : kind === "html"
             ? await (await import("@/engines/pdf/html-to-pdf")).htmlToPdf(text)
-            : await (await import("@/engines/pdf/markdown-to-pdf")).markdownToPdf(text, colors);
+            : kind === "word"
+              ? await (await import("@/engines/pdf/text-to-word")).textToWord(text)
+              : await (await import("@/engines/pdf/markdown-to-pdf")).markdownToPdf(text, colors);
       if (pdfUrl) URL.revokeObjectURL(pdfUrl);
       setPdfUrl(URL.createObjectURL(blob));
       setPdfSize(blob.size);
@@ -86,9 +88,15 @@ export default function TextToPdfWorkspace({
   if (phase === "success" && pdfUrl) {
     return (
       <div className="mx-auto flex w-full max-w-2xl flex-col items-center gap-4 rounded-3xl border border-border-decorative bg-surface p-6 text-center sm:p-8">
-        <p className="font-heading text-lg font-semibold text-ink">Your PDF is ready</p>
+        <p className="font-heading text-lg font-semibold text-ink">
+          Your {kind === "word" ? "Word document" : "PDF"} is ready
+        </p>
         <p className="text-sm text-text-muted">{((pdfSize ?? 0) / 1024).toFixed(0)} KB</p>
-        <HoldDownloadButton href={pdfUrl} download={outputName} label="Hold to download PDF" />
+        <HoldDownloadButton
+          href={pdfUrl}
+          download={outputName}
+          label={kind === "word" ? "Hold to download DOCX" : "Hold to download PDF"}
+        />
         <button
           type="button"
           onClick={startOver}
@@ -178,7 +186,7 @@ export default function TextToPdfWorkspace({
           onClick={convert}
           className="h-12 rounded-[12px] bg-primary px-8 font-heading font-semibold text-white transition-colors hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
         >
-          {phase === "processing" ? "Converting..." : "Convert to PDF"}
+          {phase === "processing" ? "Converting..." : kind === "word" ? "Convert to Word" : "Convert to PDF"}
         </button>
         {text && (
           <button
@@ -195,7 +203,15 @@ export default function TextToPdfWorkspace({
       <ProgressOverlay
         open={phase === "processing"}
         percent={percent}
-        title={kind === "markdown" ? "Converting your Markdown" : kind === "html" ? "Converting your HTML" : "Converting your text"}
+        title={
+          kind === "markdown"
+            ? "Converting your Markdown"
+            : kind === "html"
+              ? "Converting your HTML"
+              : kind === "word"
+                ? "Converting your text"
+                : "Converting your text"
+        }
         statusLine={percent >= 100 ? "Done!" : "Working..."}
       />
     </div>
