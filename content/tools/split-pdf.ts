@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "split-pdf",
   title: "Split PDF - Separate Pages Free Online | Quick Sort",
   metaDescription:
-    "Split a PDF into separate single-page PDF files, free, right in your browser. No sign up, no watermark.",
+    "Split a PDF into separate single-page PDF files, free, right in your browser. Works on PDFs up to 200 pages. No sign up, no watermark, no upload.",
   h1: "Split PDF",
   intro: "Turn every page of a PDF into its own single-page PDF file - right in your browser, with nothing uploaded.",
   quickAnswer:

@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "image-to-text",
   title: "Image to Text (OCR) - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Extract text from an image for free, right in your browser, using on-device OCR. Nothing uploads to a server.",
+    "Extract text from a photo or scanned image for free, right in your browser, using on-device OCR. Nothing uploads to a server, and no text is stored.",
   h1: "Image to Text (OCR)",
   intro: "Upload a photo or screenshot and get the text inside it - extracted right in your browser using OCR.",
   quickAnswer:

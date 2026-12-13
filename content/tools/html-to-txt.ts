@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "html-to-txt",
   title: "HTML to TXT Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert HTML to plain text for free, right in your browser. Paste your HTML, get clean text, copy or download it.",
+    "Convert HTML to plain text for free, right in your browser. Paste your markup, get readable text with the tags stripped out, then copy or download it.",
   h1: "HTML to TXT Converter",
   intro: "Paste HTML and get the plain, readable text back - instantly, with nothing uploaded anywhere.",
   quickAnswer:

@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "json-to-yaml",
   title: "JSON to YAML Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert JSON to YAML for free, right in your browser. Paste your JSON, get clean YAML, copy or download it.",
+    "Convert JSON to YAML for free, right in your browser. Paste or upload your JSON, get clean, indented YAML back, then copy or download it instantly.",
   h1: "JSON to YAML Converter",
   intro: "Paste JSON and get clean, readable YAML back - instantly, with nothing uploaded anywhere.",
   quickAnswer:

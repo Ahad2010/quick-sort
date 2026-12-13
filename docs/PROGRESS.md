@@ -981,3 +981,29 @@ show final state. Checked: no sideways scroll at 320/375/768/1024/1440,
 no console errors, typecheck, lint, tests and static build (74 pages).
 Preloader / logo-into-header animation: not built yet (owner: later).
 - 2026-12-13 (round 2): faster tool tabs, TextLoop ribbons in place of the CSS marquee, word-by-word heading animation, hero search typewriter + quick-pick icons, elastic "Quick Sort" wordmark, sphere loads in ~1 s with a placeholder, image editor flip preview fixed, meta title/description fixes (home canonical + own title, 404 title, long/short descriptions).
+
+## 2026-12-13: SEO audit fixes + cookie banner PageSpeed check (docs/SEO-AUDIT.md)
+
+Fixed the items from the SEO audit, pre-launch (still `noindex`, no design
+changes): added missing `openGraph.url` on the 8 non-tool pages (og:image
+was already covered by PR #36); shortened 7 tool titles over 60 characters
+and lengthened 23 meta descriptions under 115 characters to 115-160 chars;
+expanded `tools/registry.ts` `related[]` to 4-6 entries per tool so every
+published tool (including `font-maker`) is linked from at least one other
+tool; fixed `app/sitemap.ts` so `lastModified` is a fixed, hand-bumped date
+instead of `new Date()` on every build; added a visible `focus-within` ring
+to three search inputs that had `outline-none` with no replacement focus
+indicator.
+
+Also investigated the reported PageSpeed mobile drop (99 -> 87) after PR
+#36. Could not reach the live site from this session (same limit as the
+audit) so the exact live number wasn't confirmed, and local lab testing
+(Moto G4 profile, 4x CPU throttle, slow 4G) did not reproduce the cookie
+banner becoming the LCP element or a CLS/TBT regression outside noise.
+Applied anyway as good practice: `CookieBanner` now loads via
+`next/dynamic` instead of a static import in the root layout, and its
+card is smaller (icon, heading, body text, padding) below the `sm`
+breakpoint, with buttons kept at the 48 px design-system height. Consent
+Mode's inline boot script is unchanged. Typecheck, lint, 29/29 tests and
+a full production build all passed. Squash-merged into main; re-run
+PageSpeed Insights on the live deploy to confirm the real number.

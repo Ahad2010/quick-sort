@@ -11,6 +11,7 @@ export const metadata: Metadata = {
   title: "Contact Us - Questions, Feedback and Tool Requests | Quick Sort",
   description: "Get in touch with Quick Sort: questions, feedback, a bug report or a request for a new free tool. We read every message and reply by email.",
   alternates: { canonical: "/contact/" },
+  openGraph: { url: "/contact/" },
 };
 
 export default function ContactPage() {

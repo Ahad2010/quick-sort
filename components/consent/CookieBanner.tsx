@@ -103,19 +103,19 @@ export default function CookieBanner() {
           transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 32 }}
           className="fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[420px]"
         >
-          <div className="qs-scroll relative max-h-[calc(100dvh-1.5rem)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-3xl bg-surface p-5 shadow-[0_24px_60px_-12px_rgb(31_36_39/0.35),0_0_0_1px_rgb(31_36_39/0.06)] sm:p-6">
+          <div className="qs-scroll relative max-h-[calc(100dvh-1.5rem)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-2xl bg-surface p-4 shadow-[0_24px_60px_-12px_rgb(31_36_39/0.35),0_0_0_1px_rgb(31_36_39/0.06)] sm:rounded-3xl sm:p-6">
             {/* soft brand glow */}
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />
 
-            <div className="relative flex items-start gap-4">
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-soft text-primary">
-                <Cookie className="h-6 w-6 motion-safe:animate-[qs-wobble_2.4s_ease-in-out_1.4s_2]" aria-hidden="true" />
+            <div className="relative flex items-start gap-3 sm:gap-4">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary sm:h-12 sm:w-12 sm:rounded-2xl">
+                <Cookie className="h-5 w-5 motion-safe:animate-[qs-wobble_2.4s_ease-in-out_1.4s_2] sm:h-6 sm:w-6" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <h2 id={titleId} className="font-heading text-lg font-extrabold text-ink">
+                <h2 id={titleId} className="font-heading text-base font-extrabold text-ink sm:text-lg">
                   Cookies, your call
                 </h2>
-                <p id={bodyId} className="mt-1 text-sm leading-relaxed text-text-muted">
+                <p id={bodyId} className="mt-1 text-xs leading-relaxed text-text-muted sm:text-sm">
                   We use essential storage to run the site. With your OK we&apos;d also use cookies for analytics and
                   ads that keep Quick Sort free. Your files are never part of this.{" "}
                   <Link href="/cookie-policy/" className="font-semibold text-ink underline decoration-primary decoration-2 underline-offset-2 hover:text-primary">
@@ -153,7 +153,7 @@ export default function CookieBanner() {
               )}
             </AnimatePresence>
 
-            <div className="relative mt-5 grid grid-cols-2 gap-2">
+            <div className="relative mt-4 grid grid-cols-2 gap-2 sm:mt-5">
               {custom ? (
                 <>
                   <button

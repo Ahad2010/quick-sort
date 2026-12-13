@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "timestamp-converter",
   title: "Timestamp Converter - Unix Time to Date | Quick Sort",
   metaDescription:
-    "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp, free, right in your browser.",
+    "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp, free, right in your browser, with live output as you type.",
   h1: "Timestamp Converter",
   intro:
     "Turn a Unix timestamp into a readable date, or a date into a Unix timestamp. See the result in ISO, UTC, and your own local time.",

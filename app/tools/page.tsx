@@ -13,6 +13,7 @@ export const metadata: Metadata = {
   description:
     "Every free Quick Sort tool in one place: image and PDF converters, document tools and everyday utilities like Base64, color and unit conversion. No uploads.",
   alternates: { canonical: "/tools/" },
+  openGraph: { url: "/tools/" },
 };
 
 const GROUP_ORDER: { id: string; category: ToolCategory; label: string; blurb: string }[] = [

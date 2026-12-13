@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "The terms and conditions for using Quick Sort's free, browser-based PDF, image and utility conversion tools.",
   alternates: { canonical: "/terms/" },
+  openGraph: { url: "/terms/" },
 };
 
 export default function TermsPage() {

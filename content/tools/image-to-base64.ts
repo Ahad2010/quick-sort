@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "image-to-base64",
-  title: "Image to Base64 Converter - Free, in Your Browser | Quick Sort",
+  title: "Image to Base64 Converter, Free | Quick Sort",
   metaDescription:
     "Turn an image into a Base64 data URI free, in your browser. Copy the text straight into your CSS, HTML or JSON. Nothing is uploaded.",
   h1: "Image to Base64 Converter",

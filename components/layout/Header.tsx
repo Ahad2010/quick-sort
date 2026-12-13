@@ -232,7 +232,7 @@ export default function Header() {
                     transition={{ duration: reducedMotion ? 0 : 0.15 }}
                     className="absolute left-0 top-full z-10 mt-2 w-[min(90vw,320px)] rounded-2xl border border-border-decorative bg-surface p-5 shadow-[0_16px_48px_rgba(31,36,39,0.14)]"
                   >
-                    <label className="mb-4 flex items-center gap-2 rounded-[10px] border border-border-control bg-surface-raised px-3 py-2">
+                    <label className="mb-4 flex items-center gap-2 rounded-[10px] border border-border-control bg-surface-raised px-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
                       <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
                       <span className="sr-only">Search tools</span>
                       <input
@@ -310,7 +310,7 @@ export default function Header() {
                     transition={{ duration: reducedMotion ? 0 : 0.15 }}
                     className="absolute left-1/2 top-full z-10 mt-2 w-[min(94vw,820px)] -translate-x-1/2 rounded-2xl border border-border-decorative bg-surface p-5 shadow-[0_16px_48px_rgba(31,36,39,0.14)]"
                   >
-                    <label className="mb-4 flex items-center gap-2 rounded-[10px] border border-border-control bg-surface-raised px-3 py-2">
+                    <label className="mb-4 flex items-center gap-2 rounded-[10px] border border-border-control bg-surface-raised px-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
                       <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
                       <span className="sr-only">Search converters</span>
                       <input

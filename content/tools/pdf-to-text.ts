@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "pdf-to-text",
   title: "PDF to Text - Extract Plain Text from a PDF | Quick Sort",
   metaDescription:
-    "Pull the plain text out of a PDF, free and right in your browser. Copy it or download it as a .txt file.",
+    "Pull the plain text out of a PDF, free and right in your browser. Copy it straight to the clipboard or download it as a .txt file, no upload.",
   h1: "PDF to Text",
   intro:
     "Extract the plain text from a PDF - no formatting, just the words - ready to copy, search or paste into another document.",

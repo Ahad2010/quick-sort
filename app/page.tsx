@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     "Free PDF, image and file converters that work in your browser. Convert, compress and edit files with no sign-up, no watermark and no uploads.",
   keywords: ["free file converter", "PDF converter", "image converter", "JPG to PDF", "HEIC to JPG", "compress image", "merge PDF", "online converter no upload"],
   alternates: { canonical: "/" },
+  openGraph: { url: "/" },
 };
 
 /**

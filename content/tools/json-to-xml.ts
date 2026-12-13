@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "json-to-xml",
   title: "JSON to XML Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert JSON to XML for free, right in your browser. Paste your JSON, get clean XML, copy or download it.",
+    "Convert JSON to XML for free, right in your browser. Paste or upload your JSON, get valid, readable XML back, then copy or download it instantly.",
   h1: "JSON to XML Converter",
   intro: "Paste JSON and get well-formed XML back - instantly, with nothing uploaded anywhere.",
   quickAnswer:
