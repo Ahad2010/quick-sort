@@ -319,3 +319,25 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   dependency). Image Compressor needs no new dependency either - it
   re-encodes through canvas at a lower JPG/WEBP quality, the same
   mechanism every other image converter here already uses.
+- **2026-12-13** - New home page (owner request: replace the old intro +
+  pendulum hero and the red MicroSlats background with a new, premium home
+  page; preloader left for later). Decisions:
+  - MicroSlats and its `ogl` dependency are removed from the project
+    entirely (the owner found the red background too loud). The old
+    `components/home/intro/*`, `HeroBackground`, `ComingSoonCard` and
+    `lib/logoMarkVisibility.ts` are deleted; the header logo is a plain
+    image again.
+  - The owner supplied and approved these React Bits components for the
+    home page: CircularText, RotatingText, InfiniteMenu (MIT + Commons
+    Clause, same reasoning as the earlier MicroSlats exception: we use them
+    as decoration inside our own site, we don't sell them). They're ported
+    to TypeScript in `components/home/` with notes at the top of each
+    file. InfiniteMenu's tiles are our own artwork, painted on a canvas from
+    the design tokens for each published tool (no stock photos, no
+    external image requests), and the front tile links to that tool.
+  - FadeContent and ScrollReveal (also owner-supplied) depend on GSAP.
+    GSAP's license is not MIT/Apache/BSD/ISC, so instead of adding it we
+    rebuilt the effects we use (fade / focus / develop, and per-word
+    unblur + fill + tilt on scroll) on Motion, which is already in the
+    bundle. If the owner later wants GSAP itself, that needs a separate
+    license approval.
