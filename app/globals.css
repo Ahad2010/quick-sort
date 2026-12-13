@@ -43,3 +43,32 @@ body {
   color: var(--color-ink);
   font-family: var(--font-body), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* 404 page eyes (app/not-found.tsx) - a small playful animation, reused
+   from the owner's reference design and adapted to the site's light
+   theme tokens. Respects prefers-reduced-motion. */
+@keyframes qs-move-pupil {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-6px, -6px);
+  }
+  50% {
+    transform: translate(6px, 6px);
+  }
+  75% {
+    transform: translate(-6px, 6px);
+  }
+}
+
+.qs-eye-pupil {
+  animation: qs-move-pupil 2s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qs-eye-pupil {
+    animation: none;
+  }
+}

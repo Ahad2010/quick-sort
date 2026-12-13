@@ -646,3 +646,22 @@ Owner asked to check every tool page and the header at 320px, 375px and
   layout. Verified with real Playwright screenshots at desktop (1280px,
   with the glow visible under the cursor) and mobile (375px, no overflow,
   buttons stacked and readable).
+
+## 404 page: switched to the owner's "lost eyes" design (owner request, 2026-12-13)
+- Replaced the earlier spotlight-glow 404 page with the owner's new
+  reference design - two animated eyes, a "Looks like you're lost"
+  heading, "404 error" subtitle and a bordered "back to home" button with
+  a lifted box-shadow that flattens and fills on hover.
+- Adapted to the site's light theme tokens instead of the reference's
+  hard-coded hex colors: eyes use `bg-primary`/`bg-ink`, heading uses
+  `text-primary`, button border/shadow use `var(--color-primary)`. The
+  reference's dark-mode color-switcher button was dropped entirely -
+  CLAUDE.md is light theme only, no dark mode, no theme toggle anywhere.
+- Kept the pupil animation (moved into `app/globals.css` as
+  `.qs-eye-pupil` / `@keyframes qs-move-pupil`), muted to a smaller
+  6px travel so it reads as a cute idle look-around rather than being
+  distracting, and turned off entirely under `prefers-reduced-motion:
+  reduce` (verified with a real Playwright page using
+  `reducedMotion: "reduce"` - `animationName` resolves to `none`).
+- Verified with real screenshots at 1280px and 375px: no overflow, button
+  and heading sit comfortably inside the header/footer layout on both.
