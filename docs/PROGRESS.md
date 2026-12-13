@@ -491,3 +491,26 @@ this page only, and a mobile Edit/Preview toggle with a scrollable toolbar.
   real PDF pages (pypdf page count), and the mobile toolbar scrolling
   horizontally with no page overflow at 320px and 375px (the Preview
   toggle had hidden the whole page instead of just the toolbar - fixed).
+
+## All tools: conversion loader timing fix (owner request, 2026-12-13)
+
+Owner asked that every tool's progress overlay run smoothly from 0% to 100%
+and finish completely before the success state appears, staying visible at
+least 1.5 seconds without adding long fake delays.
+
+- `ProgressOverlay.tsx`: raised the shared minimum visible time from 550ms
+  to 1500ms (`MIN_OVERLAY_MS`), used by every workspace that shows the
+  overlay.
+- Found and fixed 8 workspaces (Split PDF, Merge PDF, QR Reader, Image
+  Compressor, the spreadsheet converters, HTML to Image, Image to Text)
+  that drove the ring from `useFakeProgress` but never called
+  `setPercent(100)` once the real work finished - so the ring capped at
+  90% and the success panel appeared with the ring still visibly
+  climbing. Each now sets 100% right before the minimum-duration wait.
+- HEIC conversion switched from the fake ramp to its own real
+  `done/total` percent (it already tracked that for the status line), the
+  same honest-percent pattern the batch image converter already used.
+- Verified with a real Playwright run on Merge PDF: the ring climbs
+  smoothly 0% -> 90%+ over about 1.2s, then holds past 100% before the
+  success panel appears at ~1.7s total - comfortably over the 1.5s floor,
+  with no added artificial delay beyond it.

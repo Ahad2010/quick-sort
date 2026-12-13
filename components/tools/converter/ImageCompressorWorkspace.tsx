@@ -22,7 +22,7 @@ export default function ImageCompressorWorkspace() {
   const [quality, setQuality] = useState(0.7);
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultSize, setResultSize] = useState<number | null>(null);
-  const { percent } = useFakeProgress(phase === "processing");
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const addFile = (f: File) => {
     setError(null);
@@ -64,6 +64,7 @@ export default function ImageCompressorWorkspace() {
     try {
       const { compressImage } = await import("@/engines/image/compress");
       const blob = await compressImage(file, format, quality);
+      setPercent(100);
       await ensureMinDuration(startedAt);
       if (resultUrl) URL.revokeObjectURL(resultUrl);
       setResultUrl(URL.createObjectURL(blob));

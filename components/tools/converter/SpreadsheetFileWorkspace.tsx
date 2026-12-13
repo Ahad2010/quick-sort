@@ -48,7 +48,7 @@ export default function SpreadsheetFileWorkspace({ transform }: { transform: Tra
   const [phase, setPhase] = useState<"idle" | "processing" | "success">("idle");
   const [resultUrl, setResultUrl] = useState<string | null>(null);
   const [resultName, setResultName] = useState<string | null>(null);
-  const { percent } = useFakeProgress(phase === "processing");
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const addFile = (f: File) => {
     setError(null);
@@ -94,6 +94,7 @@ export default function SpreadsheetFileWorkspace({ transform }: { transform: Tra
       } else {
         blob = new Blob([await excelFileToJson(file)], { type: "application/json" });
       }
+      setPercent(100);
       await ensureMinDuration(startedAt);
       setResultUrl(URL.createObjectURL(blob));
       setResultName(outputName(file.name, config.outputExt));

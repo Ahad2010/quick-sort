@@ -108,8 +108,9 @@ export default function ProgressOverlay({
 
 /** Minimum time (ms) the overlay should stay visible so a near-instant,
     single-file conversion still reads as a smooth "working" state instead
-    of a flash. */
-const MIN_OVERLAY_MS = 550;
+    of a flash, and so the progress ring is always seen finishing its climb
+    to 100% before the success state appears. */
+const MIN_OVERLAY_MS = 1500;
 
 export async function ensureMinDuration(startedAt: number, min = MIN_OVERLAY_MS) {
   const elapsed = performance.now() - startedAt;

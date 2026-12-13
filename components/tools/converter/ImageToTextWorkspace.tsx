@@ -3,7 +3,7 @@
 import { useId, useRef, useState } from "react";
 import { Check, Copy, FolderOpen, RotateCcw, Upload } from "lucide-react";
 import { MAX_FILE_SIZE_BYTES } from "@/config/limits";
-import ProgressOverlay from "@/components/tools/converter/ProgressOverlay";
+import ProgressOverlay, { ensureMinDuration } from "@/components/tools/converter/ProgressOverlay";
 
 export default function ImageToTextWorkspace() {
   const inputId = useId();
@@ -52,12 +52,16 @@ export default function ImageToTextWorkspace() {
     setPhase("processing");
     setError(null);
     setPercent(0);
+    const startedAt = performance.now();
     try {
       const { imageToText } = await import("@/engines/image/ocr");
       const result = await imageToText(file, setPercent);
+      setPercent(100);
+      await ensureMinDuration(startedAt);
       setText(result);
       setPhase("success");
     } catch (err) {
+      await ensureMinDuration(startedAt);
       setError(err instanceof Error ? err.message : "This image could not be processed.");
       setPhase("idle");
     }

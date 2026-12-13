@@ -18,7 +18,7 @@ export default function QrReaderWorkspace() {
   const [error, setError] = useState<string | null>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [copied, setCopied] = useState(false);
-  const { percent } = useFakeProgress(phase === "processing");
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const run = async (file: File) => {
     if (file.size === 0) {
@@ -39,6 +39,7 @@ export default function QrReaderWorkspace() {
     const startedAt = performance.now();
     try {
       const text = await readQrFromFile(file);
+      setPercent(100);
       await ensureMinDuration(startedAt);
       setResult(text);
       setPhase("done");
