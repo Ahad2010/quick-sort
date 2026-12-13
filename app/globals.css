@@ -537,3 +537,26 @@ body {
     animation: none;
   }
 }
+
+/* Slim, quiet scrollbar for menus and small panels (no arrow buttons, no grey track). */
+.qs-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-decorative) transparent;
+}
+.qs-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.qs-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.qs-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border-decorative);
+  border-radius: 9999px;
+}
+.qs-scroll:hover::-webkit-scrollbar-thumb {
+  background: var(--color-border-control);
+}
+.qs-scroll::-webkit-scrollbar-button {
+  display: none;
+}

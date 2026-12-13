@@ -243,7 +243,7 @@ export default function Header() {
                         className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-text-muted"
                       />
                     </label>
-                    <ul className="flex max-h-80 flex-col gap-0.5 overflow-y-auto">
+                    <ul className="qs-scroll flex max-h-80 flex-col gap-0.5 overflow-y-auto pr-1">
                       {(filteredUtilities ?? utilityTools).map((tool) => {
                         const Icon = toolIcon(tool.icon);
                         return (
@@ -323,7 +323,7 @@ export default function Header() {
                     </label>
 
                     {filteredConverters ? (
-                      <ul className="grid max-h-80 grid-cols-1 gap-1 overflow-y-auto sm:grid-cols-2">
+                      <ul className="qs-scroll grid max-h-80 grid-cols-1 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
                         {filteredConverters.map((tool) => {
                           const Icon = toolIcon(tool.icon);
                           const accentText = CATEGORY_ACCENT_TEXT[tool.category];
@@ -351,7 +351,7 @@ export default function Header() {
                         )}
                       </ul>
                     ) : (
-                      <div className="grid max-h-[70vh] grid-cols-2 gap-x-6 gap-y-5 overflow-y-auto sm:grid-cols-4">
+                      <div className="qs-scroll grid max-h-[70vh] grid-cols-2 gap-x-6 gap-y-5 overflow-y-auto pr-1 sm:grid-cols-4">
                         {converterGroups.map((group) => {
                           const accentText = CATEGORY_ACCENT_TEXT[group.category];
                           const accentBg = CATEGORY_ACCENT_BG[group.category];
@@ -482,7 +482,7 @@ export default function Header() {
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
               transition={{ duration: reducedMotion ? 0 : 0.2, ease: "easeInOut" }}
-              className="fixed inset-y-0 right-0 z-[70] flex w-[85vw] max-w-sm flex-col gap-1 overflow-y-auto border-l border-border-decorative bg-surface p-5 lg:hidden"
+              className="fixed inset-y-0 right-0 z-[70] flex w-[85vw] max-w-sm qs-scroll flex-col gap-1 overflow-y-auto border-l border-border-decorative bg-surface p-5 lg:hidden"
             >
               <div className="mb-3 flex items-center justify-between">
                 <Logo className="h-8 w-auto" />
