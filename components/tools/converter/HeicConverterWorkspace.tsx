@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Check, FolderOpen, RotateCcw, Upload, X } from "lucide-react";
 import { MAX_FILES_PER_BATCH, MAX_FILE_SIZE_BYTES } from "@/config/limits";
 import { isHeicFile } from "@/engines/image/heic-convert";
-import ProgressOverlay, { ensureMinDuration, useFakeProgress } from "@/components/tools/converter/ProgressOverlay";
+import ProgressOverlay, { ensureMinDuration } from "@/components/tools/converter/ProgressOverlay";
 import HoldDownloadButton from "@/components/tools/converter/HoldDownloadButton";
 
 type RelatedTool = { slug: string; name: string };
@@ -76,7 +76,7 @@ export default function HeicConverterWorkspace({
 
   const cancelRef = useRef(false);
   const urlsRef = useRef<Set<string>>(new Set());
-  const { percent } = useFakeProgress(phase === "processing");
+  const percent = progress.total > 0 ? Math.round((progress.done / progress.total) * 100) : 0;
 
   useEffect(
     () => () => {

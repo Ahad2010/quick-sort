@@ -23,7 +23,7 @@ export default function MergePdfWorkspace() {
   const [error, setError] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "processing" | "success">("idle");
   const [resultUrl, setResultUrl] = useState<string | null>(null);
-  const { percent } = useFakeProgress(phase === "processing");
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const addFiles = (fileList: FileList | File[]) => {
     setError(null);
@@ -74,6 +74,7 @@ export default function MergePdfWorkspace() {
     try {
       const { mergePdfs } = await import("@/engines/pdf/merge-pdf");
       const blob = await mergePdfs(items.map((item) => item.file));
+      setPercent(100);
       await ensureMinDuration(startedAt);
       if (resultUrl) URL.revokeObjectURL(resultUrl);
       setResultUrl(URL.createObjectURL(blob));

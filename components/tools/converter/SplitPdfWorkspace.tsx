@@ -20,7 +20,7 @@ export default function SplitPdfWorkspace() {
   const [phase, setPhase] = useState<"idle" | "processing" | "success">("idle");
   const [pages, setPages] = useState<PageResult[]>([]);
   const [zipUrl, setZipUrl] = useState<string | null>(null);
-  const { percent } = useFakeProgress(phase === "processing");
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const addFile = (f: File) => {
     setError(null);
@@ -67,6 +67,7 @@ export default function SplitPdfWorkspace() {
       const zip = new JSZip();
       for (const r of results) zip.file(`page-${r.pageNumber}.pdf`, r.blob);
       const zipBlob = await zip.generateAsync({ type: "blob" });
+      setPercent(100);
       await ensureMinDuration(startedAt);
       setPages(pageResults);
       setZipUrl(URL.createObjectURL(zipBlob));

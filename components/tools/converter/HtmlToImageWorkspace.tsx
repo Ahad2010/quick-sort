@@ -11,7 +11,7 @@ export default function HtmlToImageWorkspace() {
   const [error, setError] = useState<string | null>(null);
   const [phase, setPhase] = useState<"idle" | "processing" | "success">("idle");
   const [imageUrl, setImageUrl] = useState<string | null>(null);
-  const { percent } = useFakeProgress(phase === "processing");
+  const { percent, setPercent } = useFakeProgress(phase === "processing");
 
   const convert = async () => {
     if (!html.trim()) return;
@@ -21,6 +21,7 @@ export default function HtmlToImageWorkspace() {
     try {
       const { htmlToImage } = await import("@/engines/image/html-to-image");
       const blob = await htmlToImage(html);
+      setPercent(100);
       await ensureMinDuration(startedAt);
       if (imageUrl) URL.revokeObjectURL(imageUrl);
       setImageUrl(URL.createObjectURL(blob));
