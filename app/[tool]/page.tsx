@@ -342,22 +342,8 @@ export default async function ToolPage({
               />
             )}
             {tool.engine.kind === "text-to-pdf" && <RichTextPdfWorkspace />}
-            {tool.engine.kind === "markdown-to-pdf" && (
-              <TextToPdfWorkspace
-                kind="markdown"
-                placeholder="# Type or paste your Markdown here..."
-                accept=".md,.markdown,text/markdown,text/plain"
-                outputName="document.pdf"
-              />
-            )}
-            {tool.engine.kind === "html-to-pdf" && (
-              <TextToPdfWorkspace
-                kind="html"
-                placeholder="<p>Paste your HTML here...</p>"
-                accept=".html,.htm,text/html"
-                outputName="document.pdf"
-              />
-            )}
+            {tool.engine.kind === "markdown-to-pdf" && <RichTextPdfWorkspace importKind="markdown" />}
+            {tool.engine.kind === "html-to-pdf" && <RichTextPdfWorkspace importKind="html" />}
             {tool.engine.kind === "pdf-to-jpg" && <PdfToImageWorkspace format="jpg" />}
             {tool.engine.kind === "pdf-to-png" && <PdfToImageWorkspace format="png" />}
             {tool.engine.kind === "pdf-to-text" && <PdfToTextLikeWorkspace kind="text" />}

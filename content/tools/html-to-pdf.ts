@@ -4,25 +4,27 @@ const content: ToolContent = {
   slug: "html-to-pdf",
   title: "HTML to PDF - Convert HTML to a PDF File | Quick Sort",
   metaDescription:
-    "Paste HTML and get a PDF file, free and right in your browser. No upload, no server rendering.",
+    "Paste HTML, load it into a Word-like editor to check or adjust the formatting, then get a PDF file - free and right in your browser.",
   h1: "HTML to PDF",
   intro:
-    "Paste in HTML and get a clean, readable PDF out - right in your browser, with no server involved.",
+    "Paste in HTML, load it into a Word-like editor to check or tweak the formatting, then turn it into a clean PDF with selectable text.",
   quickAnswer:
-    "Paste or upload your HTML and it's converted into a PDF document, right in your browser. Hold to download the result - nothing is uploaded anywhere.",
+    "Paste or upload your HTML and select Load into editor. Headings, bold, italic, colors, and lists render as real formatting in a live A4 editor, where you can adjust fonts, colors, alignment and more before converting. Select Convert to PDF to lay it out across as many A4 pages as needed, then download - nothing is uploaded anywhere.",
   howTo: [
     "Paste your HTML into the box, or upload an .html file.",
-    "The HTML's text content is converted into a PDF automatically.",
+    "Select Load into editor - the HTML's formatting (headings, bold, italic, colors, lists) carries into a live A4 editor.",
+    "Adjust fonts, colors, alignment, or anything else with the same toolbar as Text to PDF, then select Convert to PDF.",
     "Hold the download button to save the PDF.",
   ],
   features: [
     "Runs fully in your browser - your HTML is never uploaded anywhere.",
     "Accepts pasted HTML or an uploaded .html file.",
-    "Keeps paragraph breaks from block elements like <p>, <div> and <li> so the text stays readable.",
+    "Loads into the same Word-like editor as Text to PDF: headings, bold, italic, text color, highlight and lists carry over as real formatting, not just plain text.",
+    "The same formatting toolbar as Text to PDF, so you can adjust the result before converting.",
     "A large, clear hold-to-download button once the PDF is ready.",
   ],
   limits: [
-    "Converts text content, not a pixel-perfect render - CSS styling, images and exact layout from the HTML are not reproduced.",
+    "Carries over text-level formatting (headings, bold, italic, colors, highlight, lists, alignment), not a pixel-perfect render - page layout, images and advanced CSS from the HTML are not reproduced.",
     "Best for text-heavy HTML like articles, emails or notes rather than complex visual pages.",
     "Up to 50 MB of HTML input.",
   ],
@@ -30,18 +32,31 @@ const content: ToolContent = {
     {
       heading: "What this tool is good for",
       paragraphs: [
-        "It's built for turning text-based HTML - an article, an email, exported notes - into a PDF you can share or archive, not for pixel-matching a styled web page. If you need an exact visual copy of a web page, a browser's own \"Print to PDF\" will capture the full rendered layout instead.",
+        "It's built for turning formatted, text-based HTML - an article, an email, exported notes - into an editable document and then a PDF, not for pixel-matching a styled web page. If you need an exact visual copy of a web page, a browser's own \"Print to PDF\" will capture the full rendered layout instead.",
+      ],
+    },
+    {
+      heading: "Why you load it into an editor first",
+      paragraphs: [
+        "Rather than converting straight away, your HTML's formatting - headings, bold, italic, text color, highlight, lists - loads into the same Word-like editor Text to PDF uses, so you can see it, adjust anything that didn't come through quite right, and change fonts, colors or alignment before the PDF is built.",
       ],
     },
   ],
   faq: [
     {
       question: "Will my CSS styling show up in the PDF?",
-      answer: "No - this tool extracts the text content from your HTML and lays it out as a plain, readable PDF. Colors, fonts and custom styling from your CSS are not applied.",
+      answer:
+        "Text-level formatting carries over - headings, bold, italic, text color, highlight, lists and alignment - but page layout, custom fonts, images and advanced CSS positioning are not reproduced.",
+    },
+    {
+      question: "Can I adjust the formatting after loading my HTML?",
+      answer:
+        "Yes - once it's loaded into the editor, use the same toolbar as Text to PDF to change fonts, colors, alignment, line spacing or anything else before converting.",
     },
     {
       question: "Can I paste a full HTML page, including <head> and <style>?",
-      answer: "Yes - only the visible text content is used, so extra markup like <head>, <script> and <style> is simply ignored.",
+      answer:
+        "Yes - script and style tags are stripped out before loading, so only the visible, formatted content ends up in the editor.",
     },
     {
       question: "Is my HTML uploaded to a server?",

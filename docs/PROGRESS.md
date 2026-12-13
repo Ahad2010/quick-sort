@@ -556,3 +556,54 @@ Owner asked to check every tool page and the header at 320px, 375px and
   buttons or icon-only controls.
 - Spot-checked the mobile nav drawer at 320px: comfortable spacing, no
   overflow, no issues.
+
+## Markdown to PDF / HTML to PDF: reuse the Text to PDF rich editor (owner request, 2026-12-13)
+- Markdown to PDF and HTML to PDF no longer use the old plain-text workspace.
+  Both now render `RichTextPdfWorkspace` with a new `importKind` prop
+  (`"markdown"` or `"html"`) - the exact same editor component Text to PDF
+  uses, per the owner's "reuse the editor everywhere" instruction. No
+  editor code was duplicated.
+- Both tools get one extra first step: paste or upload the Markdown/HTML,
+  click "Load into editor". Markdown is converted to real HTML with the
+  existing `marked`-based `markdownToHtml()`; HTML is used as typed. Either
+  way the HTML is run through a small `sanitizeHtmlForEditor()` helper
+  (strips `<script>`/`<style>`/`<iframe>` tags and inline `on*=` handlers)
+  before it's loaded into the contenteditable page, so the user can adjust
+  fonts, colors, alignment, headings and lists with the same toolbar before
+  converting - the same way Text to PDF already works.
+- Verified with real files: pasted Markdown with a heading, bold/italic and
+  a bullet list - `marked` parsed it correctly, the PDF came out with real
+  heading size, bold/italic and bullet glyphs (checked with `pdftotext` and
+  a rendered PNG). Pasted HTML containing a `<script>alert(1)</script>` tag
+  plus a colored `<strong>` span and a list - confirmed the script tag was
+  stripped from the editor's HTML while formatting (bold, color, list) came
+  through untouched, then converted to a correctly-formatted PDF.
+- Content files for `markdown-to-pdf` and `html-to-pdf` rewritten to
+  describe the new paste/upload -> editor -> convert flow instead of the
+  old "text content only" copy.
+
+## Rich editor: page margins control + more compact mobile toolbar (owner request, 2026-12-13)
+- Added a "Margins" dropdown (Narrow / Normal / Wide) to the rich editor's
+  toolbar, shared by Text to PDF, Markdown to PDF and HTML to PDF. It
+  changes the live A4 preview's padding and is passed straight through to
+  `richTextToPdf()` as `marginPt`, so the exported PDF always matches what
+  was previewed - `rich-text-to-pdf.ts` now takes an optional
+  `{ marginPt }` option instead of a single hard-coded 54pt margin.
+  Page-break guide lines were updated to recompute against the chosen
+  margin too.
+- Made the toolbar more compact on mobile (smaller buttons/selects below
+  the `sm:` breakpoint) so the single horizontally-scrollable toolbar row
+  takes up less vertical space, leaving more room for the writing area -
+  confirmed with a real 375px Playwright screenshot that the toolbar still
+  renders as one row (not wrapped) and the Edit/Preview toggle buttons are
+  separate and clearly spaced.
+
+## /tools/ tool count check (owner question, 2026-12-13)
+- The owner asked why 61 published tools only showed 58 on `/tools/`.
+  Checked `tools/registry.ts` (61 entries with `status: "published"`,
+  spread across all 4 of `/tools/`'s category groups - pdf, image,
+  document, utilities) and a fresh production build: `/tools/` correctly
+  renders "61 free tools" and all 61 tool routes are statically generated.
+  No missing-tool bug found in the registry, menu or `/tools/` page as of
+  this commit - the 58 the owner saw was from before the last batch (Merge
+  PDF, Split PDF, Image Compressor) had been merged.
