@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "url-encoder-decoder",
   title: "URL Encoder/Decoder - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Percent-encode text for a URL, or decode a percent-encoded string back to plain text, free, right in your browser.",
+    "Percent-encode text for a safe URL, or decode a percent-encoded string back to plain text, free, right in your browser, updating live as you type.",
   h1: "URL Encoder/Decoder",
   intro:
     "Turn text into a URL-safe, percent-encoded string, or decode a percent-encoded string back into plain text. Nothing leaves your browser.",

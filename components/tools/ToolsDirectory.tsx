@@ -66,7 +66,7 @@ export default function ToolsDirectory({ groups }: { groups: DirectoryGroup[] })
   return (
     <div className="flex flex-col gap-10">
       <div className="flex flex-col gap-4">
-        <label className="flex items-center gap-2 rounded-xl border border-border-control bg-surface px-4 py-3 shadow-sm">
+        <label className="flex items-center gap-2 rounded-xl border border-border-control bg-surface px-4 py-3 shadow-sm focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
           <Search className="h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
           <span className="sr-only">Search all tools</span>
           <input

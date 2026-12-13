@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "base64-encoder-decoder",
   title: "Base64 Encoder/Decoder - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Encode text to base64 or decode base64 back to text, free, right in your browser. Nothing is uploaded to a server.",
+    "Encode text to base64 or decode base64 back to plain text, free, right in your browser. Works both ways, updates live as you type, nothing is uploaded.",
   h1: "Base64 Encoder/Decoder",
   intro:
     "Turn any text into base64, or turn base64 back into readable text. Paste, convert, and copy the result - nothing leaves your browser.",

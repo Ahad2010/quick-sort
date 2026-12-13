@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "markdown-to-html",
-  title: "Markdown to HTML Converter - Free, in Your Browser | Quick Sort",
+  title: "Markdown to HTML Converter, Free | Quick Sort",
   metaDescription:
     "Convert Markdown to HTML for free, right in your browser. Paste your Markdown, get clean HTML, copy or download it.",
   h1: "Markdown to HTML Converter",

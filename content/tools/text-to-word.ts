@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "text-to-word",
   title: "Text to Word Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert plain text to a Word .docx document for free, right in your browser. Nothing uploads to a server.",
+    "Convert plain text to a Word .docx document for free, right in your browser. Keeps your line breaks and paragraphs. Nothing uploads to a server.",
   h1: "Text to Word Converter",
   intro: "Paste or upload plain text and get a real Word .docx document - instantly, with nothing uploaded anywhere.",
   quickAnswer:

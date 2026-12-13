@@ -6,9 +6,16 @@ export const dynamic = "force-static";
 
 const PAGES = ["/", "/tools/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/cookie-policy/", "/disclaimer/"];
 
+/**
+ * Fixed, not `new Date()`: a build-time timestamp would make every page look
+ * "changed" on every deploy, and Google learns to ignore a lastmod like
+ * that. Bump this by hand only when page content actually changes.
+ */
+const LAST_MODIFIED = new Date("2026-12-13T00:00:00.000Z");
+
 /** /sitemap.xml - every page that exists, tools from PUBLISHED registry entries only. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = new Date();
+  const lastModified = LAST_MODIFIED;
   return [
     ...PAGES.map((path) => ({
       url: absoluteUrl(path),

@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "Quick Sort's privacy policy: your files are processed in your browser and never uploaded. Covers UK GDPR, EU GDPR, US (CCPA) rights and cookies.",
   alternates: { canonical: "/privacy-policy/" },
+  openGraph: { url: "/privacy-policy/" },
 };
 
 export default function PrivacyPolicyPage() {

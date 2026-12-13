@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "excel-to-json",
   title: "Excel to JSON Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert an Excel .xlsx file to JSON for free, right in your browser. Nothing uploads to a server.",
+    "Convert an Excel .xlsx file to structured JSON for free, right in your browser. Up to 3 files at once, 50 MB each, nothing uploads to a server.",
   h1: "Excel to JSON Converter",
   intro: "Turn an Excel spreadsheet into structured JSON - instantly, with nothing uploaded anywhere.",
   quickAnswer:

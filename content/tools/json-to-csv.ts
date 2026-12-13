@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "json-to-csv",
   title: "JSON to CSV Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert JSON to CSV for free, right in your browser. Paste your JSON array, get clean CSV, copy or download it.",
+    "Convert JSON to CSV for free, right in your browser. Paste your JSON array or object, get clean, spreadsheet-ready CSV, then copy or download it.",
   h1: "JSON to CSV Converter",
   intro: "Paste a JSON array of objects and get a clean CSV back - instantly, with nothing uploaded anywhere.",
   quickAnswer:

@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   description:
     "Quick Sort converts images, PDFs and text entirely in your browser. No uploads, no sign-up, no watermark - find out how and why it's built that way.",
   alternates: { canonical: "/about/" },
+  openGraph: { url: "/about/" },
 };
 
 export default function AboutPage() {

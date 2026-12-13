@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "How Quick Sort uses cookies, including for site functionality and (where enabled) advertising such as Google AdSense, and how to control them.",
   alternates: { canonical: "/cookie-policy/" },
+  openGraph: { url: "/cookie-policy/" },
 };
 
 export default function CookiePolicyPage() {

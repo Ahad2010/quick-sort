@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   description:
     "Quick Sort's disclaimer: our free file conversion tools are provided as-is, with honest limits stated on each tool page.",
   alternates: { canonical: "/disclaimer/" },
+  openGraph: { url: "/disclaimer/" },
 };
 
 export default function DisclaimerPage() {

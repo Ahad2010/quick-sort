@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "pdf-to-markdown",
   title: "PDF to Markdown - Convert a PDF to .md | Quick Sort",
   metaDescription:
-    "Convert a PDF's text into Markdown, free and right in your browser. Download the .md file or copy the text.",
+    "Convert a PDF file into Markdown, free and right in your browser. Headings and paragraphs come through cleanly - download the .md file or copy the text.",
   h1: "PDF to Markdown",
   intro:
     "Turn a PDF's text into Markdown - one heading per page - ready for a README, a notes app or a static site.",

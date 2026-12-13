@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "excel-to-csv",
   title: "Excel to CSV Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert an Excel .xlsx file to CSV for free, right in your browser. Nothing uploads to a server.",
+    "Convert an Excel .xlsx file to a clean CSV file for free, right in your browser. Up to 3 files at once, 50 MB each, nothing uploads to a server.",
   h1: "Excel to CSV Converter",
   intro: "Turn an Excel spreadsheet into a plain CSV file - instantly, with nothing uploaded anywhere.",
   quickAnswer:
