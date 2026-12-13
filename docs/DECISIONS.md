@@ -303,3 +303,19 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   run fully client-side, same as every other tool (no camera upload, no
   server). The Font Maker needs no new dependency: it uses the browser's
   built-in FontFace API to preview an uploaded font file locally.
+- **2026-12-13** - Second Scope Lock override (owner decision): CLAUDE.md's
+  Scope Lock names Merge PDF, Split PDF and Compress/Image Compressor as
+  Release 2 tools that must not be built in this phase, "even if a sample
+  prompt... mentions one of those tools." The owner asked for a 5-group
+  converter build-out and explicitly put Merge PDF, Split PDF and Image
+  Compressor in it as "Group 2" - flagged back to the owner via
+  AskUserQuestion given the direct conflict with this rule, and the owner
+  confirmed: override the Scope Lock for these three only, build them
+  last (after Groups 1, 3, 4 and 5), and note it here. All three are
+  added to `tools/registry.ts` as Release 2, `status: "published"` once
+  built. The rest of the Scope Lock still stands: no Rotate/Sign PDF, no
+  Release 3 tool beyond what the first override above already named.
+  Merge PDF and Split PDF use the existing `pdf-lib` (MIT, already a
+  dependency). Image Compressor needs no new dependency either - it
+  re-encodes through canvas at a lower JPG/WEBP quality, the same
+  mechanism every other image converter here already uses.

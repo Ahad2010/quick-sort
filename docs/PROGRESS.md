@@ -428,3 +428,14 @@ browser gets skipped (not published) and logged with its reason in
   building in this phase. Owner chose to build only what doesn't conflict
   with the Scope Lock: the already-`planned` `image-converter`
   (auto-detect format) and `case-converter` tools - next up.
+
+## Group 2: Merge PDF, Split PDF, Image Compressor (owner Scope Lock override, 2026-12-13)
+
+Built last, after Groups 1/3/4/5, per the owner's explicit override confirmed
+via AskUserQuestion (see docs/DECISIONS.md, 2026-12-13 entry).
+
+| # | Tool | URL | Status | Notes |
+| --- | --- | --- | --- | --- |
+| 1 | Merge PDF | /merge-pdf/ | tested | `pdf-lib` (already a dependency), `engines/pdf/merge-pdf.ts`, new `MergePdfWorkspace` with up/down reordering; verified by merging two real 1-page PDFs and confirming the output has 2 pages |
+| 2 | Split PDF | /split-pdf/ | tested | `pdf-lib`, `engines/pdf/split-pdf.ts`, new `SplitPdfWorkspace` with a ZIP of all pages; verified by splitting a real 3-page PDF into 3 separate downloadable pages |
+| 3 | Image Compressor | /image-compressor/ | tested | `engines/image/compress.ts` (canvas re-encode at a chosen JPG/WEBP quality, same mechanism as every other image converter here, no new dependency), new `ImageCompressorWorkspace` with a quality slider; verified on a real detailed PNG, 72 KB -> 20 KB (72% smaller) at 50% quality |

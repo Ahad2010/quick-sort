@@ -39,6 +39,9 @@ export type ToolEngine =
   | { kind: "text-to-word" }
   | { kind: "html-to-image" }
   | { kind: "image-to-text" }
+  | { kind: "merge-pdf" }
+  | { kind: "split-pdf" }
+  | { kind: "image-compress" }
   | { kind: "image-to-ico" }
   | { kind: "images-to-pdf" }
   | { kind: "image-to-base64" }
