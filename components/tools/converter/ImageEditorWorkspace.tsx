@@ -48,6 +48,7 @@ export default function ImageEditorWorkspace() {
   const [flipVertical, setFlipVertical] = useState(false);
   const [adjustments, setAdjustments] = useState<ImageAdjustments>(DEFAULT_ADJUSTMENTS);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<PixelCrop | null>(null);
+  const [naturalAspect, setNaturalAspect] = useState<number | null>(null);
 
   const [format, setFormat] = useState<CropOutputFormat>("png");
   const [resultUrl, setResultUrl] = useState<string | null>(null);
@@ -65,6 +66,7 @@ export default function ImageEditorWorkspace() {
     setFlipHorizontal(false);
     setFlipVertical(false);
     setAdjustments(DEFAULT_ADJUSTMENTS);
+    setNaturalAspect(null);
   };
 
   const addFile = (f: File) => {
@@ -193,12 +195,17 @@ export default function ImageEditorWorkspace() {
               crop={crop}
               zoom={zoom}
               rotation={rotation}
-              aspect={aspect ?? undefined}
+              aspect={aspect ?? naturalAspect ?? undefined}
               onCropChange={setCrop}
               onZoomChange={setZoom}
               onRotationChange={setRotation}
               onCropComplete={onCropComplete}
-              mediaProps={{ style: { filter: `brightness(${adjustments.brightness}%) contrast(${adjustments.contrast}%) saturate(${adjustments.saturation}%)` } }}
+              onMediaLoaded={(size) => setNaturalAspect(size.naturalWidth / size.naturalHeight)}
+              style={{
+                mediaStyle: {
+                  filter: `brightness(${adjustments.brightness}%) contrast(${adjustments.contrast}%) saturate(${adjustments.saturation}%)`,
+                },
+              }}
             />
           </div>
 

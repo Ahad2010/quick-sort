@@ -112,11 +112,17 @@ export default function ProgressOverlay({
     to 100% before the success state appears. */
 const MIN_OVERLAY_MS = 1500;
 
+/** However long the real work already took, always wait at least this long
+    after it finishes before switching away from the overlay - otherwise the
+    ProgressRing (which eases towards 100% over several frames rather than
+    jumping) gets cut off mid-climb and the overlay seems to vanish stuck at
+    whatever percent it happened to be easing through. */
+const MIN_SETTLE_MS = 600;
+
 export async function ensureMinDuration(startedAt: number, min = MIN_OVERLAY_MS) {
   const elapsed = performance.now() - startedAt;
-  if (elapsed < min) {
-    await new Promise((resolve) => setTimeout(resolve, min - elapsed));
-  }
+  const remaining = Math.max(min - elapsed, MIN_SETTLE_MS);
+  await new Promise((resolve) => setTimeout(resolve, remaining));
 }
 
 /**
