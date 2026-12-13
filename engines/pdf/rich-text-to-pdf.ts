@@ -227,28 +227,31 @@ function drawLine(page: PDFPage, line: Line, x: number, y: number, contentWidth:
 }
 
 /** Lays real formatted blocks out onto A4 pages with pdf-lib's built-in fonts (always selectable text, no font files to load). */
-export async function richTextToPdf(blocks: RichBlock[]): Promise<Blob> {
+export async function richTextToPdf(blocks: RichBlock[], options?: { marginPt?: number }): Promise<Blob> {
   if (blocks.length === 0) {
     throw new RichTextPdfError("There is nothing to convert yet - type something first.");
   }
+
+  const margin = options?.marginPt ?? RICH_MARGIN;
+  const contentWidth = RICH_PAGE_WIDTH - margin * 2;
 
   const pdfDoc = await PDFDocument.create();
   const fonts = await loadFonts(pdfDoc);
 
   let page = pdfDoc.addPage([RICH_PAGE_WIDTH, RICH_PAGE_HEIGHT]);
-  let y = RICH_PAGE_HEIGHT - RICH_MARGIN;
+  let y = RICH_PAGE_HEIGHT - margin;
 
   const newPage = () => {
     page = pdfDoc.addPage([RICH_PAGE_WIDTH, RICH_PAGE_HEIGHT]);
-    y = RICH_PAGE_HEIGHT - RICH_MARGIN;
+    y = RICH_PAGE_HEIGHT - margin;
   };
 
   for (const block of blocks) {
-    const lines = layoutBlockLines(block, fonts, RICH_CONTENT_WIDTH);
+    const lines = layoutBlockLines(block, fonts, contentWidth);
     for (const line of lines) {
-      if (y - line.height < RICH_MARGIN) newPage();
+      if (y - line.height < margin) newPage();
       y -= line.height * 0.82;
-      drawLine(page, line, RICH_MARGIN, y, RICH_CONTENT_WIDTH);
+      drawLine(page, line, margin, y, contentWidth);
       y -= line.height * 0.18;
     }
   }
