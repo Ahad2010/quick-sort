@@ -829,3 +829,53 @@ Owner asked to check every tool page and the header at 320px, 375px and
   the oversized logo files above, which are now fixed. The only other
   Lighthouse flag (SEO: "blocked from indexing") is the deliberate
   site-wide noindex kept on during this testing phase, not a bug.
+
+## 2026-12-13: Image Editor + progress ring bug fixes
+
+Two real bugs reported by the owner right after shipping Image Editor,
+both found and fixed:
+
+1. **Brightness/contrast/saturation sliders had no visible effect.**
+   `react-easy-crop`'s `Cropper` ignores a filter set via `mediaProps.style`
+   - its internal render spreads `mediaProps` first, then *replaces* `style`
+   entirely with `{...style.mediaStyle, transform: ...}` (confirmed by
+   reading its bundled source), so anything passed through
+   `mediaProps.style` is silently dropped. Fixed by passing the filter via
+   the correct prop path instead: `style={{ mediaStyle: { filter: ... } }}`.
+   Verified the live `<img>`'s computed `filter` now actually changes
+   (`brightness(0.6) contrast(1) saturate(1)` for a 60% brightness slider)
+   and the on-screen image visibly darkens/lightens.
+
+2. **"Free" crop mode showed a narrow fixed box instead of the whole
+   image.** `react-easy-crop`'s `aspect` prop defaults to `4/3` whenever
+   it's left `undefined` - passing nothing for "Free" wasn't actually
+   "no fixed shape", it silently fell back to a 4:3 frame. Fixed by
+   capturing the uploaded image's own natural aspect ratio via
+   `onMediaLoaded`, and using that as the frame's aspect whenever "Free"
+   is selected, so the crop frame now starts matching the whole photo
+   (and the user can zoom in from there to cut as much as they want), reset
+   whenever a new image is loaded or "Start over" is pressed.
+   (Note for the future: this library is zoom+pan cropping with a
+   fixed-shape frame, not freehand corner-drag resizing like a native
+   photo app - true freeform drag-resize would need a different
+   implementation if ever asked for again.)
+
+3. Separately, also fixed the shared progress overlay: `ensureMinDuration`
+   only waited long enough to hit its *total* minimum duration, so for any
+   operation that already took longer than that minimum, the overlay could
+   flip to the success state the instant `setPercent(100)` was called -
+   cutting off `ProgressRing`'s eased climb to 100% mid-flight (it visibly
+   got stuck around 90%, since `useFakeProgress`'s own internal ramp was
+   still running and kept re-clamping the percent back down to 90 until its
+   own 1.1s timer finished, racing against the real `setPercent(100)`
+   call). `ensureMinDuration` now always waits at least a fixed 600ms
+   after being called, regardless of total elapsed time, giving the ring
+   time to finish its visible climb before the overlay closes - fixes this
+   for all 13 workspaces that share this helper, from one edit.
+
+Verified with real Playwright runs: confirmed the live `<img>`'s computed
+filter changes with the brightness slider, confirmed "Free" now shows the
+full uploaded image inside the frame, and confirmed (by polling the ring's
+displayed percent every 40ms during a real compress operation) that it now
+reaches 100% before the overlay closes. Full quality gate passed:
+typecheck, lint, 27/27 tests, production build (74 static pages).
