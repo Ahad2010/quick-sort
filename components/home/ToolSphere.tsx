@@ -6,9 +6,11 @@ import type { ToolCategory } from "@/tools/types";
 import type { MenuItem } from "./infinite-menu/InfiniteMenu";
 import { CATEGORY_LABEL, type HomeTool } from "./homeData";
 
-// Loaded only once the section is near the screen: the WebGL engine never
-// touches the hero's first paint.
-const InfiniteMenu = dynamic(() => import("./infinite-menu/InfiniteMenu"), { ssr: false });
+// The WebGL engine is its own chunk: fetched while the browser is idle after
+// the page has loaded (never in the hero's first paint), and mounted only
+// once the section is close to the screen.
+const loadMenu = () => import("./infinite-menu/InfiniteMenu");
+const InfiniteMenu = dynamic(loadMenu, { ssr: false });
 
 const TILE = 512;
 
@@ -33,13 +35,17 @@ function formatPair(name: string): [string, string] | null {
   return a.length <= 9 && b.length <= 9 ? [a, b] : null;
 }
 
-/** Paints one tool tile (our own artwork, no stock photos) and returns a blob URL. */
-async function paintTile(tool: HomeTool, t: ReturnType<typeof tokens>, fontHeading: string): Promise<string> {
+/**
+ * Paints one tool tile (our own artwork, no stock photos). The canvas goes
+ * straight into the sphere's texture atlas - no PNG encode/decode, which
+ * was most of the wait before the sphere appeared.
+ */
+function paintTile(tool: HomeTool, t: ReturnType<typeof tokens>, fontHeading: string): HTMLCanvasElement | null {
   const canvas = document.createElement("canvas");
   canvas.width = TILE;
   canvas.height = TILE;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
+  if (!ctx) return null;
   const accent = t.accent[tool.category];
 
   // Background: ink with a soft glow in the category colour.
@@ -125,8 +131,7 @@ async function paintTile(tool: HomeTool, t: ReturnType<typeof tokens>, fontHeadi
   ctx.fillStyle = accent;
   ctx.fillRect(40, TILE - 56, 72, 8);
 
-  const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-  return blob ? URL.createObjectURL(blob) : "";
+  return canvas;
 }
 
 let webgl2: boolean | null = null;
@@ -154,8 +159,18 @@ const noopSubscribe = () => () => {};
 export default function ToolSphere({ tools }: { tools: HomeTool[] }) {
   const boxRef = useRef<HTMLDivElement>(null);
   const [near, setNear] = useState(false);
+  const [ready, setReady] = useState(false);
   const supported = useSyncExternalStore(noopSubscribe, hasWebGL2, () => true);
   const [items, setItems] = useState<MenuItem[]>([]);
+
+  // Warm the engine chunk once the page is idle, so it is already there when the visitor scrolls down.
+  useEffect(() => {
+    if (!supported) return;
+    const idle = window.requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1200));
+    const cancel = window.cancelIdleCallback ?? window.clearTimeout;
+    const id = idle(() => void loadMenu());
+    return () => cancel(id);
+  }, [supported]);
 
   useEffect(() => {
     if (!supported) return;
@@ -168,7 +183,7 @@ export default function ToolSphere({ tools }: { tools: HomeTool[] }) {
           io.disconnect();
         }
       },
-      { rootMargin: "400px 0px" },
+      { rootMargin: "1200px 0px" },
     );
     io.observe(box);
     return () => io.disconnect();
@@ -177,32 +192,50 @@ export default function ToolSphere({ tools }: { tools: HomeTool[] }) {
   useEffect(() => {
     if (!near) return;
     let alive = true;
-    const urls: string[] = [];
     (async () => {
       await document.fonts?.ready;
       const t = tokens();
       const fontHeading = getComputedStyle(document.documentElement).getPropertyValue("--font-heading").trim() || "sans-serif";
       const list: MenuItem[] = [];
-      for (const tool of tools) {
-        const url = await paintTile(tool, t, fontHeading);
+      for (let i = 0; i < tools.length; i++) {
+        // Paint in small slices so scrolling stays smooth while the tiles are made.
+        if (i > 0 && i % 8 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
         if (!alive) return;
-        if (!url) continue;
-        urls.push(url);
-        list.push({ image: url, title: tool.name.replace(/ - .*/, ""), description: tool.description, link: `/${tool.slug}/` });
+        const tool = tools[i];
+        const canvas = paintTile(tool, t, fontHeading);
+        if (!canvas) continue;
+        list.push({ image: canvas, title: tool.name.replace(/ - .*/, ""), description: tool.description, link: `/${tool.slug}/` });
       }
       if (alive) setItems(list);
     })();
     return () => {
       alive = false;
-      urls.forEach((url) => URL.revokeObjectURL(url));
     };
   }, [near, tools]);
+
+  // Once the atlas is on the GPU the tile canvases are dead weight (about 1 MB each): free them.
+  const onReady = () => {
+    setReady(true);
+    window.setTimeout(() => {
+      for (const item of items) if (typeof item.image !== "string") item.image.width = item.image.height = 1;
+    }, 1000);
+  };
 
   if (!supported) return null;
 
   return (
     <div ref={boxRef} className="relative h-[460px] w-full sm:h-[560px] lg:h-[640px]">
-      {items.length > 0 && <InfiniteMenu items={items} />}
+      {/* Placeholder while the sphere gets ready: never an empty hole. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-700 ${ready ? "opacity-0" : "opacity-100"}`}
+      >
+        <div className="relative flex aspect-square h-[78%] items-center justify-center rounded-full border border-white/10 bg-[radial-gradient(circle_at_50%_40%,rgb(255_255_255/0.07),transparent_65%)]">
+          <div className="absolute inset-[12%] rounded-full border border-dashed border-white/10 qs-spin-slow" />
+          <div className="h-[34%] w-[34%] animate-pulse motion-reduce:animate-none rounded-[22%] bg-white/[0.07] ring-1 ring-white/10" />
+        </div>
+      </div>
+      {items.length > 0 && <InfiniteMenu items={items} onReady={onReady} />}
     </div>
   );
 }

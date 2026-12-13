@@ -4,7 +4,7 @@ import LegalPage from "@/components/legal/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy - Quick Sort (UK & US)",
   description:
-    "Quick Sort's privacy policy: your files are processed entirely in your browser and never uploaded. Covers UK GDPR, EU GDPR and US (CCPA) privacy rights, and our use of cookies and advertising.",
+    "Quick Sort's privacy policy: your files are processed in your browser and never uploaded. Covers UK GDPR, EU GDPR, US (CCPA) rights and cookies.",
   alternates: { canonical: "/privacy-policy/" },
 };
 

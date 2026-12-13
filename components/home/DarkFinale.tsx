@@ -8,6 +8,7 @@ import { ArrowRight, ArrowUpRight, CloudOff, Download, FileText, Gift, MonitorSm
 import CircularText from "./circular-text/CircularText";
 import RotatingText from "./rotating-text/RotatingText";
 import ToolSphere from "./ToolSphere";
+import ElasticLetters from "./elastic/ElasticLetters";
 import { SectionHeading } from "./Reveal";
 import FadeContent from "./FadeContent";
 import type { HomeTool } from "./homeData";
@@ -188,6 +189,20 @@ export default function DarkFinale({ tools }: { tools: HomeTool[] }) {
               </CircularText>
             </div>
           </div>
+        </div>
+
+        {/* 4. Sign-off: a wordmark you can grab and stretch. */}
+        <div className="relative overflow-hidden border-t border-white/10 px-4 pb-10 pt-12 sm:pt-16">
+          <ElasticLetters
+            words={[
+              { text: "Quick", className: "text-white" },
+              { text: "Sort", className: "text-primary" },
+            ]}
+            className="text-center font-heading text-[19vw] font-extrabold leading-[0.95] tracking-tight sm:text-[17vw] xl:text-[14rem]"
+          />
+          <p className="mt-4 text-center text-xs font-medium uppercase tracking-[0.2em] text-white/40 motion-reduce:hidden" aria-hidden="true">
+            Go on - grab a letter and pull
+          </p>
         </div>
       </motion.div>
     </section>

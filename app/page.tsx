@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { publishedTools } from "@/tools/registry";
 import { toolContentBySlug } from "@/content/tools";
 import HomeHero from "@/components/home/HomeHero";
@@ -9,6 +10,13 @@ import HowItWorks from "@/components/home/HowItWorks";
 import HomeFaq from "@/components/home/HomeFaq";
 import DarkFinale from "@/components/home/DarkFinale";
 import { QUICK_PICK_SLUGS, pickTools, type HomeTool } from "@/components/home/homeData";
+
+export const metadata: Metadata = {
+  title: "Quick Sort - Free PDF, Image and File Converters Online",
+  description:
+    "Free PDF, image and file converters that work in your browser. Convert, compress and edit files with no sign-up, no watermark and no uploads.",
+  alternates: { canonical: "/" },
+};
 
 /**
  * Home page (docs/PRD.md, "Home page (premium, section by section)"),

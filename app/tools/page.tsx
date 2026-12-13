@@ -8,7 +8,7 @@ import ToolsDirectory, { type DirectoryGroup } from "@/components/tools/ToolsDir
 export const metadata: Metadata = {
   title: "All Tools - Free Image, PDF and Utility Converters | Quick Sort",
   description:
-    "Every free Quick Sort tool in one place: image converters, PDF converters and everyday utilities like Base64, URL, color, unit and timestamp conversion. Nothing is ever uploaded.",
+    "Every free Quick Sort tool in one place: image and PDF converters, document tools and everyday utilities like Base64, color and unit conversion. No uploads.",
   alternates: { canonical: "/tools/" },
 };
 

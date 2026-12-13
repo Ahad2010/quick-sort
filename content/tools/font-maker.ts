@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "font-maker",
-  title: "Font Maker - Preview a Font File or a Google Font Free | Quick Sort",
+  title: "Font Maker - Preview a Font File or Google Font | Quick Sort",
   metaDescription:
     "Upload a .ttf, .otf, .woff or .woff2 font file, or pick a Google Font, and preview it free with your own text, sizes, weight, spacing and colors.",
   h1: "Font Maker",

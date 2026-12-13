@@ -57,7 +57,7 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
           intro={`${tools.length} free tools for images, PDFs, documents and everyday conversions.`}
         />
 
-        <LayoutGroup>
+        <LayoutGroup id="tool-tabs">
           <div
             role="tablist"
             aria-label="Tool categories"
@@ -80,7 +80,7 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
                     <motion.span
                       layoutId="tool-tab-pill"
                       className="absolute inset-0 rounded-full bg-ink"
-                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 300, damping: 30 }}
+                      transition={reduce ? { duration: 0 } : { type: "spring", stiffness: 700, damping: 45, mass: 0.6 }}
                     />
                   )}
                   <span className="relative">{tab.label}</span>
@@ -94,18 +94,24 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
             })}
           </div>
 
-          <motion.ul layout={!reduce} role="tabpanel" className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            <AnimatePresence mode="popLayout" initial={false}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.ul
+              key={filter}
+              role="tabpanel"
+              aria-label={tabs.find((tab) => tab.id === filter)?.label}
+              initial={reduce ? false : "hidden"}
+              animate="show"
+              exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
+              variants={{ hidden: {}, show: { transition: { staggerChildren: 0.025 } } }}
+              className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+            >
               {shown.map((tool) => {
                 const Icon = toolIcon(tool.icon);
                 return (
                   <motion.li
                     key={tool.slug}
-                    layout={!reduce}
-                    initial={reduce ? false : { opacity: 0, scale: 0.96 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={reduce ? undefined : { opacity: 0, scale: 0.96 }}
-                    transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                    variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
+                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                     className="min-w-0"
                   >
                     <Link
@@ -131,8 +137,8 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
                   </motion.li>
                 );
               })}
-            </AnimatePresence>
-          </motion.ul>
+            </motion.ul>
+          </AnimatePresence>
         </LayoutGroup>
 
         <div className="mt-10 flex justify-center">

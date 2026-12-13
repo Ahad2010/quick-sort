@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 
 /**
@@ -9,6 +10,11 @@ import Link from "next/link";
  * The pupil animation is kept (see .qs-eye-pupil in globals.css), and is
  * turned off under prefers-reduced-motion.
  */
+export const metadata: Metadata = {
+  title: "Page Not Found | Quick Sort",
+  description: "This page doesn't exist. Search the free Quick Sort tools or browse them all instead.",
+};
+
 export default function NotFound() {
   return (
     <main className="flex flex-1 flex-col items-center justify-center gap-8 px-4 py-20 text-center">

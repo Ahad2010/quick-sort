@@ -341,3 +341,10 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
     unblur + fill + tilt on scroll) on Motion, which is already in the
     bundle. If the owner later wants GSAP itself, that needs a separate
     license approval.
+
+## 2026-12-13: Home page round 2 (owner feedback)
+
+- **TextLoop (React Bits, MIT + Commons Clause)** - owner pasted it and asked to use it for the format strip. Ported to TypeScript in `components/home/text-loop/` without GSAP (rAF loop + plain easing). Home page only, like the other React Bits ports.
+- **Elastic lettering** - the owner asked for React Bits Pro "Elastic Lettering". That needs a paid licence key and the Pro registry, which we don't have, so `components/home/elastic/ElasticLetters.tsx` is our own build on Motion (no Pro code used).
+- **Tool sphere loading** - tiles are now canvases drawn straight into the WebGL atlas (no PNG encode/decode), the engine chunk is prefetched on idle, and a placeholder shows until the first frame. It went from several seconds of empty space to about 1 s.
+- **Image editor flip** - flip was applied to the export but not the preview, so the buttons looked broken. The cropper now gets the same flip transform as the export.

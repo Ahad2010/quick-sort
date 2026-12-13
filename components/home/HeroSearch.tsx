@@ -8,6 +8,54 @@ import { toolIcon } from "@/components/tools/toolIcons";
 import { CATEGORY_LABEL, CATEGORY_TEXT, CATEGORY_TINT, type HomeTool } from "./homeData";
 
 const MAX_RESULTS = 6;
+/** Things people actually type; only those that match a published tool are shown. */
+const EXAMPLES = ["HEIC to JPG", "compress image", "JPG to PDF", "CSV to Excel", "image to text", "PNG to WEBP", "merge PDF"];
+
+/**
+ * Types example searches into the empty box, one letter at a time, then
+ * deletes them. Paused while the box is in use; never runs under reduced
+ * motion (the static placeholder stays).
+ */
+function useTypewriter(examples: string[], paused: boolean): string | null {
+  const [typed, setTyped] = useState<string | null>(null);
+  useEffect(() => {
+    if (paused || !examples.length) return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    let word = 0;
+    let len = 0;
+    let deleting = false;
+    let timer = 0;
+    const step = () => {
+      const target = examples[word % examples.length];
+      if (!deleting) {
+        len += 1;
+        setTyped(target.slice(0, len));
+        if (len >= target.length) {
+          deleting = true;
+          timer = window.setTimeout(step, 1600);
+          return;
+        }
+        timer = window.setTimeout(step, 70 + Math.random() * 50);
+      } else {
+        len -= 1;
+        setTyped(target.slice(0, len));
+        if (len <= 0) {
+          deleting = false;
+          word += 1;
+          timer = window.setTimeout(step, 350);
+          return;
+        }
+        timer = window.setTimeout(step, 32);
+      }
+    };
+    timer = window.setTimeout(step, 1400);
+    return () => {
+      window.clearTimeout(timer);
+      setTyped(null);
+    };
+  }, [examples, paused]);
+  return typed;
+}
 const noopSubscribe = () => () => {};
 
 function score(tool: HomeTool, q: string): number {
@@ -35,6 +83,9 @@ export default function HeroSearch({ tools }: { tools: HomeTool[] }) {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [focused, setFocused] = useState(false);
+  const examples = useMemo(() => EXAMPLES.filter((e) => tools.some((tool) => score(tool, e.toLowerCase()) > 0)), [tools]);
+  const typed = useTypewriter(examples, focused || query.length > 0);
   const isMac = useSyncExternalStore(noopSubscribe, () => /Mac|iPhone|iPad/.test(navigator.platform), () => false);
 
   const q = query.trim().toLowerCase();
@@ -88,7 +139,7 @@ export default function HeroSearch({ tools }: { tools: HomeTool[] }) {
       }}
       className="relative w-full"
     >
-      <div className="group relative rounded-2xl bg-surface p-1.5 shadow-[0_1px_2px_rgb(31_36_39/0.06),0_12px_40px_-12px_rgb(31_36_39/0.22)] ring-1 ring-border-decorative transition-shadow focus-within:ring-2 focus-within:ring-focus">
+      <div className="group relative rounded-2xl bg-surface p-1.5 shadow-[0_1px_2px_rgb(31_36_39/0.06),0_12px_40px_-12px_rgb(31_36_39/0.22)] ring-1 ring-border-decorative transition-[box-shadow] duration-300 hover:shadow-[0_1px_2px_rgb(31_36_39/0.06),0_18px_48px_-12px_rgb(31_36_39/0.28)] focus-within:shadow-[0_0_0_6px_rgb(37_99_235/0.12),0_18px_48px_-12px_rgb(31_36_39/0.28)] focus-within:ring-2 focus-within:ring-focus">
         <div className="flex items-center gap-2">
           <Search className="ml-3.5 h-5 w-5 shrink-0 text-text-muted" aria-hidden="true" />
           <label htmlFor={`${listId}-input`} className="sr-only">
@@ -110,21 +161,43 @@ export default function HeroSearch({ tools }: { tools: HomeTool[] }) {
               setActive(0);
               setOpen(true);
             }}
-            onFocus={() => setOpen(true)}
-            onBlur={() => setTimeout(() => setOpen(false), 120)}
+            onFocus={() => {
+              setOpen(true);
+              setFocused(true);
+            }}
+            onBlur={() => {
+              setFocused(false);
+              setTimeout(() => setOpen(false), 120);
+            }}
             onKeyDown={onKeyDown}
             placeholder="What do you want to do? e.g. JPG to PDF"
-            className="h-12 min-w-0 flex-1 bg-transparent text-base text-ink placeholder:text-text-muted focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+            className={`h-12 min-w-0 flex-1 bg-transparent text-base text-ink focus:outline-none [&::-webkit-search-cancel-button]:hidden ${
+              typed !== null ? "placeholder:text-transparent" : "placeholder:text-text-muted"
+            }`}
           />
+          {typed !== null && (
+            // Visual only: the real placeholder and label stay for assistive tech.
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute left-12 right-28 top-1/2 -translate-y-1/2 truncate text-base text-text-muted sm:right-40 md:right-56"
+            >
+              Try &ldquo;<span className="font-medium text-ink">{typed}</span>
+              <span className="qs-caret ml-px inline-block h-[1.1em] w-[2px] translate-y-[0.2em] bg-primary" />&rdquo;
+            </span>
+          )}
           <kbd className="mr-1 hidden shrink-0 rounded-md border border-border-decorative bg-surface-raised px-2 py-1 font-mono text-[11px] text-text-muted md:inline-block">
             {isMac ? "⌘" : "Ctrl"} K
           </kbd>
           <button
             type="submit"
-            className="inline-flex h-12 shrink-0 items-center gap-2 rounded-xl bg-primary px-4 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:px-5"
+            className="group/btn relative inline-flex h-12 shrink-0 items-center gap-2 overflow-hidden rounded-xl bg-primary px-4 font-heading text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:px-5"
           >
-            <span className="hidden sm:inline">Find tool</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover/btn:translate-x-[300%] motion-reduce:hidden"
+            />
+            <span className="relative hidden sm:inline">Find tool</span>
+            <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" aria-hidden="true" />
             <span className="sr-only sm:hidden">Find tool</span>
           </button>
         </div>
