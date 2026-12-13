@@ -13,6 +13,8 @@ import TimestampConverterWorkspace from "@/components/tools/converter/TimestampC
 import CaseConverterWorkspace from "@/components/tools/converter/CaseConverterWorkspace";
 import AnyImageConverterWorkspace from "@/components/tools/converter/AnyImageConverterWorkspace";
 import HeicConverterWorkspace from "@/components/tools/converter/HeicConverterWorkspace";
+import TextConvertWorkspace from "@/components/tools/converter/TextConvertWorkspace";
+import SpreadsheetFileWorkspace from "@/components/tools/converter/SpreadsheetFileWorkspace";
 import QrGeneratorWorkspace from "@/components/tools/converter/QrGeneratorWorkspace";
 import QrReaderWorkspace from "@/components/tools/converter/QrReaderWorkspace";
 import FontMakerWorkspace from "@/components/tools/converter/FontMakerWorkspace";
@@ -45,6 +47,15 @@ const CATEGORY_GLOW: Record<ToolRegistryEntry["category"], string> = {
 function getFormatPair(tool: ToolRegistryEntry): { from: string; to: string } | null {
   if (tool.engine.kind === "image-convert") return { from: tool.engine.from, to: tool.engine.to };
   if (tool.engine.kind === "heic-convert") return { from: "heic", to: tool.engine.to };
+  if (tool.engine.kind === "text-convert") {
+    const [from, to] = tool.engine.transform.split("-to-");
+    return { from, to };
+  }
+  if (tool.engine.kind === "spreadsheet-file-convert") {
+    const [from, to] = tool.engine.transform.split("-to-");
+    return { from, to };
+  }
+  if (tool.engine.kind === "text-to-word") return { from: "txt", to: "docx" };
   if (tool.engine.kind === "images-to-pdf") {
     const from = tool.slug === "jpg-to-pdf" ? "jpg" : tool.slug === "png-to-pdf" ? "png" : "img";
     return { from, to: "pdf" };
@@ -110,6 +121,9 @@ export default async function ToolPage({
   const supportedEngineKinds = [
     "image-convert",
     "heic-convert",
+    "text-convert",
+    "spreadsheet-file-convert",
+    "text-to-word",
     "image-to-ico",
     "image-to-300-dpi",
     "image-to-base64",
@@ -253,6 +267,13 @@ export default async function ToolPage({
             {tool.engine.kind === "any-image-convert" && <AnyImageConverterWorkspace relatedTools={relatedTools} />}
             {tool.engine.kind === "heic-convert" && (
               <HeicConverterWorkspace to={tool.engine.to} relatedTools={relatedTools} />
+            )}
+            {tool.engine.kind === "text-convert" && <TextConvertWorkspace transform={tool.engine.transform} />}
+            {tool.engine.kind === "spreadsheet-file-convert" && (
+              <SpreadsheetFileWorkspace transform={tool.engine.transform} />
+            )}
+            {tool.engine.kind === "text-to-word" && (
+              <TextToPdfWorkspace kind="word" placeholder="Type or paste your text here..." accept=".txt,text/plain" outputName="document.docx" />
             )}
             {tool.engine.kind === "image-to-ico" && (
               <SimpleImageToFileWorkspace

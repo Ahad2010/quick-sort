@@ -76,19 +76,19 @@ leave header/footer for later).
 
 | # | Tool | URL | Status | Notes |
 | --- | --- | --- | --- | --- |
-| 1 | CSV to Excel | /csv-to-excel/ | planned | PapaParse + SheetJS, not yet added |
-| 2 | Excel to CSV | /excel-to-csv/ | planned | SheetJS |
-| 3 | JSON to CSV | /json-to-csv/ | planned | PapaParse |
-| 4 | CSV to JSON | /csv-to-json/ | planned | PapaParse |
-| 5 | Excel to JSON | /excel-to-json/ | planned | SheetJS |
-| 6 | Markdown to HTML | /markdown-to-html/ | planned | `marked` |
-| 7 | TXT to HTML | /txt-to-html/ | planned | plain TypeScript, no library |
-| 8 | HTML to TXT | /html-to-txt/ | planned | `DOMParser`, no library |
-| 9 | Text to Word | /text-to-word/ | planned | `docx` (MIT), makes a new .docx |
-| 10 | XML to JSON | /xml-to-json/ | planned | `fast-xml-parser` (MIT) or native `DOMParser` |
-| 11 | JSON to XML | /json-to-xml/ | planned | same as above |
-| 12 | YAML to JSON | /yaml-to-json/ | planned | `js-yaml` (MIT) |
-| 13 | JSON to YAML | /json-to-yaml/ | planned | `js-yaml` (MIT) |
+| 1 | CSV to Excel | /csv-to-excel/ | tested | `papaparse` + `xlsx` (`engines/data/spreadsheet.ts`), `SpreadsheetFileWorkspace`; verified a real .csv -> real .xlsx with correct "PK" zip header |
+| 2 | Excel to CSV | /excel-to-csv/ | tested | `xlsx`, same workspace; verified a real .xlsx -> .csv with the right rows |
+| 3 | JSON to CSV | /json-to-csv/ | tested | `papaparse` (`engines/text/csv-json.ts`), `TextConvertWorkspace`; verified round-trip |
+| 4 | CSV to JSON | /csv-to-json/ | tested | `papaparse`, same workspace; verified round-trip |
+| 5 | Excel to JSON | /excel-to-json/ | tested | `xlsx`, `SpreadsheetFileWorkspace`; verified a real .xlsx -> JSON with the right rows |
+| 6 | Markdown to HTML | /markdown-to-html/ | tested | `marked` (`engines/text/markdown-html.ts`), `TextConvertWorkspace`; verified real Markdown -> HTML |
+| 7 | TXT to HTML | /txt-to-html/ | tested | plain TypeScript (`engines/text/txt-html.ts`), no library |
+| 8 | HTML to TXT | /html-to-txt/ | tested | `DOMParser` (shared `engines/text/html-text-extract.ts`, also reused by HTML to PDF), no library |
+| 9 | Text to Word | /text-to-word/ | tested | `docx` (MIT), extended `TextToPdfWorkspace` with a "word" kind; verified the downloaded .docx's `word/document.xml` contains the real paragraph text |
+| 10 | XML to JSON | /xml-to-json/ | tested | `fast-xml-parser` (`engines/text/xml-json.ts`), `TextConvertWorkspace`; verified round-trip |
+| 11 | JSON to XML | /json-to-xml/ | tested | `fast-xml-parser`, same workspace; verified round-trip |
+| 12 | YAML to JSON | /yaml-to-json/ | tested | `js-yaml` (`engines/text/yaml-json.ts`); verified round-trip |
+| 13 | JSON to YAML | /json-to-yaml/ | tested | `js-yaml`; verified round-trip |
 
 ## Phase 1D: Utilities (6 tools)
 

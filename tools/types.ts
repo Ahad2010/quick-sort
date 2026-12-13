@@ -22,6 +22,21 @@ export type ImageFormat = "jpg" | "png" | "webp" | "avif" | "gif" | "bmp" | "svg
 export type ToolEngine =
   | { kind: "image-convert"; from: ImageFormat; to: ImageFormat }
   | { kind: "heic-convert"; to: "jpg" | "png" }
+  | {
+      kind: "text-convert";
+      transform:
+        | "xml-to-json"
+        | "json-to-xml"
+        | "yaml-to-json"
+        | "json-to-yaml"
+        | "markdown-to-html"
+        | "txt-to-html"
+        | "html-to-txt"
+        | "csv-to-json"
+        | "json-to-csv";
+    }
+  | { kind: "spreadsheet-file-convert"; transform: "csv-to-excel" | "excel-to-csv" | "excel-to-json" }
+  | { kind: "text-to-word" }
   | { kind: "image-to-ico" }
   | { kind: "images-to-pdf" }
   | { kind: "image-to-base64" }
