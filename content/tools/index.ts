@@ -55,6 +55,8 @@ import excelToJson from "./excel-to-json";
 import csvToJson from "./csv-to-json";
 import jsonToCsv from "./json-to-csv";
 import textToWord from "./text-to-word";
+import htmlToImage from "./html-to-image";
+import imageToText from "./image-to-text";
 
 const CONTENT: Record<string, ToolContent> = {
   "jpg-to-png": jpgToPng,
@@ -113,6 +115,8 @@ const CONTENT: Record<string, ToolContent> = {
   "csv-to-json": csvToJson,
   "json-to-csv": jsonToCsv,
   "text-to-word": textToWord,
+  "html-to-image": htmlToImage,
+  "image-to-text": imageToText,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];

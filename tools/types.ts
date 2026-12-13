@@ -37,6 +37,8 @@ export type ToolEngine =
     }
   | { kind: "spreadsheet-file-convert"; transform: "csv-to-excel" | "excel-to-csv" | "excel-to-json" }
   | { kind: "text-to-word" }
+  | { kind: "html-to-image" }
+  | { kind: "image-to-text" }
   | { kind: "image-to-ico" }
   | { kind: "images-to-pdf" }
   | { kind: "image-to-base64" }
