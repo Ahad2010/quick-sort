@@ -26,29 +26,37 @@ vi.mock("ogl", () => {
   };
 });
 
-describe("Home (temporary all-tools list page)", () => {
-  it("shows the heading and tagline", () => {
+// The hero search box navigates with useRouter() on submit, which needs an
+// app router context jsdom doesn't provide on its own.
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ push: vi.fn() }),
+}));
+
+describe("Home (intro + pendulum hero)", () => {
+  it("has one real H1 describing the site", () => {
     render(<Home />);
     expect(
-      screen.getByRole("heading", { name: /free file tools, right in your browser/i }),
+      screen.getByRole("heading", {
+        level: 1,
+        name: /free pdf, image and file tools/i,
+      }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/pick a tool below/i)).toBeInTheDocument();
   });
 
-  it("shows the Quick Sort logo", () => {
+  it("shows the tool search box and explore links", () => {
     render(<Home />);
-    expect(screen.getByAltText("Quick Sort")).toBeInTheDocument();
+    expect(screen.getByRole("searchbox", { name: /search tools/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /explore tools/i })).toHaveAttribute("href", "/tools");
   });
 
-  it("links to every published tool", () => {
+  it("links a popular-tool chip to a real published tool page", () => {
     render(<Home />);
-    expect(screen.getByRole("link", { name: /jpg to png/i })).toHaveAttribute(
-      "href",
-      "/jpg-to-png",
-    );
-    expect(screen.getByRole("link", { name: /png to jpg/i })).toHaveAttribute(
-      "href",
-      "/png-to-jpg",
-    );
+    expect(screen.getByRole("link", { name: "JPG to PNG" })).toHaveAttribute("href", "/jpg-to-png");
+  });
+
+  it("states the free/no sign-up/no upload promise", () => {
+    render(<Home />);
+    expect(screen.getByText(/no uploads/i)).toBeInTheDocument();
+    expect(screen.getByText(/no sign-up/i)).toBeInTheDocument();
   });
 });

@@ -879,3 +879,79 @@ full uploaded image inside the frame, and confirmed (by polling the ring's
 displayed percent every 40ms during a real compress operation) that it now
 reaches 100% before the overlay closes. Full quality gate passed:
 typecheck, lint, 27/27 tests, production build (74 static pages).
+
+## Home page intro + hero (owner-approved one-off override of the
+"home page is a later milestone" scope lock in CLAUDE.md)
+
+Built the real home page intro and hero the owner asked for, in place of
+the temporary `ComingSoonCard` tool-list page:
+
+- **Part 1 (intro):** the exact header logo file (`/logo/icon.png`, no
+  wordmark) starts large and centred over a theme-dark "preloader" screen
+  (a deep ink tone with a soft brand-red glow behind the logo - not flat
+  black, per the owner's direction). As the visitor scrolls, a circular
+  hole grows from that same centre point and expands outward live, frame
+  for frame with scroll position (no timer), revealing the header and the
+  animated red background pattern from the middle of the screen outward.
+  The logo itself glides - as a single element, never duplicated - into
+  the header's own logo slot, landing at its exact position and size. The
+  header's own copy of the mark stays hidden (but keeps its layout space,
+  via a small external store in `lib/logoMarkVisibility.ts` and a new
+  `slot` prop on `Logo`) for as long as the intro is mounted, so there is
+  only ever one copy of the mark on screen; the hero only fades in once
+  the reveal is fully done.
+- **Part 2 (hero):** a real pendulum - rope + a second, independent copy
+  of the same logo mark - swings in front of a large centred headline
+  (`angularAcc = -(g/length) * sin(angle)`, light damping, a small energy
+  boost so it never settles flat). The headline shows one whole phrase at
+  a time (never two blended mid-word): swinging past centre toward the
+  right reveals that pair's answer, swinging back past centre moves on to
+  the next pair's question, each swap a quick crossfade. Grab, drag and
+  throw with mouse or touch; release keeps the throw speed. Five
+  question/answer pairs, each checked against `tools/registry.ts` so only
+  real, published tools are named (`png-to-jpg`, `merge-pdf` - published
+  at release 2 - `heic-to-jpg`, `image-to-text`, plus one general "files
+  stay on your device" claim). Below the headline: a live tool count from
+  the registry, a search box (substring match, Enter/click navigates to
+  the tool), "Explore tools" / "Popular converters" buttons, and chips for
+  a handful of popular published tools.
+- Reduced motion: no intro, no swinging - a single still headline pair,
+  the header's own logo never hidden.
+- Paused the rope's physics and the intro's scroll-tracking loop when the
+  tab is hidden or the section is off screen (`visibilitychange` and
+  `IntersectionObserver`, the latter feature-detected so it degrades
+  safely where unavailable, e.g. in the jsdom unit test).
+
+Bugs found and fixed while building this:
+- The pendulum mark's own width collapsed to 1px: it's inside an
+  absolutely-positioned 1px-wide rope div (the rope's own CSS width), so
+  Tailwind preflight's `img { max-width: 100% }` resolved against that 1px
+  containing block. Fixed with `max-w-none` on the mark image.
+- An early version clipped two full-width headline layers at a fractional
+  x position, which split individual words across the two phrases whenever
+  the boundary landed mid-word (e.g. "Need JPG fron" / "econds."). Replaced
+  with the whole-phrase crossfade described above once the owner flagged it
+  via a screenshot.
+- The reveal hole first showed plain white through its centre instead of
+  the red background pattern, because the pattern only lived inside the
+  intro's own sticky stage (which the hole's growing radius had already
+  scrolled past at that point) and separately inside the hero section
+  (not yet reached). Fixed by rendering one single `HeroBackground`
+  instance, fixed behind the whole page from the start, so the hole
+  always has the real pattern to reveal and the hero keeps the same
+  pattern running afterward - never a second, separate copy.
+- Updated the home page's unit test (`tests/unit/home.test.tsx`), which
+  still asserted on the retired `ComingSoonCard` heading/content, to check
+  the new H1, search box, Explore tools link, a popular-tool chip, and the
+  no-uploads/no-sign-up copy instead; mocked `next/navigation`'s
+  `useRouter` (search box navigation) since jsdom has no router context.
+
+Verified with real Playwright runs against the production build (desktop
+1280px and mobile 375px): screenshotted the preloader, several points
+through the scroll reveal, and the fully-revealed hero with the pendulum
+mid-swing; confirmed via `getBoundingClientRect`/computed-style checks that
+exactly one `icon.png` sits at the header's position after the glide (plus
+the separate, independent pendulum copy and the footer's own normal copy -
+never a duplicate of the header's own). Full quality gate passed:
+typecheck, lint, 28/28 tests (including the rewritten home test), full
+production build (74 static pages).
