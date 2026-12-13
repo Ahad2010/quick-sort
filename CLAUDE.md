@@ -69,12 +69,14 @@ Read docs/PRD.md before every task. docs/DECISIONS.md lists later decisions.
 - Never send file data, file names, passwords or typed text to analytics or logs.
 - Only MIT, Apache-2.0, BSD or ISC libraries. Ask before any GPL or AGPL library.
 - No fake data: no fake stats, reviews, ratings or "popular" labels.
-- Named exception: the home hero background may use the React Bits
-  "MicroSlats" component (MIT + Commons Clause) with its `ogl` dependency
-  (plain MIT) - see docs/DECISIONS.md for why and the adaptation rules.
-  Home page hero only, never on tool pages. Any other Commons Clause or
-  non-standard-license component still needs the same kind of explicit
-  owner approval and a DECISIONS.md entry before use.
+- Named exception: the home page may use these React Bits components
+  (MIT + Commons Clause), owner-approved on 2026-12-13: CircularText,
+  RotatingText and InfiniteMenu (ported to TypeScript in components/home/).
+  FadeContent and ScrollReveal are rebuilt on Motion, so no GSAP. See
+  docs/DECISIONS.md for why and the adaptation rules. Home page only,
+  never on tool pages. Any other Commons Clause or non-standard-license
+  component still needs the same kind of explicit owner approval and a
+  DECISIONS.md entry before use.
 
 ## Design rules
 - Use only the tokens below. No random hex values. No purple/navy brand colors.

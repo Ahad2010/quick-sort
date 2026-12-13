@@ -955,3 +955,28 @@ the separate, independent pendulum copy and the footer's own normal copy -
 never a duplicate of the header's own). Full quality gate passed:
 typecheck, lint, 28/28 tests (including the rewritten home test), full
 production build (74 static pages).
+
+## 2026-12-13: New home page (owner request; replaces intro + pendulum hero)
+
+The old preloader/intro, pendulum hero and red MicroSlats background are
+removed (plus `ogl`). New page, section by section (docs/PRD.md home page
+plan), all from PUBLISHED registry entries:
+1. Hero: PRD H1 with inline icon pills and a drawn underline, a
+   RotatingText line, an accessible search combobox (arrow keys, Enter,
+   Escape, no-results state, Ctrl/Cmd+K), quick picks and the trust row;
+   on the right, the real logo inside a CircularText ring with floating
+   file-type cards and a looping "converted on your device" card.
+2. Formats marquee. 3. "Why Quick Sort" sentence that unblurs and fills
+   word by word on scroll (ScrollReveal look, on Motion).
+4. Problems we solve (6 problem -> tool cards). 5. Tool explorer:
+   Essentials + category tabs with real counts, Motion layout grid.
+6. How it works (3 steps, line draws on scroll). 7. FAQ (7 questions,
+   same accordion as the contact page).
+8. Dark finale that grows to full width as it scrolls in: InfiniteMenu
+   sphere of every tool (lazy-loaded near the viewport, WebGL2 only),
+   "your files never leave your device" explainer + benefits, and a
+   final CTA with RotatingText + CircularText.
+Reduced motion: no CSS keyframes, no rotation/autoplay, scroll effects
+show final state. Checked: no sideways scroll at 320/375/768/1024/1440,
+no console errors, typecheck, lint, tests and static build (74 pages).
+Preloader / logo-into-header animation: not built yet (owner: later).

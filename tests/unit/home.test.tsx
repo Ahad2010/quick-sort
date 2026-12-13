@@ -1,62 +1,69 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import Home from "@/app/page";
+import { publishedTools } from "@/tools/registry";
 
-// Home renders the MicroSlats WebGL hero background, which needs a real
-// GPU context (covered by the Playwright e2e suite, not jsdom). Stub "ogl"
-// so the unit test can check the actual page content instead.
-vi.mock("ogl", () => {
-  class Stub {}
-  return {
-    Renderer: class {
-      gl = {
-        canvas: document.createElement("canvas"),
-        getExtension: () => null,
-      };
-      isWebgl2 = false;
-      dpr = 1;
-      setSize() {}
-      render() {}
-    },
-    Program: Stub,
-    Mesh: Stub,
-    Triangle: Stub,
-    RenderTarget: Stub,
-    Texture: Stub,
-  };
-});
-
-// The hero search box navigates with useRouter() on submit, which needs an
-// app router context jsdom doesn't provide on its own.
+// The hero search navigates with useRouter() on submit, which needs an app
+// router context jsdom doesn't provide on its own.
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
 }));
 
-describe("Home (intro + pendulum hero)", () => {
-  it("has one real H1 describing the site", () => {
+// jsdom has no IntersectionObserver (Motion's whileInView and the tool
+// sphere's lazy loader use it) - a no-op stand-in is enough here.
+class NoopObserver {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+  takeRecords() {
+    return [];
+  }
+}
+vi.stubGlobal("IntersectionObserver", NoopObserver);
+
+describe("Home page", () => {
+  it("has exactly one H1, the PRD headline", () => {
     render(<Home />);
-    expect(
-      screen.getByRole("heading", {
-        level: 1,
-        name: /free pdf, image and file tools/i,
-      }),
-    ).toBeInTheDocument();
+    const h1s = screen.getAllByRole("heading", { level: 1 });
+    expect(h1s).toHaveLength(1);
+    expect(h1s[0]).toHaveTextContent(/free pdf, image and file converters that work in your browser/i);
   });
 
-  it("shows the tool search box and explore links", () => {
+  it("search finds a published tool and shows a no-results state", () => {
     render(<Home />);
-    expect(screen.getByRole("searchbox", { name: /search tools/i })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /explore tools/i })).toHaveAttribute("href", "/tools");
+    const box = screen.getByRole("combobox", { name: /search tools/i });
+    fireEvent.change(box, { target: { value: "heic" } });
+    const list = screen.getByRole("listbox", { name: /matching tools/i });
+    expect(within(list).getAllByRole("option")[0]).toHaveTextContent("HEIC to");
+    fireEvent.change(box, { target: { value: "zzzz-nothing" } });
+    expect(screen.getByText(/no tool matches/i)).toBeInTheDocument();
   });
 
-  it("links a popular-tool chip to a real published tool page", () => {
+  it("only links to tools that are actually published", () => {
     render(<Home />);
-    expect(screen.getByRole("link", { name: "JPG to PNG" })).toHaveAttribute("href", "/jpg-to-png");
+    // next/link drops the trailing slash in jsdom, so compare without it.
+    const strip = (href: string) => href.replace(/\/$/, "");
+    const published = new Set(publishedTools().map((tool) => `/${tool.slug}`));
+    const reserved = ["", "/tools", "/contact", "/about"];
+    for (const link of screen.getAllByRole("link")) {
+      const href = strip(link.getAttribute("href") ?? "");
+      if (href.startsWith("/tools/#") || href.startsWith("mailto:") || href.startsWith("#")) continue;
+      expect(published.has(href) || reserved.includes(href), `unexpected link ${href}`).toBe(true);
+    }
   });
 
-  it("states the free/no sign-up/no upload promise", () => {
+  it("states the free / no sign-up / on-device promise and has the FAQ", () => {
     render(<Home />);
-    expect(screen.getByText(/no uploads/i)).toBeInTheDocument();
-    expect(screen.getByText(/no sign-up/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/no sign-up/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/processed on your device/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole("button", { name: /are my files uploaded anywhere/i })).toBeInTheDocument();
+  });
+
+  it("tool tabs filter the grid to one category", async () => {
+    render(<Home />);
+    fireEvent.click(screen.getByRole("tab", { name: /^pdf/i }));
+    const panel = screen.getByRole("tabpanel");
+    expect(within(panel).getByRole("link", { name: /merge pdf/i })).toBeInTheDocument();
+    await waitFor(() => expect(within(panel).queryByRole("link", { name: /jpg to png/i })).not.toBeInTheDocument());
   });
 });

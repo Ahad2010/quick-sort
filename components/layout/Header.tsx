@@ -192,7 +192,7 @@ export default function Header() {
             aria-label="Quick Sort - home"
             className="flex shrink-0 items-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
-            <Logo slot />
+            <Logo />
           </Link>
 
           <nav aria-label="Main" className="hidden flex-1 items-center justify-center gap-2 lg:flex">
