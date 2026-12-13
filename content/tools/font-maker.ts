@@ -2,24 +2,27 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "font-maker",
-  title: "Font Maker - Preview a Font File Free | Quick Sort",
+  title: "Font Maker - Preview a Font File or a Google Font Free | Quick Sort",
   metaDescription:
-    "Upload a .ttf, .otf, .woff or .woff2 font file and preview it with your own text at multiple sizes free, right in your browser.",
+    "Upload a .ttf, .otf, .woff or .woff2 font file, or pick a Google Font, and preview it free with your own text, sizes, weight, spacing and colors.",
   h1: "Font Maker",
   intro:
-    "Upload a font file and see it rendered with your own sample text at several sizes at once, so you can judge how it actually looks before using it.",
+    "Upload a font file, or pick one of 30+ Google Fonts, and preview it with your own sample text - adjust size, weight, letter spacing, line height, alignment and color, then copy the CSS to use it.",
   quickAnswer:
-    "Upload a .ttf, .otf, .woff or .woff2 font file, and it's loaded straight into the page for preview - type your own sample text and see it rendered at six sizes from 16px to 96px. Nothing is uploaded to a server; the font file is only read in your browser tab.",
+    "Upload a .ttf, .otf, .woff or .woff2 font file, or search and pick a Google Font from the list - either way it's loaded for preview right away. Type your own sample text, adjust size, weight, letter spacing, line height, alignment and colors, and compare it at eight preset sizes at once. For a Google Font, a ready-to-copy CSS snippet is included. Nothing is uploaded to a server.",
   howTo: [
-    "Drag & drop or choose a font file (.ttf, .otf, .woff or .woff2).",
-    "Edit the sample text if you want to check specific words or characters.",
-    "Compare how it looks at each of the six preview sizes.",
+    "Drag & drop your own font file, or search and pick a Google Font from the list.",
+    "Edit the sample text and adjust size, weight, letter spacing, line height, alignment and colors.",
+    "Compare the eight preset preview sizes, and copy the CSS snippet if you picked a Google Font.",
   ],
   features: [
     "Runs fully in your browser - your font file is never uploaded anywhere.",
     "Supports .ttf, .otf, .woff and .woff2 files.",
+    "Or skip uploading and pick one of 30+ popular Google Fonts, searchable by name.",
     "Editable sample text, so you can check your own words, not just a fixed phrase.",
-    "Six preview sizes at once (16px to 96px) to judge a font at a glance.",
+    "Eight preview sizes at once (12px to 64px), plus a large adjustable main preview.",
+    "Weight, letter spacing, line height, alignment and text/background color controls.",
+    "A ready-to-copy CSS snippet (stylesheet link + font-family rule) for the Google Font you picked.",
   ],
   limits: [
     "This tool only previews a font - it doesn't convert between font formats or extract fonts from other files.",
@@ -51,6 +54,11 @@ const content: ToolContent = {
     {
       question: "Can I use this to convert a font to a different format?",
       answer: "No, this tool only previews a font as-is. It doesn't convert between font file formats.",
+    },
+    {
+      question: "Where do the Google Fonts come from?",
+      answer:
+        "They're loaded on demand straight from Google's own font stylesheet service when you pick one - the same way any website loads a web font. Only the curated list of names shown here lives on Quick Sort.",
     },
     {
       question: "Why does my font file show an error?",

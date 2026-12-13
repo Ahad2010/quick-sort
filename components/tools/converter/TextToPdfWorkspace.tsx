@@ -23,7 +23,7 @@ export default function TextToPdfWorkspace({
   accept,
   outputName,
 }: {
-  kind: "text" | "markdown";
+  kind: "text" | "markdown" | "html";
   placeholder: string;
   accept: string;
   outputName: string;
@@ -57,7 +57,9 @@ export default function TextToPdfWorkspace({
       const blob =
         kind === "text"
           ? await (await import("@/engines/pdf/text-to-pdf")).textToPdf(text)
-          : await (await import("@/engines/pdf/markdown-to-pdf")).markdownToPdf(text, colors);
+          : kind === "html"
+            ? await (await import("@/engines/pdf/html-to-pdf")).htmlToPdf(text)
+            : await (await import("@/engines/pdf/markdown-to-pdf")).markdownToPdf(text, colors);
       if (pdfUrl) URL.revokeObjectURL(pdfUrl);
       setPdfUrl(URL.createObjectURL(blob));
       setPdfSize(blob.size);
@@ -193,7 +195,7 @@ export default function TextToPdfWorkspace({
       <ProgressOverlay
         open={phase === "processing"}
         percent={percent}
-        title={kind === "markdown" ? "Converting your Markdown" : "Converting your text"}
+        title={kind === "markdown" ? "Converting your Markdown" : kind === "html" ? "Converting your HTML" : "Converting your text"}
         statusLine={percent >= 100 ? "Done!" : "Working..."}
       />
     </div>

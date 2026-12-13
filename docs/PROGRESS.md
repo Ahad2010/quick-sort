@@ -65,12 +65,12 @@ leave header/footer for later).
 | 3 | Image to PDF | /image-to-pdf/ | planned | same engine, accepts any image format |
 | 4 | Text to PDF | /text-to-pdf/ | planned | pdf-lib or jsPDF, not yet added |
 | 5 | Markdown to PDF | /markdown-to-pdf/ | planned | needs `marked` (MIT) + jsPDF |
-| 6 | HTML to PDF | /html-to-pdf/ | planned | needs `html2pdf.js`, simple pasted HTML only |
-| 7 | PDF to JPG | /pdf-to-jpg/ | planned | needs `pdfjs-dist` wired into a render-to-canvas engine |
-| 8 | PDF to PNG | /pdf-to-png/ | planned | same engine as above |
-| 9 | PDF to Text | /pdf-to-text/ | planned | `pdfjs-dist` text extraction, text PDFs only |
-| 10 | PDF to HTML | /pdf-to-html/ | planned | `pdfjs-dist`, text only, no layout |
-| 11 | PDF to Markdown | /pdf-to-markdown/ | planned | `pdfjs-dist`, text only, no layout |
+| 6 | HTML to PDF | /html-to-pdf/ | tested | DOM-text extraction (`engines/pdf/html-to-pdf.ts`) reusing the existing `textToPdf` engine - text content only, no CSS/layout |
+| 7 | PDF to JPG | /pdf-to-jpg/ | tested | `pdfjs-dist` renders each page to canvas (`engines/pdf/pdf-to-image.ts`), shared `PdfToImageWorkspace`, ZIP for multi-page |
+| 8 | PDF to PNG | /pdf-to-png/ | tested | same engine/workspace as above, PNG format |
+| 9 | PDF to Text | /pdf-to-text/ | tested | `pdfjs-dist` text extraction (`engines/pdf/pdf-to-text.ts`), text PDFs only |
+| 10 | PDF to HTML | /pdf-to-html/ | tested | `pdfjs-dist` text extraction wrapped in simple escaped HTML (`engines/pdf/pdf-to-html.ts`) |
+| 11 | PDF to Markdown | /pdf-to-markdown/ | tested | `pdfjs-dist` text extraction wrapped per-page in Markdown (`engines/pdf/pdf-to-markdown.ts`) |
 
 ## Phase 1C: Document and data (13 tools)
 
