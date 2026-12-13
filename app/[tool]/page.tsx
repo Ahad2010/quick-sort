@@ -12,6 +12,9 @@ import UnitConverterWorkspace from "@/components/tools/converter/UnitConverterWo
 import TimestampConverterWorkspace from "@/components/tools/converter/TimestampConverterWorkspace";
 import CaseConverterWorkspace from "@/components/tools/converter/CaseConverterWorkspace";
 import AnyImageConverterWorkspace from "@/components/tools/converter/AnyImageConverterWorkspace";
+import QrGeneratorWorkspace from "@/components/tools/converter/QrGeneratorWorkspace";
+import QrReaderWorkspace from "@/components/tools/converter/QrReaderWorkspace";
+import FontMakerWorkspace from "@/components/tools/converter/FontMakerWorkspace";
 import ImagesToPdfWorkspace from "@/components/tools/converter/ImagesToPdfWorkspace";
 import TextToPdfWorkspace from "@/components/tools/converter/TextToPdfWorkspace";
 import ToolHero from "@/components/tools/ToolHero";
@@ -107,6 +110,9 @@ export default async function ToolPage({
     "timestamp-convert",
     "case-convert",
     "any-image-convert",
+    "qr-generate",
+    "qr-read",
+    "font-preview",
     "images-to-pdf",
     "text-to-pdf",
     "markdown-to-pdf",
@@ -268,6 +274,9 @@ export default async function ToolPage({
             {tool.engine.kind === "unit-convert" && <UnitConverterWorkspace />}
             {tool.engine.kind === "timestamp-convert" && <TimestampConverterWorkspace />}
             {tool.engine.kind === "case-convert" && <CaseConverterWorkspace />}
+            {tool.engine.kind === "qr-generate" && <QrGeneratorWorkspace />}
+            {tool.engine.kind === "qr-read" && <QrReaderWorkspace />}
+            {tool.engine.kind === "font-preview" && <FontMakerWorkspace />}
             {tool.engine.kind === "images-to-pdf" && (
               <ImagesToPdfWorkspace
                 acceptHint={tool.slug === "jpg-to-pdf" ? "JPG" : tool.slug === "png-to-pdf" ? "PNG" : "image"}

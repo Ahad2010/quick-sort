@@ -288,3 +288,18 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   honest moment instead of flashing) and wired into all four converter
   workspaces, so every converter tool now shows the same ring, title,
   progress bar and (where cancellable) Cancel button.
+- **2026-12-12** - Scope Lock override (owner decision): CLAUDE.md's Scope
+  Lock forbids any Release 3 tool (image edit / text / QR / barcode) in
+  this phase, "even if a sample prompt... mentions one of those tools."
+  The owner explicitly asked to build QR Code Generator, QR Code Reader
+  and a Font Maker (font preview) tool anyway, acknowledging the Scope
+  Lock conflict directly ("koi issue nhi"). These three are added to
+  `tools/registry.ts` as Release 3, `status: "published"` once built,
+  outside the normal Release 1 build order - the rest of the Scope Lock
+  (no Merge/Split/Compress/Sign PDF, no Momentix "Create & Design" tools
+  beyond the Font Maker the owner specifically named) still stands.
+  New dependencies, both allowed by CLAUDE.md's license list: `qrcode`
+  (MIT) for the generator, `jsqr` (Apache-2.0) for the reader - both
+  run fully client-side, same as every other tool (no camera upload, no
+  server). The Font Maker needs no new dependency: it uses the browser's
+  built-in FontFace API to preview an uploaded font file locally.

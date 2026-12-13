@@ -41,6 +41,9 @@ export type ToolEngine =
   | { kind: "timestamp-convert" }
   | { kind: "case-convert" }
   | { kind: "any-image-convert" }
+  | { kind: "qr-generate" }
+  | { kind: "qr-read" }
+  | { kind: "font-preview" }
   | { kind: "none" };
 
 export type ToolRegistryEntry = {

@@ -10,10 +10,13 @@ import {
   Image,
   Link as LinkIcon,
   Palette,
+  QrCode,
   Ruler,
+  ScanLine,
   ScanText,
   Sheet,
   Sparkles,
+  Type,
   type LucideIcon,
 } from "lucide-react";
 
@@ -29,10 +32,13 @@ const ICONS: Record<string, LucideIcon> = {
   Image,
   Link: LinkIcon,
   Palette,
+  QrCode,
   Ruler,
+  ScanLine,
   ScanText,
   Sheet,
   Sparkles,
+  Type,
 };
 
 /** Looks up a tool's registry icon name as a real Lucide component. */
