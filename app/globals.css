@@ -435,6 +435,41 @@ body {
     transform: rotate(360deg);
   }
 }
+@keyframes qs-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-6deg);
+  }
+  80% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes qs-attn {
+  0% {
+    box-shadow: 0 0 0 0 rgb(215 38 43 / 0.5), 0 10px 24px -8px rgb(215 38 43 / 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 14px rgb(215 38 43 / 0), 0 10px 24px -8px rgb(215 38 43 / 0.6);
+  }
+}
+/* The download button pulses three times when a result appears. */
+.qs-download-attn {
+  animation: qs-attn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.3s 3;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-download-attn {
+    animation: none;
+  }
+}
 @keyframes qs-caret {
   50% {
     opacity: 0;

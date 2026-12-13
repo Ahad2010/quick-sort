@@ -119,7 +119,7 @@ export async function generateMetadata({
       siteName: SITE_NAME,
       type: "website",
     },
-    twitter: { card: "summary", title: content.title, description: content.metaDescription },
+    twitter: { card: "summary_large_image", title: content.title, description: content.metaDescription },
   };
 }
 
