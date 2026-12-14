@@ -1231,3 +1231,28 @@ Playwright-verified hover (red border + shadow + -2px transform),
 keyboard Tab-focus (red border, no transform), reduced-motion hover
 (red border, no transform) and touch-device `hover: hover` (false) on
 real pages before merging into `origin/main`.
+
+## 2026-12-14 - mobile drawer + mobile editor toolbar fixes
+
+Owner-reported bugs from screenshots, fixed and merged into
+`origin/main`:
+
+1. **Mobile drawer had an extra "All tools" link** the desktop nav
+   doesn't have as a top-level item (desktop only has it nested inside
+   the Tools dropdown panel). Removed the standalone
+   `components/layout/Header.tsx` mobile link, moved its `border-t`
+   divider styling onto the adjacent "About" link so the visual divider
+   is kept. The "All tools" link inside the Tools accordion's own panel
+   was left alone - it matches desktop.
+2. **Rich-text editor toolbar (Text to PDF / Markdown to PDF / HTML to
+   PDF - `RichTextPdfWorkspace.tsx`, shared by all 3) didn't wrap on real
+   phone widths** - it was a single `flex-nowrap overflow-x-auto` row
+   below the `sm:` breakpoint, forcing a horizontal swipe to reach every
+   button. Changed to `flex-wrap` at every width, so it now wraps into
+   several short rows on mobile, matching the owner's reference image.
+   The A4 page-preview container's own horizontal scroll (a different,
+   intentional div) was left untouched.
+
+Typecheck, lint, 29/29 tests and a full production build passed.
+Playwright-verified both fixes at a 390x844 mobile viewport before
+merging into `origin/main`.

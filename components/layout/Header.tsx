@@ -488,16 +488,9 @@ export default function Header() {
                 </div>
 
                 <Link
-                  href="/tools/"
-                  onClick={closeAll}
-                  className="rounded-lg border-t border-border-decorative px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
-                >
-                  All tools
-                </Link>
-                <Link
                   href="/about/"
                   onClick={closeAll}
-                  className="rounded-lg px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
+                  className="rounded-lg border-t border-border-decorative px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
                 >
                   About
                 </Link>

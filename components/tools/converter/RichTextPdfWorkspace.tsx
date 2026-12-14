@@ -433,10 +433,9 @@ export default function RichTextPdfWorkspace({ importKind }: { importKind?: Impo
       </div>
 
       <div
-        className={`flex flex-nowrap items-center gap-1 overflow-x-auto rounded-[12px] border border-border-decorative bg-surface-raised p-1 sm:flex-wrap sm:overflow-visible sm:p-1.5 ${
+        className={`flex flex-wrap items-center gap-1 rounded-[12px] border border-border-decorative bg-surface-raised p-1 sm:p-1.5 ${
           mobileView === "preview" ? "hidden sm:flex" : "flex"
         }`}
-        style={{ scrollbarWidth: "thin" }}
       >
         <select
           aria-label="Font family"
