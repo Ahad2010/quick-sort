@@ -134,6 +134,7 @@ function assertRegistryIsValid(tools: ToolRegistryEntry[]) {
     "disclaimer",
     "cookie-policy",
     "faq",
+    "help",
   ]);
   const seenSlugs = new Set<string>();
   for (const tool of tools) {

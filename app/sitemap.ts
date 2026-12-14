@@ -2,12 +2,24 @@ import type { MetadataRoute } from "next";
 import { publishedTools } from "@/tools/registry";
 import { toolContentBySlug } from "@/content/tools";
 import { categoryContentByCategory } from "@/content/categories";
+import { GUIDES } from "@/content/guides";
 import { absoluteUrl } from "@/config/site";
 import type { ToolCategory } from "@/tools/types";
 
 export const dynamic = "force-static";
 
-const PAGES = ["/", "/tools/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/cookie-policy/", "/disclaimer/"];
+const PAGES = [
+  "/",
+  "/tools/",
+  "/about/",
+  "/contact/",
+  "/privacy-policy/",
+  "/terms/",
+  "/cookie-policy/",
+  "/disclaimer/",
+  "/help/",
+  "/guides/",
+];
 const CATEGORIES: ToolCategory[] = ["pdf", "image", "document", "utilities"];
 
 /**
@@ -45,5 +57,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.8,
       };
     }),
+    ...GUIDES.map((guide) => ({
+      url: absoluteUrl(`/guides/${guide.slug}/`),
+      lastModified: new Date(`${guide.updated}T00:00:00.000Z`),
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
+    })),
   ];
 }
