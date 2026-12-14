@@ -1,5 +1,7 @@
 import { publishedTools } from "@/tools/registry";
 import { toolContentBySlug } from "@/content/tools";
+import { categoryContentByCategory } from "@/content/categories";
+import { GUIDES } from "@/content/guides";
 import { CATEGORY_LABEL } from "@/components/home/homeData";
 import { SITE_NAME, absoluteUrl } from "@/config/site";
 import type { ToolCategory } from "@/tools/types";
@@ -24,10 +26,19 @@ export function GET() {
   for (const category of ORDER) {
     const group = tools.filter((tool) => tool.category === category);
     if (!group.length) continue;
+    const hub = categoryContentByCategory(category);
     lines.push(`## ${CATEGORY_LABEL[category]} tools`, "");
+    if (hub) lines.push(`- [${hub.h1} (all ${group.length})](${absoluteUrl(`/tools/${category}/`)}): ${hub.intro}`);
     for (const tool of group) {
       const intro = toolContentBySlug(tool.slug)?.intro ?? "";
       lines.push(`- [${tool.name}](${absoluteUrl(`/${tool.slug}/`)})${intro ? `: ${intro}` : ""}`);
+    }
+    lines.push("");
+  }
+  if (GUIDES.length > 0) {
+    lines.push(`## Guides`, "");
+    for (const guide of GUIDES) {
+      lines.push(`- [${guide.h1}](${absoluteUrl(`/guides/${guide.slug}/`)}): ${guide.summary}`);
     }
     lines.push("");
   }
@@ -35,6 +46,8 @@ export function GET() {
     "## About",
     "",
     `- [All tools](${absoluteUrl("/tools/")})`,
+    `- [Guides](${absoluteUrl("/guides/")})`,
+    `- [Help](${absoluteUrl("/help/")})`,
     `- [About](${absoluteUrl("/about/")})`,
     `- [Contact](${absoluteUrl("/contact/")})`,
     `- [Privacy policy](${absoluteUrl("/privacy-policy/")})`,

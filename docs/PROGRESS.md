@@ -1080,3 +1080,67 @@ PageSpeed Insights on the live deploy to confirm the real number.
   can only be checked in the Vercel dashboard itself, not from here.
 - No other Batch E work has been scoped yet - next steps need the
   owner's direction once the above is confirmed.
+
+## 2026-12-14: Final pre-launch pass (sitemap, robots.txt, llms.txt, schema)
+
+No new tools, no AVIF, no new guides - launch prep only.
+
+- **Sitemap/robots verified, not rebuilt**: `app/sitemap.ts` already
+  covers every public page (home, `/tools/`, the 4 category hubs, 63
+  published tools, `/help/`, `/guides/` + its 5 guides, and the 7
+  legal/company pages) - 82 `<loc>` entries confirmed in a real build.
+  `metadataBase`/`absoluteUrl` already default to `https://quicksort.site`
+  unless `NEXT_PUBLIC_SITE_URL` overrides it in Vercel (owner to confirm
+  that env var isn't set to something else). `app/robots.ts` now links
+  `Sitemap:` in both branches (previously only once indexing was on).
+- **llms.txt**: already existed, generated from the registry - added
+  each category hub link, a Guides section and Help/Guides links to the
+  About section so it stays complete as those pages were added.
+- **llms-full.txt** (new, `app/llms-full.txt/route.ts`): same map, but
+  with each tool's real quick-answer/features/limits and each guide's
+  quick-answer inlined, pulled from the same content files the pages
+  themselves render, so it can't drift from what the site actually says.
+- **AI crawlers**: checked each vendor's current docs (OpenAI, Anthropic,
+  Perplexity, Google, Microsoft, Apple - see the comment in
+  `app/robots.ts` for the sources checked 2026-12-14) and split them
+  into two groups. Search/answer bots (OAI-SearchBot, ChatGPT-User,
+  Claude-User, Claude-SearchBot, PerplexityBot, Perplexity-User,
+  Googlebot, GoogleOther, Bingbot, Applebot) now get an explicit `allow`
+  group in `app/robots.ts` once indexing is on, so a future narrower
+  rule can't catch them by accident. Training bots (GPTBot, ClaudeBot,
+  Google-Extended, Applebot-Extended) were deliberately left alone -
+  the owner asked to decide that separately.
+- **Schema (JSON-LD)**: read every `@type` block on home, every tool
+  page, the 4 category hubs, `/help/` and both guide pages - all match
+  what's visibly rendered (same FAQ arrays, same titles/descriptions),
+  and none of them invent an `AggregateRating` or `Review`.
+- **Answer-friendly content**: every tool already has a `quickAnswer`
+  rendered right under its H1, every category hub has an `intro`, and
+  every guide has a `quickAnswer` - no page was found missing one, so
+  nothing needed fixing here.
+- **Batch D**: confirmed already merged into `origin/main` (commit
+  `0d75543`, which also carries the `docs/PROGRESS.md` update) - no
+  re-merge needed.
+- **Search and 404 tested**: the hero search combobox was driven with a
+  real Playwright run - typing "heic to jpg" showed the matching tool in
+  the dropdown, and Enter navigated straight to `/heic-to-jpg/`. A
+  non-existent URL correctly served the existing 404 page (HTTP 404).
+- **Indexing**: left untouched - `NEXT_PUBLIC_ALLOW_INDEXING` was not
+  set during this pass, `robots.txt` still serves `Disallow: /` by
+  default, and the `allow`-branch code in `app/robots.ts` was verified
+  by reading it, not by actually flipping indexing on in a build.
+- Full quality gate (typecheck, lint, 29/29 tests, production build -
+  158 pages including the 2 new `.txt` routes) passed.
+
+### Still open (same owner questions as before, unchanged)
+
+- Legal-page confirms from the previous entry (reply-time wording,
+  Terms' governing-law jurisdiction, no invented company name/address,
+  Resend's own retention policy, and whether Vercel Analytics/Speed
+  Insights are on) - owner said they'll confirm these are off.
+- `NEXT_PUBLIC_SITE_URL` in Vercel - confirm it's unset (or set to
+  `https://quicksort.site`) so canonical URLs match.
+- Launch day: set `NEXT_PUBLIC_ALLOW_INDEXING=true` in Vercel, then
+  submit the sitemap in Google Search Console and Bing Webmaster Tools.
+- Training-bot robots.txt rules (GPTBot, ClaudeBot, Google-Extended,
+  Applebot-Extended) - owner to decide allow or disallow.
