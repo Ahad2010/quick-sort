@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "heic-to-png",
   title: "HEIC to PNG Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert iPhone HEIC photos to PNG for free. Nothing uploads to a server - the file is read and converted right in your browser.",
+    "Convert iPhone HEIC photos to PNG for free, up to 3 at once. Nothing uploads to a server - the file is read and converted right in your browser.",
   h1: "HEIC to PNG Converter",
   intro:
     "Turn an iPhone HEIC photo into a lossless PNG that opens everywhere. Add up to 3 photos, convert, and download.",

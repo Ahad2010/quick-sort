@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "qr-code-reader",
   title: "QR Code Reader - Decode a QR Code from an Image | Quick Sort",
   metaDescription:
-    "Upload a photo or screenshot of a QR code and read its content free, right in your browser. No app, no camera permission needed.",
+    "Upload a photo or screenshot of a QR code and read its content free, right in your browser. No app to install, no camera permission needed.",
   h1: "QR Code Reader",
   intro:
     "Upload any image that contains a QR code - a photo or a screenshot - and read its decoded text instantly, with one click to copy it.",

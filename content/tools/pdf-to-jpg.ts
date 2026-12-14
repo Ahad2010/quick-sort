@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "pdf-to-jpg",
   title: "PDF to JPG - Convert Each Page to an Image | Quick Sort",
   metaDescription:
-    "Convert a PDF into JPG images, one per page, free and right in your browser. Download each page or all of them as a ZIP.",
+    "Convert a PDF into JPG images, one per page, free and right in your browser. Download each page alone, or all of them as one ZIP file.",
   h1: "PDF to JPG",
   intro:
     "Turn each page of a PDF into its own JPG image, right in your browser. Download pages one at a time, or all together as a ZIP.",

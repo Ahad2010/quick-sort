@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "image-editor",
   title: "Image Editor - Crop, Zoom & Adjust Photos | Quick Sort",
   metaDescription:
-    "Crop, zoom, rotate and adjust any photo right in your browser, free, then export as an image or a PDF. Nothing is ever uploaded.",
+    "Crop, zoom, rotate and adjust any photo right in your browser, free, then export as an image or a PDF - nothing is ever uploaded anywhere.",
   h1: "Image Editor",
   intro:
     "Upload a photo, zoom in and crop it to the shape you need, straighten or flip it, adjust brightness and contrast, then export it as an image or a PDF.",

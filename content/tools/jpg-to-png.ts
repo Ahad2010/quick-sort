@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "jpg-to-png",
   title: "JPG to PNG Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert JPG images to PNG for free. Nothing uploads to a server - the file is read and converted right in your browser.",
+    "Convert JPG images to PNG for free, up to 3 at once. Nothing uploads to a server - the file is read and converted right in your browser.",
   h1: "JPG to PNG Converter",
   intro:
     "Turn a JPG photo into a lossless PNG. Add up to 3 images, convert, and download - all without leaving this page.",

@@ -2,9 +2,9 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "markdown-to-pdf",
-  title: "Markdown to PDF Converter, Free | Quick Sort",
+  title: "Markdown to PDF Converter - Free & Private | Quick Sort",
   metaDescription:
-    "Turn Markdown into a formatted, editable PDF, free, right in your browser. Load your Markdown into a Word-like editor, adjust it, then convert.",
+    "Turn Markdown into a formatted, editable PDF, free, right in your browser. Load it into a Word-like editor, adjust it, then convert to PDF.",
   h1: "Markdown to PDF Converter",
   intro:
     "Paste or upload Markdown, load it into a Word-like editor to check or adjust the formatting, then turn it into a clean PDF with selectable text.",

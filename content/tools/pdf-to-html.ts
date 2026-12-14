@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "pdf-to-html",
   title: "PDF to HTML - Convert a PDF to Simple HTML | Quick Sort",
   metaDescription:
-    "Convert a PDF's text into a simple HTML document, free and right in your browser. Download the .html file or copy the markup.",
+    "Convert a PDF's text into a simple HTML document, free and right in your browser. Download the .html file, or copy the markup directly.",
   h1: "PDF to HTML",
   intro:
     "Turn a PDF's text into a simple, clean HTML document - one section per page - ready to drop into a web page or CMS.",

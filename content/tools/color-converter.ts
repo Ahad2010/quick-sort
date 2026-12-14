@@ -2,9 +2,9 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "color-converter",
-  title: "Color Converter - HEX, RGB, HSL | Quick Sort",
+  title: "Color Converter - HEX, RGB, HSL and More | Quick Sort",
   metaDescription:
-    "Convert a color between HEX, RGB, and HSL free, right in your browser, with a live swatch preview and one-click copy.",
+    "Convert a color between HEX, RGB and HSL free, right in your browser, with a live swatch preview, harmony schemes and one-click copy.",
   h1: "Color Converter",
   intro:
     "Type a color as hex, rgb(), or hsl(), and get all three forms back instantly, with a live swatch to check it. Nothing leaves your browser.",

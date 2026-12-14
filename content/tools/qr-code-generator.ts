@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "qr-code-generator",
-  title: "QR Code Generator - Free, No Sign-Up | Quick Sort",
+  title: "QR Code Generator - Free, No Sign-Up Needed | Quick Sort",
   metaDescription:
     "Generate a QR code from any text or URL free, right in your browser. Pick size, error correction and colors, then download as PNG or SVG.",
   h1: "QR Code Generator",

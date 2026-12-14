@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "merge-pdf",
   title: "Merge PDF - Combine PDF Files Free Online | Quick Sort",
   metaDescription:
-    "Combine multiple PDF files into one PDF, free, right in your browser. Drag to set the order, no sign up, no watermark.",
+    "Combine multiple PDF files into one PDF, free, right in your browser. Drag to set the page order - no sign up, no watermark, no upload.",
   h1: "Merge PDF",
   intro: "Combine multiple PDF files into a single document, in any order you choose - right in your browser, with nothing uploaded.",
   quickAnswer:

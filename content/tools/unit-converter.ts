@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "unit-converter",
   title: "Unit Converter - Length, Weight, Temperature | Quick Sort",
   metaDescription:
-    "Convert length, weight, and temperature units free, right in your browser - metric and imperial, instantly, no sign-in.",
+    "Convert length, weight, and temperature units free, right in your browser - metric and imperial, instantly, with no sign-in and no ads.",
   h1: "Unit Converter",
   intro:
     "Convert length, weight, or temperature between metric and imperial units instantly. Pick a category, enter a value, and read the result right away.",

@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "heic-to-jpg",
   title: "HEIC to JPG Converter - Free, in Your Browser | Quick Sort",
   metaDescription:
-    "Convert iPhone HEIC photos to JPG for free. Nothing uploads to a server - the file is read and converted right in your browser.",
+    "Convert iPhone HEIC photos to JPG for free, up to 3 at once. Nothing uploads to a server - the file is read and converted right in your browser.",
   h1: "HEIC to JPG Converter",
   intro:
     "Turn an iPhone HEIC photo into a JPG that opens everywhere - Windows, Android, old apps, anywhere JPG works. Add up to 3 photos, convert, and download.",
