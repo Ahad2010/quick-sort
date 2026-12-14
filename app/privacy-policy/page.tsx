@@ -38,8 +38,8 @@ export default function PrivacyPolicyPage() {
         {
           heading: "Information that may be collected automatically",
           paragraphs: [
-            "Like most websites, our hosting provider and any analytics or advertising service we use may automatically receive standard technical information when you visit - such as your IP address, browser type, device type, approximate location (derived from your IP address), the pages you visit, and referring/exit pages. This is standard web server and analytics log information, not something our tools read from your files.",
-            "If this site later carries advertising (for example, Google AdSense) or analytics, those providers may set cookies or use similar technologies to measure traffic and serve relevant ads, as described in our Cookie Policy.",
+            "Like most websites, our hosting provider automatically receives standard technical information on every visit - such as your IP address, browser type, device type, approximate location (derived from your IP address), the pages you visit, and referring/exit pages. This is standard web server log information, not something our tools read from your files.",
+            "This site does not currently run any analytics or advertising service. If we add one in future (for example, Google AdSense or an analytics tool), that service may also receive similar information and may set cookies, as described in our Cookie Policy.",
           ],
         },
         {
@@ -51,8 +51,8 @@ export default function PrivacyPolicyPage() {
         {
           heading: "Cookies and advertising",
           paragraphs: [
-            "We may use cookies for basic site functionality, and third-party vendors - including Google - may use cookies to serve ads based on your prior visits to this site or other sites. Google's use of advertising cookies enables it and its partners to serve ads based on your visits here and/or other sites on the internet.",
-            "You can opt out of personalised advertising by visiting Google's Ads Settings, and you can manage or disable cookies generally in your browser settings. See our Cookie Policy for details.",
+            "This site does not set any cookies today. Your cookie-consent choice itself is remembered using local storage on your own device (not a cookie), and nothing in that choice is sent to us. If we later add analytics or advertising, third-party vendors - including Google - may then use cookies to serve ads based on your visits to this and other sites, as described in our Cookie Policy.",
+            "Once any such service is active, you'll be able to opt out of personalised advertising by visiting Google's Ads Settings, and you can always manage or disable cookies generally in your browser settings.",
           ],
         },
         {

@@ -27,11 +27,11 @@ export default function CookiePolicyPage() {
         },
         {
           heading: "Cookies Quick Sort uses",
-          paragraphs: ["Quick Sort aims to use as few cookies as possible, since the tools themselves don't need an account or server-side session. Depending on what's active on the site at a given time, cookies may fall into these categories:"],
+          paragraphs: ["Quick Sort sets no cookies at all today - the tools themselves don't need an account or server-side session, and your cookie-consent choice is remembered using local storage on your own device instead of a cookie. If that changes, cookies on this site would fall into these categories:"],
           list: [
-            "Essential cookies - needed for basic site functionality (for example, remembering your cookie consent choice).",
-            "Analytics cookies - if enabled, help us understand how visitors use the site in aggregate, so we can improve it.",
-            "Advertising cookies - if this site carries advertising (for example, Google AdSense), Google and its partners may use cookies to serve ads based on your visits to this and other sites.",
+            "Essential - today this is local storage, not a cookie, used only to remember your consent choice. It stays on even if you reject the other two, since the site needs it to avoid asking you again on every page.",
+            "Analytics cookies - not active today. If we add an analytics tool and you accept it, it would help us understand how visitors use the site in aggregate, so we can improve it.",
+            "Advertising cookies - not active today. If this site later carries advertising (for example, Google AdSense) and you accept it, Google and its partners may use cookies to serve ads based on your visits to this and other sites.",
           ],
         },
         {
