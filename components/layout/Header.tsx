@@ -11,26 +11,18 @@ import { toolIcon } from "@/components/tools/toolIcons";
 import NewBadge from "@/components/tools/NewBadge";
 import Logo from "./Logo";
 
-const CONVERTER_CATEGORY_ORDER: ToolCategory[] = ["image", "pdf", "document"];
-const CONVERTER_CATEGORY_LABELS: Record<ToolCategory, string> = {
-  image: "Image Converters",
-  pdf: "PDF Tools",
-  document: "Document Converters",
-  utilities: "Text & Code Tools",
+const CATEGORY_HUB_HREF: Record<ToolCategory, string> = {
+  pdf: "/tools/pdf/",
+  image: "/tools/image/",
+  document: "/tools/document/",
+  utilities: "/tools/utilities/",
 };
-
-// The image category alone has far more published tools than PDF/document,
-// so one single "Image Converters" column runs much taller than the others.
-// Splitting it into a few short, named sub-groups keeps every dropdown
-// column about the same height, like Momentix's own multi-column menu -
-// a tool not listed here just falls back to the plain category label.
-const IMAGE_SUBGROUPS: { label: string; slugs: string[] }[] = [
-  { label: "Popular Formats", slugs: ["jpg-to-png", "png-to-jpg", "jpg-to-webp", "webp-to-jpg", "png-to-webp", "webp-to-png"] },
-  { label: "Other Formats", slugs: ["svg-to-png", "svg-to-jpg", "bmp-to-jpg", "avif-to-jpg", "avif-to-png", "avif-to-webp", "gif-to-png", "gif-to-jpg"] },
-  { label: "Encoding & Icons", slugs: ["image-to-base64", "base64-to-image", "image-to-ico", "convert-image-to-300-dpi"] },
-];
-
-type ConverterGroup = { id: string; label: string; category: ToolCategory; tools: ToolRegistryEntry[] };
+const CATEGORY_HUB_LABEL: Record<ToolCategory, string> = {
+  pdf: "PDF Tools",
+  image: "Image Tools",
+  document: "Document Converters",
+  utilities: "Utilities",
+};
 const CATEGORY_ACCENT_TEXT: Record<ToolCategory, string> = {
   image: "text-category-image",
   pdf: "text-category-pdf",
@@ -44,18 +36,73 @@ const CATEGORY_ACCENT_BG: Record<ToolCategory, string> = {
   utilities: "bg-category-utilities-tint",
 };
 
-type NavMenu = "tools" | "converters" | null;
+type NavMenu = "tools" | null;
 
 function matches(tool: ToolRegistryEntry, q: string) {
   return tool.name.toLowerCase().includes(q) || tool.aliases.some((a) => a.toLowerCase().includes(q));
 }
 
+/** Drops a " - Subtitle" tail so a long tool name fits one line in a narrow menu column. */
+function shortLabel(name: string) {
+  return name.split(" - ")[0];
+}
+
+/** One menu column: an optional heading (linked to the category hub) plus its tool list. */
+function MenuColumn({
+  heading,
+  category,
+  tools,
+  onNavigate,
+}: {
+  heading?: string;
+  category: ToolCategory;
+  tools: ToolRegistryEntry[];
+  onNavigate: () => void;
+}) {
+  const accentText = CATEGORY_ACCENT_TEXT[category];
+  const accentBg = CATEGORY_ACCENT_BG[category];
+  return (
+    <div className="min-w-0">
+      {heading && (
+        <Link
+          href={CATEGORY_HUB_HREF[category]}
+          onClick={onNavigate}
+          className={`group mb-2 inline-flex items-center gap-1 font-heading text-xs font-bold uppercase tracking-wide transition-colors hover:underline ${accentText}`}
+        >
+          {heading}
+          <ArrowRight className="h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+        </Link>
+      )}
+      <ul className="flex flex-col gap-0.5">
+        {tools.map((tool) => {
+          const Icon = toolIcon(tool.icon);
+          return (
+            <li key={tool.slug}>
+              <Link
+                href={`/${tool.slug}/`}
+                onClick={onNavigate}
+                title={tool.name}
+                className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-ink transition-colors hover:bg-surface-raised hover:text-primary"
+              >
+                <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${accentBg} ${accentText}`}>
+                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+                <span className="truncate">{shortLabel(tool.name)}</span>
+                {tool.isNew && <NewBadge />}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 /**
- * Site header: logo, a "Tools" dropdown (utility tools) and a "Converters"
- * dropdown (grouped by category: image/PDF/document) on desktop - same two-
- * menu structure as Momentix's SiteHeader - plus a slide-in mobile drawer
- * where each of those is its own collapsible accordion section, in our own
- * colors and fonts. Only ever lists tools that are actually published
+ * Site header: logo, one "Tools" mega menu (balanced columns - PDF, Image
+ * split into 2, Document, Utilities - each heading linking to its category
+ * hub) and a slide-in mobile drawer with the same 4 categories as
+ * collapsible sections. Only ever lists tools that are actually published
  * (CLAUDE.md: the menu must never link to a tool that doesn't work), read
  * straight from tools/registry.ts.
  */
@@ -63,9 +110,8 @@ export default function Header() {
   const pathname = usePathname();
   const [openMenu, setOpenMenu] = useState<NavMenu>(null);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [mobileSection, setMobileSection] = useState<NavMenu>(null);
-  const [toolsQuery, setToolsQuery] = useState("");
-  const [convertersQuery, setConvertersQuery] = useState("");
+  const [mobileToolsOpen, setMobileToolsOpen] = useState(false);
+  const [query, setQuery] = useState("");
   const reducedMotion = useReducedMotion();
   const headerRef = useRef<HTMLElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -80,56 +126,25 @@ export default function Header() {
   };
   const tools = publishedTools();
 
+  const pdfTools = useMemo(() => newFirst(tools.filter((tool) => tool.category === "pdf")), [tools]);
+  const imageTools = useMemo(() => newFirst(tools.filter((tool) => tool.category === "image")), [tools]);
+  const documentTools = useMemo(() => newFirst(tools.filter((tool) => tool.category === "document")), [tools]);
   const utilityTools = useMemo(() => newFirst(tools.filter((tool) => tool.category === "utilities")), [tools]);
-  const onToolsPage = utilityTools.some((tool) => pathname === `/${tool.slug}/`);
-  const onConvertersPage = tools.some((tool) => tool.category !== "utilities" && pathname === `/${tool.slug}/`);
-  const converterGroups = useMemo(() => {
-    const byCategory = new Map<ToolCategory, ToolRegistryEntry[]>();
-    for (const tool of tools) {
-      if (tool.category === "utilities") continue;
-      const list = byCategory.get(tool.category) ?? [];
-      list.push(tool);
-      byCategory.set(tool.category, list);
-    }
 
-    const groups: ConverterGroup[] = [];
-    for (const category of CONVERTER_CATEGORY_ORDER) {
-      const items = byCategory.get(category);
-      if (!items) continue;
-      if (category === "image") {
-        const remaining = new Set(items.map((tool) => tool.slug));
-        for (const subgroup of IMAGE_SUBGROUPS) {
-          const subTools = subgroup.slugs
-            .map((slug) => items.find((tool) => tool.slug === slug))
-            .filter((tool): tool is ToolRegistryEntry => !!tool);
-          for (const tool of subTools) remaining.delete(tool.slug);
-          if (subTools.length > 0) {
-            groups.push({ id: `${category}-${subgroup.label}`, label: subgroup.label, category, tools: newFirst(subTools) });
-          }
-        }
-        const leftover = items.filter((tool) => remaining.has(tool.slug));
-        if (leftover.length > 0) {
-          groups.push({ id: `${category}-more`, label: "More", category, tools: newFirst(leftover) });
-        }
-      } else {
-        groups.push({ id: category, label: CONVERTER_CATEGORY_LABELS[category], category, tools: newFirst(items) });
-      }
-    }
-    return groups;
-  }, [tools]);
-  const converterTools = useMemo(() => converterGroups.flatMap((group) => group.tools), [converterGroups]);
+  // Image has far more tools than the others, so it's split into 2 even
+  // columns instead of one tall one - keeps all 5 columns a similar height.
+  const imageHalf = Math.ceil(imageTools.length / 2);
+  const imageColumnA = imageTools.slice(0, imageHalf);
+  const imageColumnB = imageTools.slice(imageHalf);
 
-  const filteredUtilities = useMemo(() => {
-    const q = toolsQuery.trim().toLowerCase();
+  const allTools = useMemo(() => [...pdfTools, ...imageTools, ...documentTools, ...utilityTools], [pdfTools, imageTools, documentTools, utilityTools]);
+  const onToolsPage = allTools.some((tool) => pathname === `/${tool.slug}/`);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
     if (!q) return null;
-    return utilityTools.filter((tool) => matches(tool, q));
-  }, [utilityTools, toolsQuery]);
-
-  const filteredConverters = useMemo(() => {
-    const q = convertersQuery.trim().toLowerCase();
-    if (!q) return null;
-    return converterTools.filter((tool) => matches(tool, q));
-  }, [converterTools, convertersQuery]);
+    return allTools.filter((tool) => matches(tool, q));
+  }, [allTools, query]);
 
   useEffect(() => {
     return () => {
@@ -165,9 +180,8 @@ export default function Header() {
   const closeAll = () => {
     setOpenMenu(null);
     setDrawerOpen(false);
-    setMobileSection(null);
-    setToolsQuery("");
-    setConvertersQuery("");
+    setMobileToolsOpen(false);
+    setQuery("");
   };
 
   // Underline that sits under the label and grows in from the center on
@@ -210,7 +224,7 @@ export default function Header() {
                 aria-expanded={openMenu === "tools"}
                 aria-haspopup="true"
                 aria-controls="tools-menu"
-                onClick={() => setOpenMenu((v) => (v === "tools" ? null : "tools"))}
+                onClick={() => setOpenMenu("tools")}
                 className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                   onToolsPage ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
                 }`}
@@ -230,108 +244,23 @@ export default function Header() {
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -6 }}
                     transition={{ duration: reducedMotion ? 0 : 0.15 }}
-                    className="absolute left-0 top-full z-10 mt-2 w-[min(90vw,320px)] rounded-2xl border border-border-decorative bg-surface p-5 shadow-[0_16px_48px_rgba(31,36,39,0.14)]"
+                    className="absolute left-1/2 top-full z-10 mt-2 w-[min(95vw,1180px)] -translate-x-1/2 rounded-2xl border border-border-decorative bg-surface p-5 shadow-[0_16px_48px_rgba(31,36,39,0.14)]"
                   >
                     <label className="mb-4 flex items-center gap-2 rounded-[10px] border border-border-control bg-surface-raised px-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
                       <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
-                      <span className="sr-only">Search tools</span>
+                      <span className="sr-only">Search all tools</span>
                       <input
                         autoFocus
-                        value={toolsQuery}
-                        onChange={(e) => setToolsQuery(e.target.value)}
-                        placeholder="Search tools..."
-                        className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-text-muted"
-                      />
-                    </label>
-                    <ul className="qs-scroll flex max-h-80 flex-col gap-0.5 overflow-y-auto pr-1">
-                      {(filteredUtilities ?? utilityTools).map((tool) => {
-                        const Icon = toolIcon(tool.icon);
-                        return (
-                          <li key={tool.slug}>
-                            <Link
-                              href={`/${tool.slug}/`}
-                              onClick={closeAll}
-                              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-sm text-ink transition-colors hover:bg-category-utilities-tint hover:text-category-utilities"
-                            >
-                              <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-category-utilities-tint text-category-utilities">
-                                <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                              </span>
-                              {tool.name}
-                              {tool.isNew && <NewBadge />}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                      {filteredUtilities && filteredUtilities.length === 0 && (
-                        <li className="px-3 py-2 text-sm text-text-muted">No tools match &quot;{toolsQuery}&quot;.</li>
-                      )}
-                    </ul>
-                    <Link
-                      href="/tools/"
-                      onClick={closeAll}
-                      className="mt-3 block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:underline"
-                    >
-                      View all tools &rarr;
-                    </Link>
-                    <Link
-                      href="/tools/utilities/"
-                      onClick={closeAll}
-                      className="block rounded-lg px-3 py-2 text-xs font-medium text-text-muted hover:text-primary"
-                    >
-                      Utilities hub &rarr;
-                    </Link>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            <div
-              className="relative"
-              onMouseEnter={() => openOnHover("converters")}
-              onMouseLeave={scheduleHoverClose}
-            >
-              <button
-                type="button"
-                aria-expanded={openMenu === "converters"}
-                aria-haspopup="true"
-                aria-controls="converters-menu"
-                onClick={() => setOpenMenu((v) => (v === "converters" ? null : "converters"))}
-                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-3 after:-bottom-0.5 after:h-0.5 after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-200 hover:after:scale-x-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
-                  onConvertersPage ? "text-primary after:scale-x-100" : "text-ink hover:text-primary"
-                }`}
-              >
-                Converters
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform ${openMenu === "converters" ? "rotate-180" : ""}`}
-                  aria-hidden="true"
-                />
-              </button>
-
-              <AnimatePresence>
-                {openMenu === "converters" && (
-                  <motion.div
-                    id="converters-menu"
-                    initial={{ opacity: 0, y: -6 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -6 }}
-                    transition={{ duration: reducedMotion ? 0 : 0.15 }}
-                    className="absolute left-1/2 top-full z-10 mt-2 w-[min(94vw,820px)] -translate-x-1/2 rounded-2xl border border-border-decorative bg-surface p-5 shadow-[0_16px_48px_rgba(31,36,39,0.14)]"
-                  >
-                    <label className="mb-4 flex items-center gap-2 rounded-[10px] border border-border-control bg-surface-raised px-3 py-2 focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus">
-                      <Search className="h-4 w-4 shrink-0 text-text-muted" aria-hidden="true" />
-                      <span className="sr-only">Search converters</span>
-                      <input
-                        autoFocus
-                        value={convertersQuery}
-                        onChange={(e) => setConvertersQuery(e.target.value)}
-                        placeholder="Search converters..."
+                        value={query}
+                        onChange={(e) => setQuery(e.target.value)}
+                        placeholder="Search all tools..."
                         className="w-full bg-transparent text-sm text-ink outline-none placeholder:text-text-muted"
                       />
                     </label>
 
-                    {filteredConverters ? (
-                      <ul className="qs-scroll grid max-h-80 grid-cols-1 gap-1 overflow-y-auto pr-1 sm:grid-cols-2">
-                        {filteredConverters.map((tool) => {
+                    {filtered ? (
+                      <ul className="qs-scroll grid max-h-[50vh] grid-cols-1 gap-1 overflow-y-auto pr-1 sm:grid-cols-3">
+                        {filtered.map((tool) => {
                           const Icon = toolIcon(tool.icon);
                           const accentText = CATEGORY_ACCENT_TEXT[tool.category];
                           const accentBg = CATEGORY_ACCENT_BG[tool.category];
@@ -345,71 +274,35 @@ export default function Header() {
                                 <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${accentBg} ${accentText}`}>
                                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
                                 </span>
-                                {tool.name}
+                                <span className="truncate">{tool.name}</span>
                                 {tool.isNew && <NewBadge />}
                               </Link>
                             </li>
                           );
                         })}
-                        {filteredConverters.length === 0 && (
-                          <li className="col-span-2 px-3 py-2 text-sm text-text-muted">
-                            No converters match &quot;{convertersQuery}&quot;.
+                        {filtered.length === 0 && (
+                          <li className="col-span-3 px-3 py-2 text-sm text-text-muted">
+                            No tools match &quot;{query}&quot;.
                           </li>
                         )}
                       </ul>
                     ) : (
-                      <div className="qs-scroll grid max-h-[70vh] grid-cols-2 gap-x-6 gap-y-5 overflow-y-auto pr-1 sm:grid-cols-4">
-                        {converterGroups.map((group) => {
-                          const accentText = CATEGORY_ACCENT_TEXT[group.category];
-                          const accentBg = CATEGORY_ACCENT_BG[group.category];
-                          return (
-                            <div key={group.id}>
-                              <h3 className={`mb-2 font-heading text-xs font-bold uppercase tracking-wide ${accentText}`}>
-                                {group.label}
-                              </h3>
-                              <ul className="flex flex-col gap-0.5">
-                                {group.tools.map((tool) => {
-                                  const Icon = toolIcon(tool.icon);
-                                  return (
-                                    <li key={tool.slug}>
-                                      <Link
-                                        href={`/${tool.slug}/`}
-                                        onClick={closeAll}
-                                        className="flex items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-ink transition-colors hover:bg-primary-soft hover:text-primary"
-                                      >
-                                        <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md ${accentBg} ${accentText}`}>
-                                          <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                                        </span>
-                                        {tool.name}
-                                        {tool.isNew && <NewBadge />}
-                                      </Link>
-                                    </li>
-                                  );
-                                })}
-                              </ul>
-                            </div>
-                          );
-                        })}
+                      <div className="qs-scroll grid max-h-[50vh] grid-cols-2 gap-x-5 gap-y-5 overflow-y-auto pr-1 sm:grid-cols-5">
+                        <MenuColumn heading={CATEGORY_HUB_LABEL.pdf} category="pdf" tools={pdfTools} onNavigate={closeAll} />
+                        <MenuColumn heading={CATEGORY_HUB_LABEL.image} category="image" tools={imageColumnA} onNavigate={closeAll} />
+                        <MenuColumn category="image" tools={imageColumnB} onNavigate={closeAll} />
+                        <MenuColumn heading={CATEGORY_HUB_LABEL.document} category="document" tools={documentTools} onNavigate={closeAll} />
+                        <MenuColumn heading={CATEGORY_HUB_LABEL.utilities} category="utilities" tools={utilityTools} onNavigate={closeAll} />
                       </div>
                     )}
+
                     <Link
                       href="/tools/"
                       onClick={closeAll}
                       className="mt-4 block rounded-lg px-3 py-2 text-sm font-semibold text-primary hover:underline"
                     >
-                      View all converters &rarr;
+                      All tools &rarr;
                     </Link>
-                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 px-3 pb-1 text-xs font-medium text-text-muted">
-                      <Link href="/tools/pdf/" onClick={closeAll} className="hover:text-primary">
-                        PDF hub &rarr;
-                      </Link>
-                      <Link href="/tools/image/" onClick={closeAll} className="hover:text-primary">
-                        Image hub &rarr;
-                      </Link>
-                      <Link href="/tools/document/" onClick={closeAll} className="hover:text-primary">
-                        Document hub &rarr;
-                      </Link>
-                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -526,19 +419,19 @@ export default function Header() {
                 <div className="border-t border-border-decorative pt-1">
                   <button
                     type="button"
-                    aria-expanded={mobileSection === "tools"}
+                    aria-expanded={mobileToolsOpen}
                     aria-controls="mobile-tools-section"
-                    onClick={() => setMobileSection((v) => (v === "tools" ? null : "tools"))}
+                    onClick={() => setMobileToolsOpen((v) => !v)}
                     className="flex w-full items-center justify-between rounded-lg px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
                   >
                     Tools
                     <ChevronDown
-                      className={`h-4 w-4 transition-transform ${mobileSection === "tools" ? "rotate-180" : ""}`}
+                      className={`h-4 w-4 transition-transform ${mobileToolsOpen ? "rotate-180" : ""}`}
                       aria-hidden="true"
                     />
                   </button>
                   <AnimatePresence initial={false}>
-                    {mobileSection === "tools" && (
+                    {mobileToolsOpen && (
                       <motion.div
                         id="mobile-tools-section"
                         initial={{ height: 0, opacity: 0 }}
@@ -547,65 +440,27 @@ export default function Header() {
                         transition={{ duration: reducedMotion ? 0 : 0.18 }}
                         className="overflow-hidden"
                       >
-                        <div className="flex flex-col gap-0.5 py-1 pl-2">
-                          {utilityTools.map((tool) => {
-                            const Icon = toolIcon(tool.icon);
-                            return (
-                              <Link
-                                key={tool.slug}
-                                href={`/${tool.slug}/`}
-                                onClick={closeAll}
-                                className="flex items-center gap-2.5 rounded-lg px-2 py-2.5 text-sm text-ink transition-colors hover:bg-surface-raised"
-                              >
-                                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md bg-category-utilities-tint text-category-utilities">
-                                  <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                                </span>
-                                {tool.name}
-                                {tool.isNew && <NewBadge />}
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </div>
-
-                <div className="border-t border-border-decorative pt-1">
-                  <button
-                    type="button"
-                    aria-expanded={mobileSection === "converters"}
-                    aria-controls="mobile-converters-section"
-                    onClick={() => setMobileSection((v) => (v === "converters" ? null : "converters"))}
-                    className="flex w-full items-center justify-between rounded-lg px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
-                  >
-                    Converters
-                    <ChevronDown
-                      className={`h-4 w-4 transition-transform ${mobileSection === "converters" ? "rotate-180" : ""}`}
-                      aria-hidden="true"
-                    />
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {mobileSection === "converters" && (
-                      <motion.div
-                        id="mobile-converters-section"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: reducedMotion ? 0 : 0.18 }}
-                        className="overflow-hidden"
-                      >
                         <div className="flex flex-col gap-3 py-1 pl-2">
-                          {converterGroups.map((group) => {
-                            const accentText = CATEGORY_ACCENT_TEXT[group.category];
-                            const accentBg = CATEGORY_ACCENT_BG[group.category];
+                          {([
+                            { category: "pdf" as const, tools: pdfTools },
+                            { category: "image" as const, tools: imageTools },
+                            { category: "document" as const, tools: documentTools },
+                            { category: "utilities" as const, tools: utilityTools },
+                          ]).map(({ category, tools: categoryTools }) => {
+                            const accentText = CATEGORY_ACCENT_TEXT[category];
+                            const accentBg = CATEGORY_ACCENT_BG[category];
                             return (
-                              <div key={group.id}>
-                                <h3 className={`mb-1 font-heading text-[11px] font-bold uppercase tracking-wide ${accentText}`}>
-                                  {group.label}
-                                </h3>
+                              <div key={category}>
+                                <Link
+                                  href={CATEGORY_HUB_HREF[category]}
+                                  onClick={closeAll}
+                                  className={`mb-1 inline-flex items-center gap-1 font-heading text-[11px] font-bold uppercase tracking-wide hover:underline ${accentText}`}
+                                >
+                                  {CATEGORY_HUB_LABEL[category]}
+                                  <ArrowRight className="h-3 w-3 shrink-0" aria-hidden="true" />
+                                </Link>
                                 <div className="flex flex-col gap-0.5">
-                                  {group.tools.map((tool) => {
+                                  {categoryTools.map((tool) => {
                                     const Icon = toolIcon(tool.icon);
                                     return (
                                       <Link
@@ -639,20 +494,6 @@ export default function Header() {
                 >
                   All tools
                 </Link>
-                <div className="flex flex-wrap gap-x-4 gap-y-1 px-2 pb-2 text-xs font-medium text-text-muted">
-                  <Link href="/tools/pdf/" onClick={closeAll} className="hover:text-primary">
-                    PDF hub
-                  </Link>
-                  <Link href="/tools/image/" onClick={closeAll} className="hover:text-primary">
-                    Image hub
-                  </Link>
-                  <Link href="/tools/document/" onClick={closeAll} className="hover:text-primary">
-                    Document hub
-                  </Link>
-                  <Link href="/tools/utilities/" onClick={closeAll} className="hover:text-primary">
-                    Utilities hub
-                  </Link>
-                </div>
                 <Link
                   href="/about/"
                   onClick={closeAll}
