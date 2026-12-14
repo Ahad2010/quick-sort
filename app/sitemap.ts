@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { publishedTools } from "@/tools/registry";
+import { toolContentBySlug } from "@/content/tools";
 import { absoluteUrl } from "@/config/site";
 
 export const dynamic = "force-static";
@@ -23,11 +24,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: path === "/" ? 1 : path === "/tools/" ? 0.9 : 0.3,
     })),
-    ...publishedTools().map((tool) => ({
-      url: absoluteUrl(`/${tool.slug}/`),
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.8,
-    })),
+    ...publishedTools().map((tool) => {
+      const updated = toolContentBySlug(tool.slug)?.updated;
+      return {
+        url: absoluteUrl(`/${tool.slug}/`),
+        lastModified: updated ? new Date(`${updated}T00:00:00.000Z`) : lastModified,
+        changeFrequency: "monthly" as const,
+        priority: 0.8,
+      };
+    }),
   ];
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedTools, toolBySlug } from "@/tools/registry";
@@ -47,6 +48,31 @@ const CATEGORY_GLOW: Record<ToolRegistryEntry["category"], string> = {
   document: "bg-category-document-tint",
   utilities: "bg-category-utilities-tint",
 };
+
+/**
+ * Renders a guide paragraph, turning a simple `[link words](/slug/)` marker
+ * into a real internal <Link> so guide text can point a reader at another
+ * tool page without the paragraph type needing to become JSX. Plain text
+ * with no marker renders exactly as before.
+ */
+function renderParagraph(text: string) {
+  const linkPattern = /\[([^\]]+)\]\((\/[a-z0-9-]+\/)\)/g;
+  const parts: ReactNode[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+  let key = 0;
+  while ((match = linkPattern.exec(text)) !== null) {
+    if (match.index > lastIndex) parts.push(text.slice(lastIndex, match.index));
+    parts.push(
+      <Link key={key++} href={match[2]} className="text-primary underline underline-offset-2 hover:text-primary-hover">
+        {match[1]}
+      </Link>,
+    );
+    lastIndex = match.index + match[0].length;
+  }
+  if (lastIndex < text.length) parts.push(text.slice(lastIndex));
+  return parts;
+}
 
 /**
  * The "from" and "to" format labels for a tool's hero badge pair, or null
@@ -379,7 +405,7 @@ export default async function ToolPage({
             <h2 className="break-words font-heading text-xl font-bold text-ink">{guideSection.heading}</h2>
             <div className="mt-3 flex flex-col gap-3 text-text-muted">
               {guideSection.paragraphs.map((paragraph, pIndex) => (
-                <p key={pIndex} className="break-words">{paragraph}</p>
+                <p key={pIndex} className="break-words">{renderParagraph(paragraph)}</p>
               ))}
             </div>
 

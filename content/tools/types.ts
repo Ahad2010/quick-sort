@@ -40,4 +40,11 @@ export type ToolContent = {
   guideSections: GuideSection[];
   /** 5-6 questions, 30-50 words per answer (docs/CONTENT-BLUEPRINT.md). */
   faq: { question: string; answer: string }[];
+  /**
+   * ISO date (YYYY-MM-DD) this page's own content was last really rewritten.
+   * Optional - only set it when the content actually changes, so sitemap.xml's
+   * per-page lastmod stays honest instead of moving on every deploy (see
+   * app/sitemap.ts and docs/SEO-AUDIT.md, M5).
+   */
+  updated?: string;
 };
