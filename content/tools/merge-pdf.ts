@@ -21,7 +21,7 @@ const content: ToolContent = {
   ],
   limits: [
     "Up to 3 files per batch, 50 MB per file.",
-    "Up to 200 pages are processed per PDF.",
+    "Every page from every file is kept - there's no page-count cap on merging, unlike this site's PDF-to-image and PDF-to-text tools.",
     "Password-protected PDFs aren't supported - remove the password first.",
   ],
   guideSections: [
