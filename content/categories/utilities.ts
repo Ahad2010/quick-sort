@@ -18,13 +18,13 @@ const content: CategoryContent = {
     {
       heading: "You're converting a color, a unit, or checking the time",
       paragraph:
-        "Color Converter moves a color between HEX, RGB and HSL with a live swatch. Unit Converter handles length, weight and temperature between metric and imperial. Timestamp Converter turns a Unix timestamp into a readable date and back, and World Clock compares the current time across time zones.",
+        "Color Converter moves a color between HEX, RGB and HSL with a live swatch. Unit Converter handles length, weight and temperature between metric and imperial. Timestamp Converter turns a Unix timestamp into a readable date and back, and World Clock shows Pakistan time as a fixed base and compares it live against any other countries you add.",
       tools: ["color-converter", "unit-converter", "timestamp-converter", "world-clock"],
     },
     {
       heading: "You need a QR code, a text-case fix, or a font preview",
       paragraph:
-        "QR Code Generator makes a scannable QR code from text or a link, and QR Code Reader decodes one from an uploaded photo or screenshot. Case Converter switches text between UPPERCASE, lowercase, Title Case and camelCase, and Font Maker previews how your own text looks in different fonts before you use them elsewhere.",
+        "QR Code Generator makes a scannable QR code from text or a link, and QR Code Reader decodes one from an uploaded photo or screenshot. Case Converter shows your text in all 8 common cases at once - UPPER, lower, Title, Sentence, camelCase, PascalCase, snake_case and kebab-case - each with its own copy button, and Font Maker previews how your own text looks in different fonts before you use them elsewhere.",
       tools: ["qr-code-generator", "qr-code-reader", "case-converter", "font-maker"],
     },
   ],
@@ -42,7 +42,7 @@ const content: CategoryContent = {
     {
       question: "Does Timestamp Converter handle time zones?",
       answer:
-        "Timestamp Converter itself converts between a Unix timestamp and your device's local time. For comparing the same moment across several time zones, use World Clock alongside it.",
+        "Timestamp Converter itself converts between a Unix timestamp and your device's local time. World Clock covers time zones separately, comparing any countries you add against a fixed Pakistan-time base.",
     },
     {
       question: "Is anything I type into these tools sent anywhere?",

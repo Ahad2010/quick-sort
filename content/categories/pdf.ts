@@ -24,7 +24,7 @@ const content: CategoryContent = {
     {
       heading: "You're combining or breaking apart PDF files",
       paragraph:
-        "Merge PDF stitches up to several PDFs together in the order you set, keeping every page from every file with no page-count limit. Split PDF goes the other way, pulling chosen pages out of one PDF into their own file or files.",
+        "Merge PDF stitches up to 3 PDF files together in the order you set, keeping every page from every file with no page-count limit. Split PDF goes the other way: it turns every page of one PDF into its own single-page PDF file, downloadable one at a time or together as a ZIP.",
       tools: ["merge-pdf", "split-pdf"],
     },
   ],
@@ -37,7 +37,7 @@ const content: CategoryContent = {
     {
       question: "Can I merge several PDFs and then split the result back apart later?",
       answer:
-        "Yes. Merge PDF combines files in the page order you choose, and Split PDF can pull any range of pages back out of that merged file (or any other PDF) whenever you need to.",
+        "Yes. Merge PDF combines up to 3 files in the page order you choose, and Split PDF can then turn every page of that merged file - or any other PDF - into its own single-page PDF whenever you need to.",
     },
     {
       question: "How big a PDF can I use with these tools?",

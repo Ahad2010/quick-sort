@@ -24,7 +24,7 @@ const content: CategoryContent = {
     {
       heading: "You need to edit, shrink or prepare an image for printing or code",
       paragraph:
-        "Image Editor crops, zooms and makes basic adjustments before you export. Image Compressor shrinks a file's size without changing its format. Convert Image to 300 DPI sets print-ready resolution, and Image to ICO makes a favicon or app icon. Image to Base64 and Base64 to Image turn a picture into text you can paste into CSS, HTML or JSON, and back again.",
+        "Image Editor crops, zooms and makes basic adjustments before you export. Image Compressor re-encodes your image as JPG or WEBP at a quality level you choose, to shrink its file size. Convert Image to 300 DPI sets print-ready resolution, and Image to ICO makes a favicon or app icon. Image to Base64 and Base64 to Image turn a picture into text you can paste into CSS, HTML or JSON, and back again.",
       tools: ["image-editor", "image-compressor", "convert-image-to-300-dpi", "image-to-ico", "image-to-base64", "base64-to-image"],
     },
     {
@@ -48,7 +48,7 @@ const content: CategoryContent = {
     {
       question: "Can I compress an image and change its format in one step?",
       answer:
-        "Not in a single tool right now - Image Compressor keeps the file's existing format while shrinking its size, and a format converter like JPG to WEBP changes format without a dedicated compression step (though WEBP output is usually smaller than JPG at the same quality).",
+        "Yes, if your target format is JPG or WEBP - Image Compressor lets you pick either as the output format while you set the quality level, so a PNG or other image going in can come out as a smaller JPG or WEBP in one step. For any other target format, use a named converter like PNG to WEBP first.",
     },
     {
       question: "How many images can I convert at once, and how big can they be?",
