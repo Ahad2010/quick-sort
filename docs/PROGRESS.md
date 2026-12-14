@@ -1007,3 +1007,76 @@ breakpoint, with buttons kept at the 48 px design-system height. Consent
 Mode's inline boot script is unchanged. Typecheck, lint, 29/29 tests and
 a full production build all passed. Squash-merged into main; re-run
 PageSpeed Insights on the live deploy to confirm the real number.
+
+## 2026-12-14: Batch A-C (thin-page rewrites, SEO fixes, category hubs)
+
+- **Batch A**: rewrote the remaining thin tool pages and fixed real
+  claim/code mismatches found while rewriting them. Merged into main.
+- **Batch B**: fixed 17 tool titles/descriptions to the 50-60 char
+  title / 130-155 char description rule, and raised 15 tools under the
+  3-inbound-link minimum via `related[]` edits in `tools/registry.ts`.
+  Merged into main, confirmed on `origin/main`.
+- **Batch C**: built the 4 category hub pages (`/tools/pdf/`,
+  `/tools/image/`, `/tools/document/`, `/tools/utilities/`) via
+  `app/tools/[category]/page.tsx` + `content/categories/*.ts`, linked
+  from the header, footer and `/tools/`, added to `app/sitemap.ts`. Ran
+  the same title/description/H1/canonical/schema check on the non-tool
+  pages (home, `/tools/`, about, contact, 4 legal pages): fixed 7
+  titles + 2 descriptions, added missing `BreadcrumbList` JSON-LD to
+  all 4 legal pages. Owner caught 2 factual mismatches on the PDF hub
+  (Split PDF's "pulls chosen pages" claim - it actually turns every
+  page into its own file; Merge PDF's vague "up to several" - the real
+  limit is 3 files) - fixed both, plus 3 more found the same way while
+  auditing the other 3 hubs (Case Converter shows all 8 cases at once,
+  not 4; World Clock's base is a fixed Pakistan time, not generic;
+  Image Compressor lets you choose JPG/WEBP output, it doesn't "keep
+  the existing format"). Merged into main, confirmed on `origin/main`.
+- **Legal pages accuracy pass**: audited About, Cookie Policy and
+  Privacy Policy against the real code (`grep` for `document.cookie`/
+  `set-cookie`, installed packages, service worker, dynamic `import()`
+  usage) and fixed 3 overstated claims: no cookies or analytics/ads
+  service are active today (the consent choice itself is `localStorage`,
+  not a cookie), and the site needs the network once per tool, briefly,
+  to fetch that tool's code-split chunk - it isn't fully offline before
+  that. Merged into main, confirmed on `origin/main`.
+- **Header mega-menu rebuild**: replaced the separate Tools/Converters
+  dropdowns (which produced a large blank area because 6 uneven-height
+  groups were forced into a 4-column grid) with one "Tools" dropdown:
+  5 balanced columns (PDF, Image split into 2, Document, Utilities),
+  each heading linking to its category hub in the category's accent
+  color, long tool names no longer wrap, an "All tools" link at the
+  bottom, fits 1366x768 without page-level scrolling. Also fixed a real
+  bug while building this: hovering opened the menu, then the click
+  handler's own toggle immediately closed it again. Removed `isNew`
+  from 28 over-used registry entries, kept it on 15 genuinely recent
+  tools. Merged into main, confirmed on `origin/main`.
+- **Batch D**: added `/help/` (every published tool grouped by
+  category, one-line description + link each, plus common questions -
+  file limits, privacy, mobile, download problems - pulling the real
+  `MAX_FILES_PER_BATCH`/`MAX_FILE_SIZE_MB`/`MAX_PDF_PAGES` values from
+  `config/limits.ts`) and `/guides/` + 5 guides (`content/guides/*.ts`):
+  how to merge PDF files, turn photos into one PDF, open iPhone HEIC
+  photos on Windows, shrink photos for email, and open a CSV as a real
+  Excel workbook - each grounded in the same tool-engine facts already
+  verified for the category hubs. Added Guides/Help to the footer and
+  sitemap, and "help" to the registry's reserved-slug list. Merged into
+  main, confirmed on `origin/main`.
+
+### Pending / still open
+
+- **Legal pages - needs the owner to confirm, not something code can
+  answer**: (1) the contact form's stated reply time ("usually within a
+  couple of days") is an operational promise, not verifiable from code;
+  (2) Terms' "Governing law" section is deliberately left vague (no
+  named jurisdiction) - say if a specific country/state should be
+  named; (3) no registered business name or address appears anywhere in
+  the codebase (confirmed via grep) - say if real company details
+  should be added; (4) Resend's own data-retention policy for sent/
+  received contact-form emails can't be verified from this repo; (5)
+  most importantly, whether Vercel's dashboard has "Web Analytics" or
+  "Speed Insights" switched on for this project outside the repo's own
+  code - if either is on, the Cookie Policy/Privacy Policy's current
+  "no analytics active today" wording would need to change, and this
+  can only be checked in the Vercel dashboard itself, not from here.
+- No other Batch E work has been scoped yet - next steps need the
+  owner's direction once the above is confirmed.
