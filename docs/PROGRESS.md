@@ -1256,3 +1256,34 @@ Owner-reported bugs from screenshots, fixed and merged into
 Typecheck, lint, 29/29 tests and a full production build passed.
 Playwright-verified both fixes at a 390x844 mobile viewport before
 merging into `origin/main`.
+
+## 2026-12-14 - contact form: fixed fake "Message sent" with no Resend activity
+
+Owner reported `/contact/` showing "Message sent" with nothing arriving
+in Resend and no API key activity at all - meaning Resend was never
+even called.
+
+**Cause:** the hidden honeypot field in `ContactForm.tsx` was labelled
+"Company". Browser and password-manager autofill (Chrome, LastPass,
+Dashlane, etc.) reads the raw label text even when the field is
+visually hidden/`aria-hidden`, and "Company" is a common saved-profile
+field - so autofill was silently filling it in for real people. The
+honeypot check in `app/api/contact/route.ts` runs first and returns
+`{ ok: true }` immediately, before ever calling Resend, which is why
+the UI showed success while Resend logged nothing.
+
+Fixed:
+- Renamed the honeypot's label from "Company" to "Leave this field
+  blank" - a phrase no autofill profile matches - so it only catches
+  bots that blindly fill every field, not real users with saved
+  profiles.
+- `route.ts` now checks the Resend response body for a real message
+  `id`, not just an OK status, before reporting success.
+- Added `console.warn`/`console.error` logging for every path that was
+  silently swallowing a message (honeypot tripped, missing
+  `RESEND_API_KEY`, Resend returned a non-OK status, Resend returned OK
+  with no id, the fetch itself threw) - each logs only a generic reason
+  and status code, never the sender's name, email or message text.
+
+Typecheck, lint, 29/29 tests and a full production build passed before
+merging into `origin/main`.

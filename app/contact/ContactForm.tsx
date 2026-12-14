@@ -161,10 +161,15 @@ export default function ContactForm() {
         {fieldError("message")}
       </div>
 
-      {/* Honeypot: hidden from people and screen readers; bots fill it in. */}
+      {/* Honeypot: hidden from people and screen readers; bots fill it in.
+          The label deliberately avoids real autofill-profile words (like
+          "Company" or "Website") - browser and password-manager autofill
+          reads the raw label text even when it's visually hidden, so a
+          common field name here was silently filling this for real users
+          and making their genuine messages look like spam. */}
       <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
         <label>
-          Company
+          Leave this field blank
           <input tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} />
         </label>
       </div>

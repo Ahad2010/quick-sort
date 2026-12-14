@@ -3,8 +3,10 @@ import { CONTACT_EMAIL, SITE_NAME } from "@/config/site";
 /**
  * POST /api/contact - sends the contact form to the owner's inbox through
  * Resend (owner-approved exception to "no API routes", 2026-12-13; see
- * docs/DECISIONS.md). Nothing is stored and nothing is logged: the message
- * goes straight to Resend and on to the inbox.
+ * docs/DECISIONS.md). The message itself is never stored or logged - it
+ * goes straight to Resend and on to the inbox. Only generic failure
+ * reasons (honeypot tripped, missing env var, Resend status code, fetch
+ * error) are logged, never the sender's name, email or message text.
  *
  * Vercel environment variables:
  * - RESEND_API_KEY      (required) from resend.com -> API Keys
@@ -45,7 +47,10 @@ export async function POST(request: Request) {
   }
 
   // Bots fill the hidden "company" field; people never see it.
-  if (typeof data.company === "string" && data.company.trim()) return json(200, { ok: true });
+  if (typeof data.company === "string" && data.company.trim()) {
+    console.warn("[contact] honeypot triggered, message not sent");
+    return json(200, { ok: true });
+  }
 
   const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
   const firstName = str(data.firstName).slice(0, LIMITS.name);
@@ -64,7 +69,10 @@ export async function POST(request: Request) {
   if (tooMany(ip)) return json(429, { error: "Too many messages in a short time. Please try again in a few minutes." });
 
   const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) return json(503, { error: "The contact form isn't set up yet.", fallback: true });
+  if (!apiKey) {
+    console.error("[contact] RESEND_API_KEY is not set - message not sent");
+    return json(503, { error: "The contact form isn't set up yet.", fallback: true });
+  }
 
   const name = [firstName, lastName].filter(Boolean).join(" ");
   const html = `
@@ -86,9 +94,18 @@ export async function POST(request: Request) {
         text,
       }),
     });
-    if (!res.ok) return json(502, { error: "We couldn't send your message right now.", fallback: true });
+    if (!res.ok) {
+      console.error(`[contact] Resend rejected the email, status ${res.status}`);
+      return json(502, { error: "We couldn't send your message right now.", fallback: true });
+    }
+    const sent = (await res.json().catch(() => null)) as { id?: string } | null;
+    if (!sent?.id) {
+      console.error("[contact] Resend accepted the request but returned no message id");
+      return json(502, { error: "We couldn't send your message right now.", fallback: true });
+    }
     return json(200, { ok: true });
-  } catch {
+  } catch (err) {
+    console.error("[contact] request to Resend failed:", err instanceof Error ? err.message : "unknown error");
     return json(502, { error: "We couldn't send your message right now.", fallback: true });
   }
 }
