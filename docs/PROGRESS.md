@@ -1142,5 +1142,35 @@ No new tools, no AVIF, no new guides - launch prep only.
   `https://quicksort.site`) so canonical URLs match.
 - Launch day: set `NEXT_PUBLIC_ALLOW_INDEXING=true` in Vercel, then
   submit the sitemap in Google Search Console and Bing Webmaster Tools.
-- Training-bot robots.txt rules (GPTBot, ClaudeBot, Google-Extended,
-  Applebot-Extended) - owner to decide allow or disallow.
+
+## 2026-12-14: Allow every AI crawler once indexing is on (owner decision)
+
+The owner decided to allow the training bots too, rather than opt out
+(answering the open question from the previous entry): `app/robots.ts`
+now gives GPTBot, ClaudeBot, Google-Extended and Applebot-Extended the
+same `allow: "/"` rule as the search/answer bots, once
+`NEXT_PUBLIC_ALLOW_INDEXING` is on. `noindex` itself is untouched -
+verified `/robots.txt` still serves `Disallow: /` by default.
+
+Checked each other vendor's own docs before adding its crawler, per the
+owner's "only if their official docs confirm the crawler name" rule:
+- **Meta**: `Meta-ExternalAgent` (developers.facebook.com/docs/sharing/
+  webmasters/crawler) - training.
+- **Mistral**: `MistralAI-User` (docs.mistral.ai/robots - explicitly
+  "not used to crawl the web... nor to train generative AI models") in
+  the search/answer group, and `MistralAI-Training` (same page,
+  explicitly a training crawler) in the training group.
+- **Common Crawl**: `CCBot` (commoncrawl.org/ccbot) - training (its
+  dataset is widely used to train language models).
+- **Amazon**: `Amazonbot` (developer.amazon.com/amazonbot - Amazon's
+  own docs say it "may be used to train Amazon AI models") in the
+  training group, and `Amzn-SearchBot`/`Amzn-User` (same docs, not used
+  for AI training) in the search/answer group.
+- **DuckDuckGo**: `DuckAssistBot` (duckduckgo.com help pages, the bot
+  behind AI-assisted answers) in the search/answer group.
+- **xAI/Grok**: left out entirely - no official crawler-name
+  documentation was found for it, so it isn't named either way (it
+  still gets the default "*" allow rule once indexing is on, same as
+  every other unnamed bot).
+
+Typecheck, lint, 29/29 tests and a full production build passed.

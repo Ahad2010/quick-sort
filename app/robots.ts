@@ -6,23 +6,29 @@ export const dynamic = "force-static";
 /**
  * Search and answer crawlers: they decide whether this site appears in
  * search results or gets cited in a chat answer, as distinct from a
- * training crawler (see TRAINING_BOTS below, left alone until the owner
- * decides). Sources, checked 2026-12-14:
+ * training crawler (TRAINING_BOTS below). Both lists are named
+ * explicitly, even though the general "*" rule already allows everyone,
+ * so a later, narrower rule (e.g. blocking some other bot) can't
+ * accidentally catch one of these too. Sources, checked 2026-12-14:
  * - OpenAI: https://developers.openai.com/api/docs/bots (OAI-SearchBot,
  *   ChatGPT-User)
  * - Anthropic: https://support.claude.com/en/articles/8896518
  *   (Claude-User, Claude-SearchBot)
  * - Perplexity: https://docs.perplexity.ai/docs/perplexitybot
  *   (PerplexityBot, Perplexity-User)
- * - Google: Googlebot and GoogleOther already match the default "*" rule
- *   below; listed again here only so intent is explicit.
+ * - Google: Googlebot and GoogleOther already match the default "*" rule.
  * - Microsoft: Bingbot documentation (bing.com/bingbot.htm) - also feeds
  *   Copilot answers.
  * - Apple: https://support.apple.com/119829 (Applebot) - also feeds Siri,
  *   Spotlight and Safari search.
- * None of these need a rule of their own while the "*" group already
- * allows everything: they're named explicitly so a later, narrower rule
- * (e.g. blocking some other bot) can't accidentally catch them too.
+ * - Amazon: https://developer.amazon.com/amazonbot (Amzn-SearchBot,
+ *   Amzn-User - Amazon's own docs say Amzn-SearchBot is not used for AI
+ *   training, unlike Amazonbot itself, which is in TRAINING_BOTS below).
+ * - Mistral: https://docs.mistral.ai/robots (MistralAI-User - the docs
+ *   say it is not used to crawl the web or train models; that's
+ *   MistralAI-Training, in TRAINING_BOTS below).
+ * - DuckDuckGo: https://duckduckgo.com/duckduckgo-help-pages (DuckAssistBot
+ *   - the bot behind AI-assisted answers).
  */
 const SEARCH_AND_ANSWER_BOTS = [
   "OAI-SearchBot",
@@ -35,16 +41,36 @@ const SEARCH_AND_ANSWER_BOTS = [
   "GoogleOther",
   "Bingbot",
   "Applebot",
+  "Amzn-SearchBot",
+  "Amzn-User",
+  "MistralAI-User",
+  "DuckAssistBot",
 ];
 
 /**
- * Training crawlers - deliberately left alone (neither allowed nor
- * disallowed here, so they just follow the "*" rule) until the owner
- * decides whether to opt out of AI training. Sources, checked
- * 2026-12-14: GPTBot (OpenAI), ClaudeBot (Anthropic), Google-Extended
- * (Google, a usage token rather than a crawler) and Applebot-Extended
- * (Apple). See docs/DECISIONS.md for the owner's decision once made.
+ * Training crawlers - allowed the same way once indexing is on (the
+ * owner decided 2026-12-14 to allow these too, rather than opt out).
+ * Sources, checked 2026-12-14: GPTBot (OpenAI), ClaudeBot (Anthropic),
+ * Google-Extended (Google, a usage token rather than a crawler),
+ * Applebot-Extended (Apple), Meta-ExternalAgent
+ * (https://developers.facebook.com/docs/sharing/webmasters/crawler),
+ * MistralAI-Training (https://docs.mistral.ai/robots), CCBot
+ * (https://commoncrawl.org/ccbot) and Amazonbot
+ * (https://developer.amazon.com/amazonbot - Amazon's own docs say it
+ * "may be used to train Amazon AI models"). xAI/Grok is deliberately
+ * left out: no official crawler-name documentation was found for it as
+ * of this check.
  */
+const TRAINING_BOTS = [
+  "GPTBot",
+  "ClaudeBot",
+  "Google-Extended",
+  "Applebot-Extended",
+  "Meta-ExternalAgent",
+  "MistralAI-Training",
+  "CCBot",
+  "Amazonbot",
+];
 
 /** /robots.txt - closed until launch (NEXT_PUBLIC_ALLOW_INDEXING=true), then open with the sitemap. */
 export default function robots(): MetadataRoute.Robots {
@@ -53,7 +79,11 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       { userAgent: "*", allow: "/", disallow: "/api/" },
-      ...SEARCH_AND_ANSWER_BOTS.map((userAgent) => ({ userAgent, allow: "/", disallow: "/api/" })),
+      ...[...SEARCH_AND_ANSWER_BOTS, ...TRAINING_BOTS].map((userAgent) => ({
+        userAgent,
+        allow: "/",
+        disallow: "/api/",
+      })),
     ],
     sitemap,
   };
