@@ -1174,3 +1174,25 @@ owner's "only if their official docs confirm the crawler name" rule:
   every other unnamed bot).
 
 Typecheck, lint, 29/29 tests and a full production build passed.
+
+## 2026-12-14: PageSpeed ARIA fix on the home page tool explorer
+
+PageSpeed flagged `<ul role="tabpanel">` in `components/home/
+ToolExplorer.tsx` as an invalid ARIA role for that element (`<ul>`'s
+implicit role is "list", which doesn't allow being overridden to
+"tabpanel"). Moved `role="tabpanel"` and its ARIA attributes onto a
+wrapping `<div>` (keeping the same Motion mount/unmount animation and
+stagger, since Framer Motion's variant propagation doesn't depend on
+the DOM being a direct parent/child), and left the `<ul>` as a plain
+list inside it. Also gave the tabs and panel real `id`/`aria-controls`/
+`aria-labelledby` links (they previously only had a loose `aria-label`
+echoing the tab's text, with no element actually pointing at another).
+Checked every other `role="..."` in the codebase for the same kind of
+mismatch - all of them (combobox on `<input type="search">`, listbox/
+option, status, alert, dialog, switch, img, group, the shared
+drop-zone `role="button"` divs with `tabIndex`/keyboard handling) use
+roles their host elements actually allow, so nothing else needed
+fixing. No visual or design change - verified with a real Playwright
+run (tab click still switches panels, same grid layout, same
+animation) and a screenshot. Typecheck, lint, 29/29 tests and a full
+production build passed before merging into `origin/main`.

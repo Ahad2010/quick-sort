@@ -68,9 +68,11 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
               return (
                 <button
                   key={tab.id}
+                  id={`tools-tab-${tab.id}`}
                   type="button"
                   role="tab"
                   aria-selected={selected}
+                  aria-controls={`tools-panel-${tab.id}`}
                   onClick={() => setFilter(tab.id)}
                   className={`relative flex shrink-0 items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus ${
                     selected ? "text-white" : "text-text-muted hover:text-ink"
@@ -95,49 +97,52 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
           </div>
 
           <AnimatePresence mode="wait" initial={false}>
-            <motion.ul
+            <motion.div
               key={filter}
+              id={`tools-panel-${filter}`}
               role="tabpanel"
-              aria-label={tabs.find((tab) => tab.id === filter)?.label}
+              aria-labelledby={`tools-tab-${filter}`}
+              tabIndex={0}
               initial={reduce ? false : "hidden"}
               animate="show"
               exit={reduce ? undefined : { opacity: 0, transition: { duration: 0.1 } }}
               variants={{ hidden: {}, show: { transition: { staggerChildren: 0.025 } } }}
-              className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
             >
-              {shown.map((tool) => {
-                const Icon = toolIcon(tool.icon);
-                return (
-                  <motion.li
-                    key={tool.slug}
-                    variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
-                    transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                    className="min-w-0"
-                  >
-                    <Link
-                      href={`/${tool.slug}/`}
-                      className="group flex h-full items-start gap-4 rounded-2xl border border-border-decorative bg-bg p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-control/40 hover:bg-surface hover:shadow-[0_16px_32px_-16px_rgb(31_36_39/0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+              <ul className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                {shown.map((tool) => {
+                  const Icon = toolIcon(tool.icon);
+                  return (
+                    <motion.li
+                      key={tool.slug}
+                      variants={{ hidden: { opacity: 0, y: 10 }, show: { opacity: 1, y: 0 } }}
+                      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                      className="min-w-0"
                     >
-                      <span
-                        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${CATEGORY_TINT[tool.category]} ${CATEGORY_TEXT[tool.category]}`}
+                      <Link
+                        href={`/${tool.slug}/`}
+                        className="group flex h-full items-start gap-4 rounded-2xl border border-border-decorative bg-bg p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-control/40 hover:bg-surface hover:shadow-[0_16px_32px_-16px_rgb(31_36_39/0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0 flex-1">
-                        <span className="flex items-center justify-between gap-2">
-                          <span className="truncate font-heading text-[15px] font-bold text-ink">{tool.name}</span>
-                          <ArrowRight
-                            className="h-4 w-4 shrink-0 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
-                            aria-hidden="true"
-                          />
+                        <span
+                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${CATEGORY_TINT[tool.category]} ${CATEGORY_TEXT[tool.category]}`}
+                        >
+                          <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>
-                        <span className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-text-muted">{tool.description}</span>
-                      </span>
-                    </Link>
-                  </motion.li>
-                );
-              })}
-            </motion.ul>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center justify-between gap-2">
+                            <span className="truncate font-heading text-[15px] font-bold text-ink">{tool.name}</span>
+                            <ArrowRight
+                              className="h-4 w-4 shrink-0 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="mt-1 line-clamp-2 text-[13px] leading-relaxed text-text-muted">{tool.description}</span>
+                        </span>
+                      </Link>
+                    </motion.li>
+                  );
+                })}
+              </ul>
+            </motion.div>
           </AnimatePresence>
         </LayoutGroup>
 
