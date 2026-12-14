@@ -142,10 +142,10 @@ export default async function CategoryPage({
                 <Link
                   key={tool.slug}
                   href={`/${tool.slug}/`}
-                  className="group flex flex-col gap-3 rounded-2xl border border-border-decorative bg-surface p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_8px_24px_rgba(31,36,39,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                  className="qs-card group flex flex-col gap-3 rounded-2xl border border-border-decorative bg-surface p-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                 >
                   <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${accentBg} ${accentText}`}
+                    className={`qs-card-icon flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${accentBg} ${accentText}`}
                   >
                     <Icon className="h-5 w-5" aria-hidden="true" />
                   </span>

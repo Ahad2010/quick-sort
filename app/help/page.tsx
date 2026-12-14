@@ -120,9 +120,9 @@ export default function HelpPage() {
                     <Link
                       key={tool.slug}
                       href={`/${tool.slug}/`}
-                      className="flex items-start gap-3 rounded-xl border border-border-decorative bg-surface p-3 transition-colors hover:border-primary"
+                      className="qs-card flex items-start gap-3 rounded-xl border border-border-decorative bg-surface p-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                     >
-                      <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${accentBg} ${accentText}`}>
+                      <span className={`qs-card-icon flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${accentBg} ${accentText}`}>
                         <Icon className="h-4 w-4" aria-hidden="true" />
                       </span>
                       <span>

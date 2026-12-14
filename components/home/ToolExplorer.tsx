@@ -120,10 +120,10 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
                     >
                       <Link
                         href={`/${tool.slug}/`}
-                        className="group flex h-full items-start gap-4 rounded-2xl border border-border-decorative bg-bg p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-control/40 hover:bg-surface hover:shadow-[0_16px_32px_-16px_rgb(31_36_39/0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                        className="qs-card group flex h-full items-start gap-4 rounded-2xl border border-border-decorative bg-bg p-4 transition-colors duration-200 hover:bg-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
                       >
                         <span
-                          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${CATEGORY_TINT[tool.category]} ${CATEGORY_TEXT[tool.category]}`}
+                          className={`qs-card-icon flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 ${CATEGORY_TINT[tool.category]} ${CATEGORY_TEXT[tool.category]}`}
                         >
                           <Icon className="h-5 w-5" aria-hidden="true" />
                         </span>

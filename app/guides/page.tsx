@@ -53,7 +53,7 @@ export default function GuidesPage() {
           <Link
             key={guide.slug}
             href={`/guides/${guide.slug}/`}
-            className="group flex flex-col gap-2 rounded-2xl border border-border-decorative bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary hover:shadow-[0_8px_24px_rgba(31,36,39,0.08)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+            className="qs-card group flex flex-col gap-2 rounded-2xl border border-border-decorative bg-surface p-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
           >
             <h2 className="font-heading text-lg font-bold text-ink group-hover:text-primary">{guide.h1}</h2>
             <p className="text-sm text-text-muted">{guide.summary}</p>

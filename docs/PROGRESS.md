@@ -1196,3 +1196,38 @@ fixing. No visual or design change - verified with a real Playwright
 run (tab click still switches panels, same grid layout, same
 animation) and a screenshot. Typecheck, lint, 29/29 tests and a full
 production build passed before merging into `origin/main`.
+
+## 2026-12-14: Consistent clickable-card hover/focus effect
+
+Added one shared CSS utility to `app/globals.css` - `.qs-card` (on the
+link/card) and `.qs-card-icon` (on its icon's background span) - and
+applied it to every clickable tool/guide card: the home page tool
+explorer, `/tools/` (`ToolsDirectory.tsx`), the 4 category hub grids,
+each tool page's "Related tools" cards, the `/guides/` cards, and the
+`/help/` tool links. On hover: red border, a 2px lift and a soft
+red-tinted shadow (all via `color-mix(in srgb, var(--color-primary) ...)`,
+not a new hex value), plus a stronger red tint on the card's own icon
+background - 200ms transition throughout. The same red border (and icon
+tint) also applies on real keyboard focus (`:focus-visible`), on top of
+the existing visible focus-ring outline, not instead of it.
+
+The lift/shadow only fire under `@media (hover: hover) and (pointer:
+fine)`, confirmed false on an emulated touch device, so touch screens
+never get a stuck hover. The lift itself is skipped under
+`prefers-reduced-motion: reduce` (confirmed via Playwright with
+`reducedMotion: "reduce"` - border/shadow still change instantly,
+`transform` stays `none`), per CLAUDE.md's animation rule. No new
+library, no layout-affecting property animated (only `transform`,
+`box-shadow`, `border-color`, `background-color`/`color`), so no
+layout shift.
+
+Left `components/home/ProblemsGrid.tsx`'s "Problems we solve" cards
+alone - they're a deliberately distinct, owner-approved premium effect
+(glow, rotating arrow pill, `hover:border-transparent`) from an earlier
+milestone, and weren't named in this request's page list.
+
+Typecheck, lint, 29/29 tests and a full production build passed.
+Playwright-verified hover (red border + shadow + -2px transform),
+keyboard Tab-focus (red border, no transform), reduced-motion hover
+(red border, no transform) and touch-device `hover: hover` (false) on
+real pages before merging into `origin/main`.

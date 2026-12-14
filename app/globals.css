@@ -560,3 +560,63 @@ body {
 .qs-scroll::-webkit-scrollbar-button {
   display: none;
 }
+
+/*
+ * Shared hover/focus treatment for clickable tool/guide cards across the
+ * site (home page, /tools/, category hubs, related tools, guides, help):
+ * a red border, a 2px lift with a soft red-tinted shadow, and a stronger
+ * red tint on the card's own icon. `.qs-card` goes on the link/card
+ * itself, `.qs-card-icon` on its icon's background span.
+ *
+ * - The lift and shadow only apply where the pointer actually supports
+ *   hover (`hover: hover` + `pointer: fine`), so touch devices never get
+ *   a stuck hover state.
+ * - The border/icon colour change applies on hover *and* on keyboard
+ *   focus (`:focus-visible`), so keyboard users get the same red border
+ *   regardless of pointer support.
+ * - The lift itself is skipped under `prefers-reduced-motion: reduce`;
+ *   the colour/shadow change still happens instantly (transition: none).
+ * - No layout shift: only `transform`, `box-shadow` and `color`/
+ *   `background-color` change - never a property that affects box size.
+ */
+.qs-card {
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease,
+    border-color 200ms ease;
+}
+.qs-card-icon {
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .qs-card,
+  .qs-card-icon {
+    transition: none;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .qs-card:hover {
+    border-color: var(--color-primary);
+    box-shadow:
+      0 10px 24px -10px color-mix(in srgb, var(--color-primary) 35%, transparent),
+      0 2px 8px -2px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .qs-card:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .qs-card:hover .qs-card-icon {
+    background-color: color-mix(in srgb, var(--color-primary) 22%, white);
+    color: var(--color-primary);
+  }
+}
+.qs-card:focus-visible {
+  border-color: var(--color-primary);
+}
+.qs-card:focus-visible .qs-card-icon {
+  background-color: color-mix(in srgb, var(--color-primary) 22%, white);
+  color: var(--color-primary);
+}
