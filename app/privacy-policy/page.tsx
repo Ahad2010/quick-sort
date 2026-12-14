@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
+import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - Quick Sort (UK & US)",
+  title: "Privacy Policy - How Quick Sort Handles Your Data, UK & US",
   description:
     "Quick Sort's privacy policy: your files are processed in your browser and never uploaded. Covers UK GDPR, EU GDPR, US (CCPA) rights and cookies.",
   alternates: { canonical: "/privacy-policy/" },
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
 
 export default function PrivacyPolicyPage() {
   return (
+    <>
+    <JsonLd data={[breadcrumb("Privacy Policy", "/privacy-policy/")]} />
     <LegalPage
       title="Privacy Policy"
       updated="12 December 2026"
@@ -92,5 +95,6 @@ export default function PrivacyPolicyPage() {
         },
       ]}
     />
+    </>
   );
 }

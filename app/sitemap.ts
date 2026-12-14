@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
 import { publishedTools } from "@/tools/registry";
 import { toolContentBySlug } from "@/content/tools";
+import { categoryContentByCategory } from "@/content/categories";
 import { absoluteUrl } from "@/config/site";
+import type { ToolCategory } from "@/tools/types";
 
 export const dynamic = "force-static";
 
 const PAGES = ["/", "/tools/", "/about/", "/contact/", "/privacy-policy/", "/terms/", "/cookie-policy/", "/disclaimer/"];
+const CATEGORIES: ToolCategory[] = ["pdf", "image", "document", "utilities"];
 
 /**
  * Fixed, not `new Date()`: a build-time timestamp would make every page look
@@ -24,6 +27,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly" as const,
       priority: path === "/" ? 1 : path === "/tools/" ? 0.9 : 0.3,
     })),
+    ...CATEGORIES.map((category) => {
+      const updated = categoryContentByCategory(category)?.updated;
+      return {
+        url: absoluteUrl(`/tools/${category}/`),
+        lastModified: updated ? new Date(`${updated}T00:00:00.000Z`) : lastModified,
+        changeFrequency: "monthly" as const,
+        priority: 0.7,
+      };
+    }),
     ...publishedTools().map((tool) => {
       const updated = toolContentBySlug(tool.slug)?.updated;
       return {

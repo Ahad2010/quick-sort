@@ -9,37 +9,41 @@ import { absoluteUrl } from "@/config/site";
 import ToolsDirectory, { type DirectoryGroup } from "@/components/tools/ToolsDirectory";
 
 export const metadata: Metadata = {
-  title: "All Tools - Free Image, PDF and Utility Converters | Quick Sort",
+  title: "All Tools - Image, PDF & Utility Converters | Quick Sort",
   description:
-    "Every free Quick Sort tool in one place: image and PDF converters, document tools and everyday utilities like Base64, color and unit conversion. No uploads.",
+    "Every free Quick Sort tool in one place: image and PDF converters, document tools and everyday utilities like Base64, color and unit conversion.",
   alternates: { canonical: "/tools/" },
   openGraph: { url: "/tools/" },
 };
 
-const GROUP_ORDER: { id: string; category: ToolCategory; label: string; blurb: string }[] = [
+const GROUP_ORDER: { id: string; category: ToolCategory; label: string; blurb: string; hubHref: string }[] = [
   {
     id: "image-converters",
     category: "image",
     label: "Image Converters",
     blurb: "Switch between JPG, PNG, WEBP, AVIF, SVG, BMP, GIF and ICO, resize DPI and encode to Base64.",
+    hubHref: "/tools/image/",
   },
   {
     id: "pdf-tools",
     category: "pdf",
     label: "PDF Tools",
     blurb: "Turn images, plain text and Markdown into a PDF you can download straight away.",
+    hubHref: "/tools/pdf/",
   },
   {
     id: "document-converters",
     category: "document",
     label: "Document Converters",
     blurb: "Convert between everyday document and data formats.",
+    hubHref: "/tools/document/",
   },
   {
     id: "text-code-tools",
     category: "utilities",
     label: "Text & Code Tools",
     blurb: "Quick everyday conversions: Base64, URL encoding, color formats, units and timestamps.",
+    hubHref: "/tools/utilities/",
   },
 ];
 
@@ -47,10 +51,11 @@ export default function ToolsPage() {
   const tools = publishedTools();
   const toolCount = tools.length;
 
-  const groups: DirectoryGroup[] = GROUP_ORDER.map(({ id, category, label, blurb }) => ({
+  const groups: DirectoryGroup[] = GROUP_ORDER.map(({ id, category, label, blurb, hubHref }) => ({
     id,
     label,
     blurb,
+    hubHref,
     tools: newFirst(tools.filter((tool) => tool.category === category)).map((tool) => ({
       slug: tool.slug,
       name: tool.name,

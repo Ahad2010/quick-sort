@@ -4,7 +4,7 @@ import Link from "next/link";
 import { publishedTools } from "@/tools/registry";
 
 export const metadata: Metadata = {
-  title: "About Quick Sort - Free, Browser-Based File Tools",
+  title: "About Quick Sort - Our Free, Browser-Based File Tools",
   description:
     "Quick Sort converts images, PDFs and text entirely in your browser. No uploads, no sign-up, no watermark - find out how and why it's built that way.",
   alternates: { canonical: "/about/" },

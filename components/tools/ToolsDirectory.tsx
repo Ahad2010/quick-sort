@@ -37,6 +37,8 @@ export type DirectoryGroup = {
   label: string;
   blurb: string;
   tools: DirectoryTool[];
+  /** Path to this group's own category hub page, e.g. "/tools/pdf/". */
+  hubHref?: string;
 };
 
 /**
@@ -97,9 +99,16 @@ export default function ToolsDirectory({ groups }: { groups: DirectoryGroup[] })
 
       {filtered.map((group) => (
         <section key={group.id} id={group.id} aria-labelledby={`${group.id}-h`} className="scroll-mt-24">
-          <h2 id={`${group.id}-h`} className="font-heading text-xl font-bold text-ink">
-            {group.label}
-          </h2>
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id={`${group.id}-h`} className="font-heading text-xl font-bold text-ink">
+              {group.label}
+            </h2>
+            {group.hubHref && (
+              <Link href={group.hubHref} className="text-sm font-semibold text-primary hover:underline">
+                View {group.label} hub &rarr;
+              </Link>
+            )}
+          </div>
           <p className="mt-1 text-text-muted">{group.blurb}</p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {group.tools.map((tool) => {

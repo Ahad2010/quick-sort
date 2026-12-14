@@ -273,6 +273,13 @@ export default function Header() {
                     >
                       View all tools &rarr;
                     </Link>
+                    <Link
+                      href="/tools/utilities/"
+                      onClick={closeAll}
+                      className="block rounded-lg px-3 py-2 text-xs font-medium text-text-muted hover:text-primary"
+                    >
+                      Utilities hub &rarr;
+                    </Link>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -392,6 +399,17 @@ export default function Header() {
                     >
                       View all converters &rarr;
                     </Link>
+                    <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 px-3 pb-1 text-xs font-medium text-text-muted">
+                      <Link href="/tools/pdf/" onClick={closeAll} className="hover:text-primary">
+                        PDF hub &rarr;
+                      </Link>
+                      <Link href="/tools/image/" onClick={closeAll} className="hover:text-primary">
+                        Image hub &rarr;
+                      </Link>
+                      <Link href="/tools/document/" onClick={closeAll} className="hover:text-primary">
+                        Document hub &rarr;
+                      </Link>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
@@ -621,6 +639,20 @@ export default function Header() {
                 >
                   All tools
                 </Link>
+                <div className="flex flex-wrap gap-x-4 gap-y-1 px-2 pb-2 text-xs font-medium text-text-muted">
+                  <Link href="/tools/pdf/" onClick={closeAll} className="hover:text-primary">
+                    PDF hub
+                  </Link>
+                  <Link href="/tools/image/" onClick={closeAll} className="hover:text-primary">
+                    Image hub
+                  </Link>
+                  <Link href="/tools/document/" onClick={closeAll} className="hover:text-primary">
+                    Document hub
+                  </Link>
+                  <Link href="/tools/utilities/" onClick={closeAll} className="hover:text-primary">
+                    Utilities hub
+                  </Link>
+                </div>
                 <Link
                   href="/about/"
                   onClick={closeAll}

@@ -8,7 +8,7 @@ import ContactFallingWords from "@/components/contact/ContactFallingWords";
 import ContactFaq from "@/components/contact/ContactFaq";
 
 export const metadata: Metadata = {
-  title: "Contact Us - Questions, Feedback and Tool Requests | Quick Sort",
+  title: "Contact Quick Sort - Questions, Feedback & Requests",
   description: "Get in touch with Quick Sort: questions, feedback, a bug report or a request for a new free tool. We read every message and reply by email.",
   alternates: { canonical: "/contact/" },
   openGraph: { url: "/contact/" },

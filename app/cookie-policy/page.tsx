@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
+import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy - Quick Sort",
+  title: "Cookie Policy - How and Why Quick Sort Uses Cookies",
   description:
     "How Quick Sort uses cookies, including for site functionality and (where enabled) advertising such as Google AdSense, and how to control them.",
   alternates: { canonical: "/cookie-policy/" },
@@ -11,6 +12,8 @@ export const metadata: Metadata = {
 
 export default function CookiePolicyPage() {
   return (
+    <>
+    <JsonLd data={[breadcrumb("Cookie Policy", "/cookie-policy/")]} />
     <LegalPage
       title="Cookie Policy"
       updated="13 December 2026"
@@ -55,5 +58,6 @@ export default function CookiePolicyPage() {
         },
       ]}
     />
+    </>
   );
 }

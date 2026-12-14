@@ -26,7 +26,7 @@ export default function Footer() {
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgb(255_255_255/0.05)_1px,transparent_0)] [background-size:24px_24px]" />
       </div>
       <div className="mx-auto w-full max-w-[1320px] px-4 py-12 sm:px-6">
-        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_1fr_1fr]">
           <div className="flex flex-col gap-3 lg:pr-6">
             <Link href="/" className="flex w-fit items-center">
               <Logo tone="dark" />
@@ -82,6 +82,32 @@ export default function Footer() {
               <li>
                 <Link href="/tools/" className="text-sm font-semibold text-white underline decoration-primary decoration-2 underline-offset-4 hover:decoration-white">
                   View all converters &rarr;
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h2 className="font-heading text-xs font-bold uppercase tracking-wider text-white/45">Browse by category</h2>
+            <ul className="mt-4 flex flex-col gap-2.5">
+              <li>
+                <Link href="/tools/pdf/" className="text-sm text-white/70 transition-colors hover:text-white">
+                  PDF Tools
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/image/" className="text-sm text-white/70 transition-colors hover:text-white">
+                  Image Tools
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/document/" className="text-sm text-white/70 transition-colors hover:text-white">
+                  Document Converters
+                </Link>
+              </li>
+              <li>
+                <Link href="/tools/utilities/" className="text-sm text-white/70 transition-colors hover:text-white">
+                  Utilities
                 </Link>
               </li>
             </ul>

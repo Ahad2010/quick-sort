@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
+import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Disclaimer - Quick Sort",
+  title: "Quick Sort Disclaimer - Limits of Our Free File Tools",
   description:
-    "Quick Sort's disclaimer: our free file conversion tools are provided as-is, with honest limits stated on each tool page.",
+    "Quick Sort's disclaimer: our free file conversion tools are provided as-is, with honest limits and accuracy notes stated on each individual tool page.",
   alternates: { canonical: "/disclaimer/" },
   openGraph: { url: "/disclaimer/" },
 };
 
 export default function DisclaimerPage() {
   return (
+    <>
+    <JsonLd data={[breadcrumb("Disclaimer", "/disclaimer/")]} />
     <LegalPage
       title="Disclaimer"
       updated="12 December 2026"
@@ -46,5 +49,6 @@ export default function DisclaimerPage() {
         },
       ]}
     />
+    </>
   );
 }

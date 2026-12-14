@@ -1,16 +1,19 @@
 import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
+import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions - Quick Sort",
+  title: "Terms and Conditions for Using Quick Sort - Free Tools",
   description:
-    "The terms and conditions for using Quick Sort's free, browser-based PDF, image and utility conversion tools.",
+    "The terms and conditions for using Quick Sort's free, browser-based PDF, image and utility tools - what you can expect and your responsibilities.",
   alternates: { canonical: "/terms/" },
   openGraph: { url: "/terms/" },
 };
 
 export default function TermsPage() {
   return (
+    <>
+    <JsonLd data={[breadcrumb("Terms and Conditions", "/terms/")]} />
     <LegalPage
       title="Terms and Conditions"
       updated="12 December 2026"
@@ -68,5 +71,6 @@ export default function TermsPage() {
         },
       ]}
     />
+    </>
   );
 }
