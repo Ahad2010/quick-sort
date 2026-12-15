@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "pdf-to-jpg",
   title: "PDF to JPG: convert pages to images - Quick Sort",
   metaDescription:
-    "Convert a PDF into JPG images, one per page, free and right in your browser. Download each page alone, or all of them as one ZIP file.",
+    "Convert a multi-page PDF to JPG, one image per page, free in your browser. Download a single page or all of them as one ZIP file.",
   h1: "PDF to JPG",
   intro:
     "Turn each page of a PDF into its own JPG image, right in your browser. Download pages one at a time, or all together as a ZIP.",
@@ -32,6 +32,12 @@ const content: ToolContent = {
         "Each page of the PDF is rendered onto a canvas at twice its normal size (for a sharper result than a 1:1 render), then saved as a JPG image - the same way a PDF viewer draws a page on screen, just captured as a picture instead of shown on a page.",
       ],
     },
+    {
+      heading: "Converting a multi-page PDF",
+      paragraphs: [
+        "Every page in the PDF is rendered, not just the first - a 10-page PDF becomes 10 JPGs. For a one-page result you can download just that page from the list; for everything at once, hold the download button for a single ZIP with every page inside, in order.",
+      ],
+    },
   ],
   faq: [
     {
@@ -41,6 +47,14 @@ const content: ToolContent = {
     {
       question: "Why is the JPG bigger than I expected?",
       answer: "Pages are rendered at 2x resolution for sharpness, which produces a larger image than the PDF's own point size - crop or resize it afterward if you need an exact size.",
+    },
+    {
+      question: "Does a multi-page PDF give me one JPG or several?",
+      answer: "One JPG per page - a 10-page PDF produces 10 separate images, downloadable one at a time or together as a ZIP.",
+    },
+    {
+      question: "Will a scanned PDF convert the same way?",
+      answer: "Yes - since every page is rendered as a picture either way, a scanned or image-only PDF converts exactly like a text PDF.",
     },
     {
       question: "Is my PDF uploaded to a server?",

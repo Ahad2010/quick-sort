@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "text-to-pdf",
   title: "Text to PDF: free, in your browser - Quick Sort",
   metaDescription:
-    "Write and format a document like Word, then turn it into a PDF, free, right in your browser. Live A4 preview, real formatting, nothing uploaded.",
+    "Write and format a document, then convert to PDF with selectable text, free in your browser. Live A4 preview - no Word, nothing uploaded.",
   h1: "Text to PDF Converter",
   intro:
     "Write and format a document right in your browser, with a live A4 preview, then turn it into a clean PDF. Fonts, colors, headings and lists all carry over - and the text stays selectable.",

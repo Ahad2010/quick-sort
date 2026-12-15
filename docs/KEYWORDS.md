@@ -1,0 +1,293 @@
+# Keyword research - Quick Sort
+
+One primary keyword, 3-5 realistic long-tail keywords, and the search
+intent for every published tool, plus the sitewide patterns the research
+behind it kept surfacing. Grounded in web research (competitor pages -
+iLovePDF, Smallpdf, Adobe Acrobat online, CloudConvert, Convertio,
+TinyPNG, Squoosh - plus Google autocomplete / "People also ask" style
+questions), not copied from any of them: the long-tails below describe
+real, common searcher questions, answered in our own words with our own
+tool's real features and limits.
+
+Applied in batches (PDF, then image, then document/utilities) per
+CLAUDE.md's "small changes, one milestone at a time" - see docs/PROGRESS.md
+for which batch each tool's content was actually rewritten in.
+
+## Patterns that kept recurring across competitor pages
+
+- **"Free, no sign-up, no watermark"** is the #1 trust signal on every
+  competitor FAQ - people compare tools on whether there's a catch.
+- **"Is my file uploaded?" / privacy** is a near-universal FAQ question -
+  we can answer it more honestly than most competitors, since our tools
+  run in the browser and never upload at all.
+- **File size / page count / batch limits** ("how many pages", "max file
+  size") are asked constantly - answer with our real numbers
+  (config/limits.ts: 3 files/batch, 50 MB/file, 200 pages/PDF), never a
+  vague "generous limits".
+- **"Without losing quality"** is a very common modifier for image and
+  PDF conversions - answer honestly: some of our tools re-encode (lossy)
+  and some don't (lossless placement), and the content should say which.
+- **Format-specific gotchas** (transparency flattening to white,
+  scanned/image-only PDFs having no text layer, HEIC needing a decoder)
+  are genuine long-tail opportunities competitors often gloss over - we
+  already handle most of these correctly in the engine, so the FAQ can
+  state the real behaviour with confidence.
+- **"Offline" / "without installing anything"** comes up a lot - we can
+  honestly say the conversion itself needs no install and no upload,
+  while being clear the page itself still needs to load once.
+
+---
+
+## PDF tools
+
+### jpg-to-pdf - JPG to PDF
+- Primary: `jpg to pdf`
+- Long-tail: `convert jpg to pdf without losing quality`, `combine multiple jpg into one pdf`, `jpg to pdf free no watermark`, `turn photos into one pdf file`
+- Intent: transactional - convert now, usually for a document or form attachment.
+
+### png-to-pdf - PNG to PDF
+- Primary: `png to pdf`
+- Long-tail: `convert png to pdf online free`, `png to pdf without white background` (addressed honestly: transparency *is* filled white), `combine png screenshots into one pdf`
+- Intent: transactional.
+
+### image-to-pdf - Image to PDF
+- Primary: `image to pdf`
+- Long-tail: `convert multiple images to one pdf`, `jpg and png to pdf together`, `photos to pdf converter free`, `pictures to pdf without an app`
+- Intent: transactional - the "mixed formats in one batch" angle is our real differentiator vs. the format-specific tools.
+
+### text-to-pdf - Text to PDF
+- Primary: `text to pdf`
+- Long-tail: `write and convert to pdf online`, `txt to pdf with formatting`, `create a pdf without word`, `text to pdf with selectable text`
+- Intent: informational -> transactional (people want to both write and convert).
+
+### markdown-to-pdf - Markdown to PDF
+- Primary: `markdown to pdf`
+- Long-tail: `convert md file to pdf online`, `markdown to pdf with formatting`, `readme to pdf converter`, `markdown to pdf free no install`
+- Intent: transactional, developer/writer audience.
+
+### html-to-pdf - HTML to PDF
+- Primary: `html to pdf`
+- Long-tail: `convert html to pdf online free`, `html to pdf keep formatting`, `paste html get pdf`, `html to pdf without saving as image`
+- Intent: transactional.
+
+### pdf-to-jpg - PDF to JPG
+- Primary: `pdf to jpg`
+- Long-tail: `convert multi page pdf to jpg`, `pdf to jpg high quality`, `pdf2jpg online free`, `pdf to jpeg no sign up`
+- Intent: transactional - "pdf2jpg" spelling variant is worth having naturally in body copy.
+
+### pdf-to-png - PDF to PNG
+- Primary: `pdf to png`
+- Long-tail: `pdf to png high resolution`, `pdf page to image no blur`, `pdf to png for printing`, `convert pdf to transparent png` (addressed honestly: PDF pages render opaque, so this isn't possible - a real differentiator to state clearly)
+- Intent: transactional, often design/print use.
+
+### pdf-to-text - PDF to Text
+- Primary: `pdf to text`
+- Long-tail: `extract text from pdf free`, `pdf to text copy paste`, `why is my pdf to text empty`, `convert pdf to text without losing formatting` (we don't keep formatting - say so)
+- Intent: informational + transactional; the "scanned PDF" confusion is the single biggest support-style question here.
+
+### pdf-to-html - PDF to HTML
+- Primary: `pdf to html`
+- Long-tail: `convert pdf to html free`, `pdf to html for website`, `pdf to simple html no css`, `pdf text to html online`
+- Intent: transactional, developer/CMS audience.
+
+### pdf-to-markdown - PDF to Markdown
+- Primary: `pdf to markdown`
+- Long-tail: `pdf to md file`, `convert pdf to markdown for readme`, `pdf to markdown free online`, `pdf to obsidian notes`
+- Intent: transactional, developer/note-taking audience.
+
+### merge-pdf - Merge PDF
+- Primary: `merge pdf`
+- Long-tail: `combine pdf files into one free`, `merge pdf without losing quality`, `join pdf files online no sign up`, `merge pdf and choose page order`
+- Intent: transactional, very high-volume category.
+
+### split-pdf - Split PDF
+- Primary: `split pdf`
+- Long-tail: `split pdf into separate pages`, `split pdf without software`, `extract one page from pdf free`, `separate pdf pages online`
+- Intent: transactional.
+
+---
+
+## Image tools
+
+### jpg-to-png - JPG to PNG
+- Primary: `jpg to png`
+- Long-tail: `convert jpg to png free online`, `jpg to png no quality loss`, `jpg to png without background removal` (clarify we don't remove backgrounds, since searchers sometimes confuse the two)
+- Intent: transactional.
+
+### png-to-jpg - PNG to JPG
+- Primary: `png to jpg`
+- Long-tail: `png to jpg without transparency` (explain the white-fill behaviour), `convert png to jpg smaller file size`, `png to jpeg online free`
+- Intent: transactional.
+
+### jpg-to-webp / webp-to-jpg - JPG/WEBP
+- Primary: `jpg to webp` / `webp to jpg`
+- Long-tail: `convert webp to jpg for whatsapp`, `jpg to webp smaller file`, `why wont my webp open`, `webp to jpg free no app`
+- Intent: transactional - WEBP-opening confusion is a very common "why won't this open" question.
+
+### png-to-webp / webp-to-png - PNG/WEBP
+- Primary: `png to webp` / `webp to png`
+- Long-tail: `png to webp keep transparency` (we do keep PNG alpha when converting to WEBP), `convert webp to png free`, `webp to png no watermark`
+- Intent: transactional.
+
+### svg-to-png / svg-to-jpg - SVG to raster
+- Primary: `svg to png` / `svg to jpg`
+- Long-tail: `convert svg to png high resolution`, `svg to png transparent background`, `svg to jpg white background`, `svg to png for instagram`
+- Intent: transactional, design audience.
+
+### heic-to-jpg / heic-to-png - HEIC
+- Primary: `heic to jpg` / `heic to png`
+- Long-tail: `convert iphone photos to jpg`, `heic to jpg without losing quality`, `why won't my iphone photo open on windows`, `heic to jpg free no app`
+- Intent: transactional - the "iPhone photo won't open" framing matches how people actually describe this problem.
+
+### bmp-to-jpg / jpg-to-bmp - BMP
+- Primary: `bmp to jpg` / `jpg to bmp`
+- Long-tail: `convert bmp to jpg free`, `bmp to jpg smaller file size`, `old bitmap image to jpg`
+- Intent: transactional, lower volume.
+
+### png-to-bmp - PNG to BMP
+- Primary: `png to bmp`
+- Long-tail: `convert png to bmp online`, `png to bitmap converter free`
+- Intent: transactional, niche/legacy software use.
+
+### avif-to-jpg / avif-to-png / avif-to-webp - AVIF
+- Primary: `avif to jpg` / `avif to png` / `avif to webp`
+- Long-tail: `convert avif image free`, `avif file won't open fix`, `avif to jpg online no app`
+- Intent: transactional - AVIF is new enough that "won't open" is a real, common complaint.
+
+### gif-to-png / gif-to-jpg - GIF
+- Primary: `gif to png` / `gif to jpg`
+- Long-tail: `convert gif to png free`, `gif first frame to image`, `animated gif to still image`
+- Intent: transactional - clarify we convert a static/first frame, not every frame, since that's a real limit worth stating.
+
+### convert-image-to-300-dpi - Image to 300 DPI
+- Primary: `convert image to 300 dpi`
+- Long-tail: `make image print ready free`, `change dpi of image online`, `72 dpi to 300 dpi converter`, `image dpi for printing`
+- Intent: transactional, print-prep audience.
+
+### html-to-image - HTML to Image
+- Primary: `html to image`
+- Long-tail: `convert html to png free`, `html snippet to image online`, `turn html into a screenshot`
+- Intent: transactional, developer audience.
+
+### image-to-text - Image to Text (OCR)
+- Primary: `image to text`
+- Long-tail: `ocr image to text free online`, `extract text from a photo`, `picture to text converter no sign up`, `scanned image to editable text`
+- Intent: transactional - this is the one tool that actually does OCR, so it's the right answer to "pdf to text not working on a scan".
+
+### image-converter - Image Converter
+- Primary: `image converter`
+- Long-tail: `convert any image format free`, `change image format online`, `universal image format converter`
+- Intent: transactional/navigational - catch-all for people who don't know the exact format name yet.
+
+### image-to-base64 / base64-to-image - Base64
+- Primary: `image to base64` / `base64 to image`
+- Long-tail: `convert image to base64 string`, `base64 encode image for css`, `decode base64 image online`, `base64 string to png`
+- Intent: transactional, developer audience.
+
+### image-editor - Image Editor
+- Primary: `image editor`
+- Long-tail: `crop image online free`, `resize photo without installing`, `rotate and crop image online`, `simple online photo editor no sign up`
+- Intent: transactional.
+
+### image-to-ico - Image to ICO
+- Primary: `image to ico`
+- Long-tail: `make a favicon from an image`, `png to ico converter free`, `create ico file online`
+- Intent: transactional, developer audience.
+
+### image-compressor - Image Compressor
+- Primary: `image compressor`
+- Long-tail: `compress jpg without losing quality`, `reduce image file size for upload`, `shrink photo for email free`, `compress image online no watermark`
+- Intent: transactional, very high-volume category.
+
+---
+
+## Document and data converters
+
+### csv-to-excel / excel-to-csv
+- Primary: `csv to excel` / `excel to csv`
+- Long-tail: `convert csv to xlsx online free`, `open csv as real excel workbook`, `excel to csv without losing data`
+- Intent: transactional.
+
+### csv-to-json / json-to-csv
+- Primary: `csv to json` / `json to csv`
+- Long-tail: `convert csv to json array`, `json to csv flat file`, `csv to json online free no upload`
+- Intent: transactional, developer audience.
+
+### excel-to-json
+- Primary: `excel to json`
+- Long-tail: `convert xlsx to json online`, `excel spreadsheet to json array`, `excel to json free no sign up`
+- Intent: transactional, developer audience.
+
+### markdown-to-html / html-to-txt / txt-to-html
+- Primary: `markdown to html` / `html to text` / `txt to html`
+- Long-tail: `convert markdown to html online`, `strip html tags to plain text`, `convert text file to html page`
+- Intent: transactional, developer/writer audience.
+
+### text-to-word - Text to Word
+- Primary: `text to word`
+- Long-tail: `convert txt to docx online free`, `plain text to word document`, `text file to .docx no software`
+- Intent: transactional.
+
+### xml-to-json / json-to-xml
+- Primary: `xml to json` / `json to xml`
+- Long-tail: `convert xml to json online free`, `json to xml converter for api`, `xml to json no upload`
+- Intent: transactional, developer audience.
+
+### yaml-to-json / json-to-yaml
+- Primary: `yaml to json` / `json to yaml`
+- Long-tail: `convert yaml to json online`, `json to yaml for kubernetes`, `yaml to json free no sign up`
+- Intent: transactional, developer audience.
+
+---
+
+## Utilities
+
+### base64-encoder-decoder
+- Primary: `base64 encode decode`
+- Long-tail: `base64 encoder online free`, `decode base64 string`, `base64 to text converter`
+- Intent: transactional, developer audience.
+
+### url-encoder-decoder
+- Primary: `url encode decode`
+- Long-tail: `url encoder online free`, `decode url encoded string`, `percent encoding converter`
+- Intent: transactional, developer audience.
+
+### color-converter
+- Primary: `color converter`
+- Long-tail: `hex to rgb converter`, `rgb to hsl online`, `convert color code free`
+- Intent: transactional, design/developer audience.
+
+### unit-converter
+- Primary: `unit converter`
+- Long-tail: `convert length weight temperature online`, `metric to imperial converter free`, `simple unit converter no ads`
+- Intent: transactional.
+
+### timestamp-converter
+- Primary: `timestamp converter`
+- Long-tail: `unix timestamp to date`, `epoch converter online free`, `convert unix time to readable date`
+- Intent: transactional, developer audience.
+
+### world-clock
+- Primary: `world clock`
+- Long-tail: `time difference calculator`, `pakistan time vs other countries`, `compare time zones online free`
+- Intent: informational/transactional - this is the one tool worth a Pakistan-specific angle (see h1/intro), since "time vs Pakistan" is a real, distinct search pattern for a Pakistan-based audience; keep the title itself global/neutral.
+
+### case-converter
+- Primary: `case converter`
+- Long-tail: `uppercase to lowercase converter`, `text to camelcase online`, `convert text case free no sign up`
+- Intent: transactional, developer/writer audience.
+
+### qr-code-generator
+- Primary: `qr code generator`
+- Long-tail: `free qr code generator no sign up`, `make a qr code for a link`, `qr code generator no expiry`
+- Intent: transactional - "no expiry" matters because several well-known generators quietly expire free QR codes; ours don't, since there's no server to expire anything on.
+
+### qr-code-reader
+- Primary: `qr code reader`
+- Long-tail: `decode qr code from image online`, `read qr code from screenshot`, `qr code scanner from photo free`
+- Intent: transactional.
+
+### font-maker
+- Primary: `font preview tool`
+- Long-tail: `preview a font before using it`, `test google font online`, `preview font file free`
+- Intent: informational/transactional, design/developer audience.

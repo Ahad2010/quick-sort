@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "html-to-pdf",
   title: "HTML to PDF: convert HTML to PDF, free - Quick Sort",
   metaDescription:
-    "Paste HTML, load it into a Word-like editor to check or adjust the formatting, then get a PDF file - free and right in your browser.",
+    "Convert HTML to PDF with its formatting kept, free in your browser. Load it into an editor, adjust it, then download - no upload needed.",
   h1: "HTML to PDF",
   intro:
     "Paste in HTML, load it into a Word-like editor to check or tweak the formatting, then turn it into a clean PDF with selectable text.",

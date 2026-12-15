@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "jpg-to-pdf",
   title: "JPG to PDF: free, in your browser - Quick Sort",
   metaDescription:
-    "Combine up to 3 JPG photos into one PDF, free, right in your browser, in the order you choose. No sign-up, no watermark, nothing uploaded.",
+    "Combine up to 3 JPG photos into one PDF, free, without losing quality. Set your own page order - no sign-up, no watermark, no upload.",
   h1: "JPG to PDF Converter",
   intro:
     "Turn your JPG photos into one PDF, one photo per page, in the order you add them. Add up to 3 images, convert, and download.",

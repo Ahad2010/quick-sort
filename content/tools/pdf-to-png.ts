@@ -4,10 +4,10 @@ const content: ToolContent = {
   slug: "pdf-to-png",
   title: "PDF to PNG: convert pages to images - Quick Sort",
   metaDescription:
-    "Convert a PDF into PNG images, one per page, free and right in your browser. Download each page alone, or all of them as one ZIP file.",
+    "Convert a PDF to high-resolution PNG images, one per page, free in your browser. Sharper than JPG for text and diagrams - no upload.",
   h1: "PDF to PNG",
   intro:
-    "Turn each page of a PDF into its own PNG image, right in your browser - PNG keeps crisp text and transparency better than JPG for diagrams and screenshots.",
+    "Turn each page of a PDF into its own PNG image, right in your browser - PNG's lossless compression keeps text, lines and diagrams sharper than JPG.",
   quickAnswer:
     "Drop in a PDF and every page is rendered as its own PNG image. One page gives you a single download; more than one page also gets a ZIP of all of them. Nothing is uploaded - the PDF is rendered entirely in your browser.",
   howTo: [
@@ -33,6 +33,12 @@ const content: ToolContent = {
         "PNG is lossless, so sharp text, thin lines and diagrams stay crisp with no compression artifacts - better for a document you'll zoom into or print. JPG compresses more, giving a smaller file, which suits photos or pages where file size matters more than pixel-perfect sharpness.",
       ],
     },
+    {
+      heading: "A note on transparency",
+      paragraphs: [
+        "A PDF page itself has no transparency to keep - it's always a solid, opaque page, so every PNG comes out with a normal white (or whatever colour the page is) background, the same as the JPG version. PNG's advantage here is sharper text and lines, not a transparent background.",
+      ],
+    },
   ],
   faq: [
     {
@@ -42,6 +48,14 @@ const content: ToolContent = {
     {
       question: "Can I convert just one page?",
       answer: "The tool converts every page - download just the one PNG you need from the results and ignore the rest.",
+    },
+    {
+      question: "Will the PNG have a transparent background?",
+      answer: "No - a PDF page is always opaque, so the PNG comes out with a solid background just like the JPG version would, just with sharper, lossless detail.",
+    },
+    {
+      question: "How many pages can I convert at once?",
+      answer: "Up to 200 pages per PDF, each one rendered as its own PNG and bundled into a ZIP if there's more than one.",
     },
     {
       question: "Is my PDF uploaded to a server?",

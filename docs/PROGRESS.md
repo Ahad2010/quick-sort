@@ -1313,3 +1313,40 @@ fails the test suite, not just a manual read-through.
 
 Typecheck, lint, 32/32 tests and a full production build passed before
 merging into `origin/main`.
+
+## 2026-12-15 - keyword research + content, batch 1 of 3 (PDF tools)
+
+Owner asked for keyword research (competitor pages + autocomplete/PAA
+style patterns, no paid tools) and a content pass per tool: unique meta
+description, H1, 2-3 H2s and 4-6 FAQs answering real long-tail
+questions. Title format/separators untouched, per the owner's
+instruction - only the wording inside the existing "Keyword: benefit -
+Quick Sort" shape could change, and only where research showed a
+clearly better primary keyword (none did this batch, so no titles or
+H1s changed).
+
+Added `docs/KEYWORDS.md`: one primary keyword, 3-5 long-tail keywords
+and the search intent for every published tool across all 4 categories,
+plus the sitewide patterns the research kept surfacing (free/no
+sign-up/no watermark as the #1 trust signal, "is my file uploaded"
+privacy questions, size/page/batch limits, "without losing quality",
+format-specific gotchas like transparency flattening or scanned PDFs
+having no text layer, and "no install/offline"). Awaiting the next two
+batches (image, then document/utilities) to fill in the rest.
+
+Applied to all 13 published PDF tools (jpg/png/image-to-pdf, text/
+markdown/html-to-pdf, pdf-to-jpg/png/text/html/markdown, merge-pdf,
+split-pdf): refreshed meta descriptions with real long-tail phrasing,
+and expanded the 7 thinnest pages (pdf-to-jpg, pdf-to-png, pdf-to-text,
+pdf-to-html, pdf-to-markdown, merge-pdf, split-pdf - each previously
+only 1 guide section and 3 FAQs) to 2-3 guide sections and 5 FAQs. Along
+the way, fixed two inaccurate claims this surfaced: PDF to PNG's intro
+wrongly implied PNG output keeps transparency (a PDF page is always
+opaque, so it doesn't), and PDF to Text's FAQ now explicitly points a
+scanned-PDF search to Image to Text (OCR), the one tool that actually
+does OCR.
+
+Typecheck, lint, 32/32 tests and a full production build passed. A
+table of old vs. new meta description and H1 for every PDF tool is
+with the owner for approval before this batch merges into
+`origin/main`.

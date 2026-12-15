@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "png-to-pdf",
   title: "PNG to PDF: free, in your browser - Quick Sort",
   metaDescription:
-    "Combine up to 3 PNG images into one PDF, free, right in your browser, in the order you choose. No sign-up, no watermark, nothing uploaded.",
+    "Combine up to 3 PNG images into one PDF free, right in your browser. Transparent areas fill white on the page - no sign-up, no watermark.",
   h1: "PNG to PDF Converter",
   intro:
     "Turn your PNG images into one PDF, one image per page, in the order you add them. Add up to 3 images, convert, and download.",

@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "pdf-to-html",
   title: "PDF to HTML: convert to simple HTML - Quick Sort",
   metaDescription:
-    "Convert a PDF's text into a simple HTML document, free and right in your browser. Download the .html file, or copy the markup directly.",
+    "Convert a PDF to simple, clean HTML, free in your browser. One section per page, no CSS clutter - copy the markup or download the file.",
   h1: "PDF to HTML",
   intro:
     "Turn a PDF's text into a simple, clean HTML document - one section per page - ready to drop into a web page or CMS.",
@@ -33,6 +33,12 @@ const content: ToolContent = {
         "Each page becomes its own <section> with a page-number heading and a paragraph of that page's text. It's meant as a simple, readable starting point you can restyle, not a pixel-perfect copy of the original PDF layout.",
       ],
     },
+    {
+      heading: "When this is the right tool",
+      paragraphs: [
+        "This fits dropping a PDF's text straight into a web page or CMS - a report, an article, a handout - where you'll apply your own styling afterward. If you need the original visual layout (columns, images, exact positioning), this plain-text approach won't reproduce it; it's built for getting clean, structured text out, not a visual copy.",
+      ],
+    },
   ],
   faq: [
     {
@@ -42,6 +48,14 @@ const content: ToolContent = {
     {
       question: "Can I style the resulting HTML?",
       answer: "Yes - it's plain, semantic markup (sections, headings, paragraphs) with no inline styles, so your own CSS applies cleanly.",
+    },
+    {
+      question: "Does this work on a scanned PDF?",
+      answer: "No - it reads the PDF's existing text layer, the same as PDF to Text. A scanned page with no text behind it has nothing to extract.",
+    },
+    {
+      question: "How many pages can I convert?",
+      answer: "Up to 200 pages per PDF, each one becoming its own HTML section.",
     },
     {
       question: "Is my PDF uploaded to a server?",
