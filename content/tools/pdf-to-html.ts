@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "pdf-to-html",
-  title: "PDF to HTML - Convert a PDF to Simple HTML | Quick Sort",
+  title: "PDF to HTML: convert to simple HTML - Quick Sort",
   metaDescription:
     "Convert a PDF's text into a simple HTML document, free and right in your browser. Download the .html file, or copy the markup directly.",
   h1: "PDF to HTML",

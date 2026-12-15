@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "case-converter",
-  title: "Case Converter - UPPER, lower, camelCase | Quick Sort",
+  title: "Case Converter: UPPER, lower, camelCase - Quick Sort",
   metaDescription:
     "Convert text between UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case and kebab-case free, right in your browser.",
   h1: "Case Converter",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "jpg-to-webp",
-  title: "JPG to WEBP Converter - Free, in Your Browser | Quick Sort",
+  title: "JPG to WEBP: free, in your browser - Quick Sort",
   metaDescription:
     "Convert JPG images to WEBP for free, up to 3 at once. Nothing uploads to a server - the file is read and converted right in your browser.",
   h1: "JPG to WEBP Converter",

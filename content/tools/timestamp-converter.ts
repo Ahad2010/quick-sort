@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "timestamp-converter",
-  title: "Timestamp Converter - Unix Time to Date | Quick Sort",
+  title: "Timestamp Converter: Unix time to date - Quick Sort",
   metaDescription:
     "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp, free, right in your browser, with live output as you type.",
   h1: "Timestamp Converter",

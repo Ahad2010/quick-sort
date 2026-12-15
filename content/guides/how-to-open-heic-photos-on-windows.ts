@@ -2,7 +2,7 @@ import type { GuideContent } from "./types";
 
 const content: GuideContent = {
   slug: "how-to-open-heic-photos-on-windows",
-  title: "How to Open iPhone HEIC Photos on Windows | Quick Sort",
+  title: "Open HEIC Photos on Windows: free, no app - Quick Sort",
   metaDescription:
     "iPhone photos won't open on Windows because they're saved as HEIC. Convert them to JPG or PNG for free, in your browser - no upload, no sign-up.",
   h1: "How to Open iPhone HEIC Photos on Windows",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "merge-pdf",
-  title: "Merge PDF - Combine PDF Files Free Online | Quick Sort",
+  title: "Merge PDF: combine files, free online - Quick Sort",
   metaDescription:
     "Combine multiple PDF files into one PDF, free, right in your browser. Drag to set the page order - no sign up, no watermark, no upload.",
   h1: "Merge PDF",

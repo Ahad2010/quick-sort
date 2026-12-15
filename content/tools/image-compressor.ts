@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "image-compressor",
-  title: "Image Compressor - Shrink JPG and WEBP Files | Quick Sort",
+  title: "Image Compressor: shrink JPG & WEBP - Quick Sort",
   metaDescription:
     "Make a JPG or WEBP image smaller for web, email or forms - free, in your browser. Pick the quality and see the new size before downloading.",
   h1: "Image Compressor",

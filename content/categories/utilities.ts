@@ -2,7 +2,7 @@ import type { CategoryContent } from "./types";
 
 const content: CategoryContent = {
   category: "utilities",
-  title: "Utilities - Base64, Color, Units and More | Quick Sort",
+  title: "Utilities: Base64, color, units & more - Quick Sort",
   metaDescription:
     "Quick everyday tools: Base64 and URL encoding, color and unit conversion, timestamps, world clock, QR codes, case conversion and font preview - free.",
   h1: "Utilities",

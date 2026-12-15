@@ -3,7 +3,7 @@ import LegalPage from "@/components/legal/LegalPage";
 import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Cookie Policy - How and Why Quick Sort Uses Cookies",
+  title: "Cookie Policy: how we use cookies - Quick Sort",
   description:
     "How Quick Sort uses cookies, including for site functionality and (where enabled) advertising such as Google AdSense, and how to control them.",
   alternates: { canonical: "/cookie-policy/" },

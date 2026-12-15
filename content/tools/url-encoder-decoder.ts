@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "url-encoder-decoder",
-  title: "URL Encoder/Decoder - Free, in Your Browser | Quick Sort",
+  title: "URL Encoder/Decoder: free, in your browser - Quick Sort",
   metaDescription:
     "Percent-encode text for a safe URL, or decode a percent-encoded string back to plain text, free, right in your browser, updating live as you type.",
   h1: "URL Encoder/Decoder",

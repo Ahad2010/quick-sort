@@ -14,7 +14,7 @@ import DarkFinale from "@/components/home/DarkFinale";
 import { QUICK_PICK_SLUGS, pickTools, type HomeTool } from "@/components/home/homeData";
 
 export const metadata: Metadata = {
-  title: "Quick Sort - Free PDF, Image and File Converters Online",
+  title: "File Converters: PDF, image & more, free - Quick Sort",
   description:
     "Free PDF, image and file converters that work in your browser. Convert, compress and edit files with no sign-up, no watermark and no uploads.",
   keywords: ["free file converter", "PDF converter", "image converter", "JPG to PDF", "HEIC to JPG", "compress image", "merge PDF", "online converter no upload"],

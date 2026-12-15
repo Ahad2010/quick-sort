@@ -1287,3 +1287,29 @@ Fixed:
 
 Typecheck, lint, 29/29 tests and a full production build passed before
 merging into `origin/main`.
+
+## 2026-12-15 - one consistent title format site-wide
+
+Owner asked to remove "|" and en-dash separators from every page title
+and use a single format everywhere: "Keyword: short benefit - Quick
+Sort", under 60 characters, main keyword first.
+
+Updated `title` in all 64 published tool content files
+(`content/tools/*.ts`), all 4 category hubs (`content/categories/*.ts`),
+all 5 guides (`content/guides/*.ts`), every static page (about, contact,
+cookie policy, disclaimer, guides hub, help, privacy policy, terms,
+`/tools/`) and the home page (`app/page.tsx` plus the root layout's
+fallback title in `app/layout.tsx`). Tool/category/guide pages already
+read `content.title` for `<title>`, OpenGraph and Twitter card metadata
+from one field, so this one edit per file covers all three. The
+per-tool OG share image (`opengraph-image.tsx`) uses the page's `h1`,
+not `title`, so it needed no change.
+
+Added `tests/unit/page-titles.test.ts`, which checks every published
+tool, category and guide title: ends with " - Quick Sort", has no "|"
+or en-dash, is 60 characters or under, and has a "Keyword: benefit"
+shape before the suffix - so a future title that breaks the format
+fails the test suite, not just a manual read-through.
+
+Typecheck, lint, 32/32 tests and a full production build passed before
+merging into `origin/main`.

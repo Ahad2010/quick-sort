@@ -2,7 +2,7 @@ import type { GuideContent } from "./types";
 
 const content: GuideContent = {
   slug: "how-to-open-a-csv-file-in-excel",
-  title: "How to Open a CSV File in Excel (as a Real Workbook) | Quick Sort",
+  title: "Open a CSV File in Excel: as a real workbook - Quick Sort",
   metaDescription:
     "Turn a plain CSV file into a real Excel .xlsx workbook, free and in your browser. Also covers going back the other way. No sign-up, no upload.",
   h1: "How to Open a CSV File in Excel",

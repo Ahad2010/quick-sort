@@ -37,7 +37,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Quick Sort - Free PDF, Image and File Converters Online",
+  title: "File Converters: PDF, image & more, free - Quick Sort",
   description:
     "Free PDF, image and file converters that work in your browser. Convert, compress and edit files with no sign-up, no watermark and no uploads.",
   applicationName: SITE_NAME,

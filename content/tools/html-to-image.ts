@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "html-to-image",
-  title: "HTML to Image Converter - Free, in Your Browser | Quick Sort",
+  title: "HTML to Image: free, in your browser - Quick Sort",
   metaDescription:
     "Turn a styled HTML snippet into a real PNG image - a quote card, a code block, a small layout - free, instant and fully in your browser.",
   h1: "HTML to Image Converter",

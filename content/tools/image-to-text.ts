@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "image-to-text",
-  title: "Image to Text (OCR) - Free, in Your Browser | Quick Sort",
+  title: "Image to Text (OCR): free, in your browser - Quick Sort",
   metaDescription:
     "Extract text from a photo or scanned image for free, right in your browser, using on-device OCR. Nothing uploads to a server, and no text is stored.",
   h1: "Image to Text (OCR)",

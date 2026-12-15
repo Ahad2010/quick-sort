@@ -2,7 +2,7 @@ import type { CategoryContent } from "./types";
 
 const content: CategoryContent = {
   category: "pdf",
-  title: "PDF Tools - Convert, Merge and Split PDF Free | Quick Sort",
+  title: "PDF Tools: convert, merge & split, free - Quick Sort",
   metaDescription:
     "Turn images, text, Markdown or HTML into a PDF, pull pages back out as images or text, and merge or split PDF files - free, right in your browser.",
   h1: "PDF Tools",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "pdf-to-text",
-  title: "PDF to Text - Extract Plain Text from a PDF | Quick Sort",
+  title: "PDF to Text: extract text from a PDF - Quick Sort",
   metaDescription:
     "Pull the plain text out of a PDF, free and right in your browser. Copy it straight to the clipboard or download it as a .txt file, no upload.",
   h1: "PDF to Text",

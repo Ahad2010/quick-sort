@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "excel-to-csv",
-  title: "Excel to CSV Converter - Free, in Your Browser | Quick Sort",
+  title: "Excel to CSV: free, in your browser - Quick Sort",
   metaDescription:
     "Turn the first sheet of an Excel .xlsx file into a plain, universal CSV file, quoted fields handled correctly - free, instant, nothing uploads to a server.",
   h1: "Excel to CSV Converter",

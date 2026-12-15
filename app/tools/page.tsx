@@ -9,7 +9,7 @@ import { absoluteUrl } from "@/config/site";
 import ToolsDirectory, { type DirectoryGroup } from "@/components/tools/ToolsDirectory";
 
 export const metadata: Metadata = {
-  title: "All Tools - Image, PDF & Utility Converters | Quick Sort",
+  title: "All Tools: image, PDF & utility converters - Quick Sort",
   description:
     "Every free Quick Sort tool in one place: image and PDF converters, document tools and everyday utilities like Base64, color and unit conversion.",
   alternates: { canonical: "/tools/" },

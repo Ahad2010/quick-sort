@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "xml-to-json",
-  title: "XML to JSON Converter - Free, in Your Browser | Quick Sort",
+  title: "XML to JSON: free, in your browser - Quick Sort",
   metaDescription:
     "Paste XML - from an RSS feed, a SOAP response or a config file - and get clean, indented JSON back instantly. Free, runs fully in your browser.",
   h1: "XML to JSON Converter",

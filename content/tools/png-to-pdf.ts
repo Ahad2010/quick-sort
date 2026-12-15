@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "png-to-pdf",
-  title: "PNG to PDF Converter - Free, in Your Browser | Quick Sort",
+  title: "PNG to PDF: free, in your browser - Quick Sort",
   metaDescription:
     "Combine up to 3 PNG images into one PDF, free, right in your browser, in the order you choose. No sign-up, no watermark, nothing uploaded.",
   h1: "PNG to PDF Converter",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "image-converter",
-  title: "Image Converter - Convert Any Image Format | Quick Sort",
+  title: "Image Converter: any format, free - Quick Sort",
   metaDescription:
     "Convert any image - JPG, PNG, WEBP, GIF, BMP, AVIF or SVG - to JPG, PNG, WEBP or PDF free, right in your browser. The format is detected automatically.",
   h1: "Image Converter",

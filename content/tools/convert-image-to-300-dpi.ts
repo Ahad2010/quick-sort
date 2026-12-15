@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "convert-image-to-300-dpi",
-  title: "Convert Image to 300 DPI - Free Print-Ready PNG | Quick Sort",
+  title: "Image to 300 DPI: free print-ready PNG - Quick Sort",
   metaDescription:
     "Set any image's density to 300 DPI for printing, free, in your browser. Keeps every pixel unchanged - only the print metadata is set. Nothing is uploaded.",
   h1: "Convert Image to 300 DPI",

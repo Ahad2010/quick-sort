@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "csv-to-json",
-  title: "CSV to JSON Converter - Free, in Your Browser | Quick Sort",
+  title: "CSV to JSON: free, in your browser - Quick Sort",
   metaDescription:
     "Paste a CSV - a contact list, an export, a report - and get a clean JSON array of objects back instantly. Free, no sign-up, in your browser.",
   h1: "CSV to JSON Converter",

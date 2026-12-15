@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "png-to-jpg",
-  title: "PNG to JPG Converter - Free, in Your Browser | Quick Sort",
+  title: "PNG to JPG: free, in your browser - Quick Sort",
   metaDescription:
     "Convert PNG to JPG free, up to 3 files at a time, 50 MB each. Runs in your browser - nothing uploads to a server. No sign up, no watermark.",
   h1: "PNG to JPG Converter",

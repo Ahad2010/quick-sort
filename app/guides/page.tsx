@@ -5,7 +5,7 @@ import { GUIDES } from "@/content/guides";
 import { absoluteUrl } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Guides - How to Get Common File Tasks Done | Quick Sort",
+  title: "Guides: get common file tasks done - Quick Sort",
   description:
     "Plain-English guides for real file problems - merging PDFs, opening iPhone HEIC photos, shrinking photos for email and more, each linking to the right free tool.",
   alternates: { canonical: "/guides/" },

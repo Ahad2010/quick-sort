@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "image-to-pdf",
-  title: "Image to PDF Converter - Free, in Your Browser | Quick Sort",
+  title: "Image to PDF: free, in your browser - Quick Sort",
   metaDescription:
     "Combine up to 3 images (JPG, PNG, WEBP, GIF, BMP and more) into one PDF, free, right in your browser. No sign-up, no watermark, no upload.",
   h1: "Image to PDF Converter",

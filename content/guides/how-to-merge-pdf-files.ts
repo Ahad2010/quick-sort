@@ -2,7 +2,7 @@ import type { GuideContent } from "./types";
 
 const content: GuideContent = {
   slug: "how-to-merge-pdf-files",
-  title: "How to Merge PDF Files for Free, in Your Browser | Quick Sort",
+  title: "Merge PDF Files: a free, in-browser guide - Quick Sort",
   metaDescription:
     "Combine multiple PDF files into one, free and in your browser - set the order, merge, and download. No sign-up, no upload, no watermark.",
   h1: "How to Merge PDF Files",

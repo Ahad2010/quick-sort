@@ -3,7 +3,7 @@ import LegalPage from "@/components/legal/LegalPage";
 import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Quick Sort Disclaimer - Limits of Our Free File Tools",
+  title: "Disclaimer: limits of our free tools - Quick Sort",
   description:
     "Quick Sort's disclaimer: our free file conversion tools are provided as-is, with honest limits and accuracy notes stated on each individual tool page.",
   alternates: { canonical: "/disclaimer/" },

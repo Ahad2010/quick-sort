@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "yaml-to-json",
-  title: "YAML to JSON Converter - Free, in Your Browser | Quick Sort",
+  title: "YAML to JSON: free, in your browser - Quick Sort",
   metaDescription:
     "Paste a YAML config - Docker Compose, Kubernetes, GitHub Actions - and get back the exact same data as JSON, free and fully in your browser.",
   h1: "YAML to JSON Converter",

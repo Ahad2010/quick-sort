@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "avif-to-png",
-  title: "AVIF to PNG Converter - Free, in Your Browser | Quick Sort",
+  title: "AVIF to PNG: free, in your browser - Quick Sort",
   metaDescription:
     "Convert AVIF to PNG free, up to 3 files at a time, 50 MB each. Runs in your browser - nothing uploads to a server. No sign up, no watermark.",
   h1: "AVIF to PNG Converter",

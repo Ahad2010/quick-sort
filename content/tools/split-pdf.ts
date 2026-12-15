@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "split-pdf",
-  title: "Split PDF - Separate Pages Free Online | Quick Sort",
+  title: "Split PDF: separate pages, free online - Quick Sort",
   metaDescription:
     "Split a PDF into separate single-page PDF files, free, right in your browser. Works on PDFs up to 200 pages. No sign up, no watermark, no upload.",
   h1: "Split PDF",

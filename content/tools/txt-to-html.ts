@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "txt-to-html",
-  title: "TXT to HTML Converter - Free, in Your Browser | Quick Sort",
+  title: "TXT to HTML: free, in your browser - Quick Sort",
   metaDescription:
     "Turn plain text into a complete, ready-to-open HTML page - paragraphs and line breaks kept, nothing uploaded. Free and runs in your browser.",
   h1: "TXT to HTML Converter",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "base64-encoder-decoder",
-  title: "Base64 Encoder/Decoder - Free, in Your Browser | Quick Sort",
+  title: "Base64 Encoder/Decoder: free & private - Quick Sort",
   metaDescription:
     "Encode text to base64 or decode base64 back to plain text, free, right in your browser. Works both ways, updates live as you type, nothing is uploaded.",
   h1: "Base64 Encoder/Decoder",

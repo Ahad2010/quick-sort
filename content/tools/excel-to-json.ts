@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "excel-to-json",
-  title: "Excel to JSON Converter - Free, in Your Browser | Quick Sort",
+  title: "Excel to JSON: free, in your browser - Quick Sort",
   metaDescription:
     "Turn the first sheet of an Excel .xlsx file into a clean JSON array for an app, script or API - free, instant, nothing uploads to a server.",
   h1: "Excel to JSON Converter",

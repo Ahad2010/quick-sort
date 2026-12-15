@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "gif-to-png",
-  title: "GIF to PNG Converter - Free, in Your Browser | Quick Sort",
+  title: "GIF to PNG: free, in your browser - Quick Sort",
   metaDescription:
     "Convert GIF to PNG free, up to 3 files at a time, 50 MB each. Runs in your browser - nothing uploads to a server. No sign up, no watermark.",
   h1: "GIF to PNG Converter",

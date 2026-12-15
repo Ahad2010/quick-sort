@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "image-editor",
-  title: "Image Editor - Crop, Zoom & Adjust Photos | Quick Sort",
+  title: "Image Editor: crop, zoom & adjust - Quick Sort",
   metaDescription:
     "Crop, zoom, rotate and adjust any photo right in your browser, free, then export as an image or a PDF - nothing is ever uploaded anywhere.",
   h1: "Image Editor",

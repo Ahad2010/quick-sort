@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "qr-code-reader",
-  title: "QR Code Reader - Decode a QR Code from an Image | Quick Sort",
+  title: "QR Code Reader: decode from an image - Quick Sort",
   metaDescription:
     "Upload a photo or screenshot of a QR code and read its content free, right in your browser. No app to install, no camera permission needed.",
   h1: "QR Code Reader",

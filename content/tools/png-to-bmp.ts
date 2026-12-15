@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "png-to-bmp",
-  title: "PNG to BMP Converter - Free, in Your Browser | Quick Sort",
+  title: "PNG to BMP: free, in your browser - Quick Sort",
   metaDescription:
     "Convert PNG images to uncompressed BMP for free. Nothing uploads to a server - the file is read and converted right in your browser.",
   h1: "PNG to BMP Converter",

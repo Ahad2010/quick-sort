@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "text-to-word",
-  title: "Text to Word Converter - Free, in Your Browser | Quick Sort",
+  title: "Text to Word: free, in your browser - Quick Sort",
   metaDescription:
     "Turn plain notes or a .txt file into a real Word .docx document, split into paragraphs - free, instant, nothing uploads to a server.",
   h1: "Text to Word Converter",

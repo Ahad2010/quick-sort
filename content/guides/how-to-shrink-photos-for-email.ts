@@ -2,7 +2,7 @@ import type { GuideContent } from "./types";
 
 const content: GuideContent = {
   slug: "how-to-shrink-photos-for-email",
-  title: "How to Shrink Photos for Email or Upload Forms | Quick Sort",
+  title: "Shrink Photos for Email: free, in your browser - Quick Sort",
   metaDescription:
     "A photo too big to email or upload? Shrink it to JPG or WEBP at the quality you pick, free and in your browser - no sign-up, no upload to a server.",
   h1: "How to Shrink Photos for Email or Upload Forms",

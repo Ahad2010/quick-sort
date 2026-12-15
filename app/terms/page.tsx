@@ -3,7 +3,7 @@ import LegalPage from "@/components/legal/LegalPage";
 import JsonLd, { breadcrumb } from "@/components/seo/JsonLd";
 
 export const metadata: Metadata = {
-  title: "Terms and Conditions for Using Quick Sort - Free Tools",
+  title: "Terms & Conditions: rules for use - Quick Sort",
   description:
     "The terms and conditions for using Quick Sort's free, browser-based PDF, image and utility tools - what you can expect and your responsibilities.",
   alternates: { canonical: "/terms/" },

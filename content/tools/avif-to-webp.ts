@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "avif-to-webp",
-  title: "AVIF to WEBP Converter - Free, in Your Browser | Quick Sort",
+  title: "AVIF to WEBP: free, in your browser - Quick Sort",
   metaDescription:
     "Convert AVIF to WEBP free, up to 3 files at a time, 50 MB each. Runs in your browser - nothing uploads to a server. No sign up, no watermark.",
   h1: "AVIF to WEBP Converter",

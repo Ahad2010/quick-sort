@@ -2,7 +2,7 @@ import type { CategoryContent } from "./types";
 
 const content: CategoryContent = {
   category: "image",
-  title: "Image Tools - Convert, Compress and Edit Photos | Quick Sort",
+  title: "Image Tools: convert, compress & edit - Quick Sort",
   metaDescription:
     "Convert JPG, PNG, WEBP, HEIC, AVIF, SVG, GIF and BMP, compress or crop a photo, and turn images into Base64 or ICO - free, right in your browser.",
   h1: "Image Tools",

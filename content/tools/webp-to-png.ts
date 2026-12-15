@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "webp-to-png",
-  title: "WEBP to PNG Converter - Free, in Your Browser | Quick Sort",
+  title: "WEBP to PNG: free, in your browser - Quick Sort",
   metaDescription:
     "Convert WEBP to PNG free, up to 3 files at a time, 50 MB each. Keeps transparency and full quality. Runs in your browser, nothing uploads.",
   h1: "WEBP to PNG Converter",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "heic-to-jpg",
-  title: "HEIC to JPG Converter - Free, in Your Browser | Quick Sort",
+  title: "HEIC to JPG: free, in your browser - Quick Sort",
   metaDescription:
     "Convert iPhone HEIC photos to JPG for free, up to 3 at once. Nothing uploads to a server - the file is read and converted right in your browser.",
   h1: "HEIC to JPG Converter",

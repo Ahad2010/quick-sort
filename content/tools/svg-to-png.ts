@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "svg-to-png",
-  title: "SVG to PNG Converter - Free, in Your Browser | Quick Sort",
+  title: "SVG to PNG: free, in your browser - Quick Sort",
   metaDescription:
     "Convert SVG to PNG free, up to 3 files at a time, 50 MB each. Runs in your browser - nothing uploads to a server. No sign up, no watermark.",
   h1: "SVG to PNG Converter",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "image-to-ico",
-  title: "Image to ICO Converter - Free Favicon Maker | Quick Sort",
+  title: "Image to ICO: free favicon maker - Quick Sort",
   metaDescription:
     "Turn a PNG, JPG or WEBP image into a real multi-size ICO favicon, free, in your browser. Up to 3 files, 50 MB each. Nothing is uploaded.",
   h1: "Image to ICO Converter",

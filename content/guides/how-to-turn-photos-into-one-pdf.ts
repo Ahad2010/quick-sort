@@ -2,7 +2,7 @@ import type { GuideContent } from "./types";
 
 const content: GuideContent = {
   slug: "how-to-turn-photos-into-one-pdf",
-  title: "How to Turn Photos Into One PDF, for Free | Quick Sort",
+  title: "Turn Photos Into One PDF: free, step-by-step - Quick Sort",
   metaDescription:
     "Combine JPG, PNG or other photos into a single PDF, free and in your browser. Each page matches its photo - no sign-up, no upload, no watermark.",
   h1: "How to Turn Photos Into One PDF",

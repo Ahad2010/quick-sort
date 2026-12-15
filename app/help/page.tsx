@@ -10,7 +10,7 @@ import { MAX_FILES_PER_BATCH, MAX_FILE_SIZE_MB, MAX_PDF_PAGES } from "@/config/l
 import type { ToolCategory } from "@/tools/types";
 
 export const metadata: Metadata = {
-  title: "Help - File Limits, Privacy and Common Questions | Quick Sort",
+  title: "Help: file limits, privacy & FAQs - Quick Sort",
   description:
     "Find any Quick Sort tool by category, plus answers to common questions - file limits, privacy, mobile use and download problems.",
   alternates: { canonical: "/help/" },

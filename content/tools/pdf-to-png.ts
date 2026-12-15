@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "pdf-to-png",
-  title: "PDF to PNG - Convert Each Page to an Image | Quick Sort",
+  title: "PDF to PNG: convert pages to images - Quick Sort",
   metaDescription:
     "Convert a PDF into PNG images, one per page, free and right in your browser. Download each page alone, or all of them as one ZIP file.",
   h1: "PDF to PNG",

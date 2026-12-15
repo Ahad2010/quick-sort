@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "csv-to-excel",
-  title: "CSV to Excel Converter - Free, in Your Browser | Quick Sort",
+  title: "CSV to Excel: free, in your browser - Quick Sort",
   metaDescription:
     "Convert CSV to a real Excel .xlsx workbook, free and in your browser. Quoted fields and multi-line cells read correctly. Nothing uploads to a server.",
   h1: "CSV to Excel Converter",

@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "text-to-pdf",
-  title: "Text to PDF Converter - Free, in Your Browser | Quick Sort",
+  title: "Text to PDF: free, in your browser - Quick Sort",
   metaDescription:
     "Write and format a document like Word, then turn it into a PDF, free, right in your browser. Live A4 preview, real formatting, nothing uploaded.",
   h1: "Text to PDF Converter",

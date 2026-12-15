@@ -2,7 +2,7 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "world-clock",
-  title: "World Clock - Time Zone Comparison vs Pakistan | Quick Sort",
+  title: "World Clock: compare time zones, free - Quick Sort",
   metaDescription:
     "Compare Pakistan time with any country in the world. See live local times and how many hours ahead or behind each country is, free, right in your browser.",
   h1: "World Clock - Time Zone Comparison",

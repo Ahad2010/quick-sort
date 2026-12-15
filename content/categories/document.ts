@@ -2,7 +2,7 @@ import type { CategoryContent } from "./types";
 
 const content: CategoryContent = {
   category: "document",
-  title: "Document Converters - CSV, JSON, HTML and Word | Quick Sort",
+  title: "Document Converters: CSV, JSON & Word - Quick Sort",
   metaDescription:
     "Convert between CSV, Excel, JSON, XML, YAML, Markdown, HTML, plain text and Word documents - free, right in your browser, with nothing uploaded.",
   h1: "Document Converters",
