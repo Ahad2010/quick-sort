@@ -1430,3 +1430,103 @@ not a code change):** `engines/image/convert.ts`'s `encodeBmp` should
 fill white before drawing for a BMP target, the same way the JPG branch
 already does, so a transparent PNG converted to BMP comes out on a
 white background instead of black.
+
+## 2026-12-15 - keyword research + content, batch 3 of 3 (document + utilities)
+
+Reviewed all 23 published document/data and utility tools. Unlike the
+PDF and image batches, every one already had solid content (2-7 guide
+sections, 4-6 FAQs) and an already-unique, already-under-155-character,
+already-keyword-first meta description from an earlier pass - so this
+batch was pure verification, no rewriting.
+
+Checked every real-feature claim against its engine file: Excel to
+CSV/JSON's "only the first sheet is read"
+(`engines/data/spreadsheet.ts`), CSV to Excel's "one plain Sheet1, no
+formulas/formatting" (same file), CSV to JSON/JSON to CSV's header-row
+and array-of-objects assumptions (`engines/text/csv-json.ts`), Text to
+Word's "plain paragraphs only, split on blank lines"
+(`engines/pdf/text-to-word.ts`), QR Code Reader not claiming multi-code
+detection (matches `jsQR`'s single-result decode), and World
+Clock/Case Converter's narrower claims - all checked out true. Nothing
+needed fixing, so no content file changed in this batch.
+
+This closes out the 3-batch keyword research + content task (PDF,
+image, document/utilities). See the final report below for the
+site-wide summary and the pages still worth more work.
+
+## 2026-12-15 - keyword research + content task: final report
+
+**What changed, across all 3 batches:**
+- Added `docs/KEYWORDS.md`: primary keyword, 3-5 long-tail keywords and
+  search intent for every one of the 64 published tools, grounded in
+  competitor research (iLovePDF, Smallpdf, Adobe Acrobat online,
+  CloudConvert, Convertio, TinyPNG, Squoosh) and common
+  autocomplete/"People also ask" patterns - written fresh in our own
+  words, nothing copied.
+- Rewrote meta descriptions and expanded thin guide-section/FAQ content
+  for 13 PDF tools and 3 image tools that were previously under-built
+  (1 guide section, 3 FAQs). All other tools already met the bar and
+  only needed their claims checked, not rewritten.
+- No title, H1, or title separator/format changed anywhere - no tool
+  had a clearly better primary keyword than its current one, and the
+  "Keyword: benefit - Quick Sort" format from the earlier title-unify
+  task was left untouched throughout, per instruction.
+
+**Real inaccuracies found and fixed (fact-check pass, all three
+batches):**
+1. PNG to PDF / Image to PDF claimed transparent areas are "filled with
+   white." pdf-lib's `PngEmbedder` actually embeds a real alpha channel
+   (`SMask`) - transparency is kept, not flattened. It only *looks*
+   white in most viewers because an empty PDF page has nothing else
+   painted behind it. Fixed everywhere this was claimed.
+2. PDF to PNG's "high-resolution" was vague; tightened to the precise,
+   already-used-elsewhere "2x-resolution" (`scale = 2` in
+   `pdf-to-image.ts`).
+3. JPG to PNG claimed it "keeps transparency" - a JPG has no alpha
+   channel to keep. Reworded to the true claim (keeps every pixel of
+   detail).
+4. Image Compressor claimed both its JPG and WEBP outputs flatten
+   transparency to white; only the JPG branch actually does
+   (`engines/image/compress.ts`). Fixed.
+5. PNG to BMP claimed transparency is "flattened onto a solid
+   background" (implying a deliberate white fill, like the JPG and PDF
+   paths). The BMP encoder (`engines/image/convert.ts`'s `encodeBmp`)
+   has no white-fill step and reads raw RGB straight from canvas
+   `getImageData`, which comes out **black** for a fully transparent
+   source pixel, not white. Fixed the copy to state the real (black)
+   result.
+
+**Flagged as a genuine product bug, not fixed here (this was a content
+task, not a code change):** `encodeBmp` in `engines/image/convert.ts`
+should fill white before drawing for a BMP target, the same way the
+JPG compression/conversion paths already do, so PNG to BMP (and Image
+Converter's BMP output) produces a white background for a transparent
+source image instead of black. Worth a small, separate code fix.
+
+**Pages still weak / what to add next:**
+- No tool is "weak" in the sense of missing the minimum bar (every
+  published tool now has at least 2 guide sections and 4 FAQs, an
+  accurate, unique, sub-155-character meta description, and no false
+  claims found in this pass).
+- The thinnest pages before this task - pdf-to-jpg, pdf-to-png,
+  pdf-to-text, pdf-to-html, pdf-to-markdown, merge-pdf, split-pdf,
+  heic-to-png, image-to-text, image-compressor - are now at 2-3 guide
+  sections and 5 FAQs, matching the task's floor, but still have less
+  depth than the richest pages on the site (6-7 sections, 6 FAQs, a
+  comparison table, a worked example). They'd benefit most from a
+  future pass adding a comparison table and a concrete "say you..."
+  worked example, the way jpg-to-png, png-to-jpg, and the other
+  heavily-built image converters already have.
+- `world-clock`'s long-tail opportunity ("time difference calculator",
+  "pakistan time vs other countries") is noted in `docs/KEYWORDS.md`
+  but its H1/intro weren't revisited in this pass - worth checking
+  separately whether its guide content already leans into the
+  Pakistan-specific angle enough to rank for that, since it's the one
+  tool flagged as worth a non-global angle.
+- No competitor FAQ/PAA research was done per-tool for the 23
+  document/utility tools in batch 3, since their existing content
+  already matched the task's bar - a future, deeper keyword pass
+  specifically for that category (most are developer-tool-shaped
+  queries: "csv to json online free", "json to yaml for kubernetes")
+  could still turn up more long-tail phrasing worth adding, even though
+  nothing inaccurate was found.

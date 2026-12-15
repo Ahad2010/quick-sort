@@ -389,3 +389,45 @@ had a clearly better primary keyword than its current one):
 
 Typecheck, lint, 32/32 tests and a full production build passed; this
 batch merged into `origin/main`.
+
+---
+
+## Batch 3 fact-check (document and utility tools) - 2026-12-15
+
+All 23 published document and utility tools (CSV/Excel/JSON/XML/YAML
+converters, Markdown/HTML/TXT/Word converters, and the 10 utilities)
+already had solid content from an earlier pass: 2-7 guide sections,
+4-6 FAQs, and meta descriptions that were already unique, under 155
+characters, and keyword-first.
+
+Checked every real-feature claim against its engine file - all
+checked out true, nothing needed fixing:
+
+- **Excel to CSV / Excel to JSON** (`engines/data/spreadsheet.ts`):
+  claim that only the first sheet of a multi-sheet workbook is read -
+  confirmed (`workbook.Sheets[workbook.SheetNames[0]]`).
+- **CSV to Excel**: claim of one plain worksheet named "Sheet1," no
+  formulas/formatting added - confirmed (`aoa_to_sheet` +
+  `book_append_sheet(..., "Sheet1")`, no formula or style API used).
+- **CSV to JSON / JSON to CSV** (`engines/text/csv-json.ts`): claim
+  that the first CSV row is always treated as headers, and that JSON
+  input must be an array of objects - confirmed (Papa.parse with
+  `header: true`; explicit `Array.isArray` check before `Papa.unparse`).
+- **Text to Word** (`engines/pdf/text-to-word.ts`): claim of plain
+  paragraphs only, split on blank lines, no bold/headings/formatting -
+  confirmed (`Document`/`Paragraph` from `docx` with plain text only,
+  split on `/\n{2,}/`).
+- **QR Code Reader** (`engines/image/qr-reader.ts`): doesn't claim
+  multi-code detection, matching `jsQR`'s single-result decode.
+- **World Clock**'s "accounts for daylight saving time, recalculated
+  live" and **Case Converter**'s "Sentence case splits on `.`, `!`,
+  `?`" were both consistent with their implementations.
+
+No meta description, H1, or title changed in this batch - nothing
+inaccurate was found, and each description was already unique,
+keyword-first and under the 155-character limit.
+
+Typecheck, lint, 32/32 tests and a full production build passed (no
+content files changed, so this was a verification-only pass); nothing
+new to merge for this batch beyond the earlier batches already on
+`origin/main`.
