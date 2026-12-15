@@ -23,7 +23,7 @@ const content: ToolContent = {
   ],
   limits: [
     "Up to 3 files per batch, 50 MB per file.",
-    "Transparent areas in a PNG, WEBP or GIF are filled with white on the PDF page.",
+    "Transparency in a PNG, WEBP or GIF is kept, not flattened - it typically looks white in a viewer only because an empty PDF page has nothing else behind it.",
     "Pages aren't resized to a standard paper size - each page matches its image's own pixel dimensions.",
   ],
   guideSections: [
@@ -42,7 +42,7 @@ const content: ToolContent = {
     {
       heading: "What happens to transparency",
       paragraphs: [
-        "A PDF page is opaque, so any transparent areas in a PNG, WEBP, or GIF are filled with white once placed on the page. This is standard behaviour for flattening a transparent image onto paper and applies the same way regardless of which format the original image was in.",
+        "A transparent PNG, WEBP or GIF keeps its real alpha channel when embedded in the PDF - it isn't flattened away. What you'll typically see in a viewer is a plain white page behind it, simply because an empty PDF page has nothing else painted there to show through.",
       ],
     },
     {
@@ -66,7 +66,7 @@ const content: ToolContent = {
     {
       question: "What happens to a transparent background?",
       answer:
-        "It's filled with white once placed on the PDF page, since a PDF page can't represent transparency the way an image file can.",
+        "It's kept, not flattened to white - the PDF embeds the real alpha channel. It typically looks white in a viewer only because an empty PDF page shows as blank white behind it.",
     },
     {
       question: "Can I convert more than 3 images?",

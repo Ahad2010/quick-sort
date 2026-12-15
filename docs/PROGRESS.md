@@ -1350,3 +1350,36 @@ Typecheck, lint, 32/32 tests and a full production build passed. A
 table of old vs. new meta description and H1 for every PDF tool is
 with the owner for approval before this batch merges into
 `origin/main`.
+
+### Owner review found one real inaccuracy - fixed before merging
+
+The owner approved the batch on the condition that every flagged claim
+be checked against the real engine code first. Checking
+`engines/pdf/images-to-pdf.ts` against pdf-lib's own `PngEmbedder`
+source (`embedAlphaChannel` -> `SMask`) showed that PNG/WEBP/GIF
+transparency is embedded into the PDF as a real alpha channel, not
+flattened to opaque white pixels the way the JPG export path does (that
+one explicitly fills white before drawing, confirmed in
+`engines/image/convert.ts`). The existing PNG to PDF and Image to PDF
+copy ("transparent areas are filled with white") was therefore
+inaccurate about the mechanism, even though a typical PDF viewer still
+*shows* white there (an empty PDF page has nothing else painted behind
+it). Reworded every mention in both tools' meta description, limits,
+guide section and FAQ to say transparency is kept/embedded, and that it
+*looks* white in a viewer only because the page itself is blank there -
+accurate about both the mechanism and what the user will actually see.
+
+Other flagged claims checked out as already accurate and were left
+alone: Split PDF's "up to 200 pages" matches `MAX_PDF_PAGES` in
+`config/limits.ts` exactly; "without losing quality" on JPG to PDF and
+Merge PDF is true (JPG to PDF decodes once and re-encodes losslessly as
+PNG with no resize; Merge PDF uses pdf-lib's `copyPages`, which copies
+pages without re-encoding anything); PDF to HTML's "one section per
+page, no CSS clutter" matches `engines/pdf/pdf-to-html.ts` exactly (one
+`<section>`/`<h2>`/`<p>` per page, no inline styles at all). PDF to
+PNG's meta description changed from the vaguer "high-resolution" to the
+precise, already-used-elsewhere "2x-resolution", matching the `scale =
+2` default in `engines/pdf/pdf-to-image.ts`.
+
+Typecheck, lint, 32/32 tests and a full production build passed again
+after these fixes, and this batch merged into `origin/main`.

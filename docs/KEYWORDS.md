@@ -291,3 +291,41 @@ for which batch each tool's content was actually rewritten in.
 - Primary: `font preview tool`
 - Long-tail: `preview a font before using it`, `test google font online`, `preview font file free`
 - Intent: informational/transactional, design/developer audience.
+
+---
+
+## Batch 1 content changes (PDF tools) - approved 2026-12-15
+
+Old vs. new meta description for every PDF tool (H1 unchanged for all
+13 - no tool had a clearly better primary keyword than its current
+one, so no H1 or title changed this batch).
+
+| Tool | Old meta description | New meta description |
+|---|---|---|
+| JPG to PDF | Combine up to 3 JPG photos into one PDF, free, right in your browser, in the order you choose. No sign-up, no watermark, nothing uploaded. | Combine up to 3 JPG photos into one PDF, free, without losing quality. Set your own page order - no sign-up, no watermark, no upload. |
+| PNG to PDF | Combine up to 3 PNG images into one PDF, free, right in your browser, in the order you choose. No sign-up, no watermark, nothing uploaded. | Combine up to 3 PNG images into one PDF free, right in your browser. Transparency is kept, not flattened - no sign-up, no watermark. |
+| Image to PDF | Combine up to 3 images (JPG, PNG, WEBP, GIF, BMP and more) into one PDF, free, right in your browser. No sign-up, no watermark, no upload. | Combine up to 3 photos or images - any common format, even mixed - into one PDF free, right in your browser. No sign-up, no watermark. |
+| Text to PDF | Write and format a document like Word, then turn it into a PDF, free, right in your browser. Live A4 preview, real formatting, nothing uploaded. | Write and format a document, then convert to PDF with selectable text, free in your browser. Live A4 preview - no Word, nothing uploaded. |
+| Markdown to PDF | Turn Markdown into a formatted, editable PDF, free, right in your browser. Load it into a Word-like editor, adjust it, then convert to PDF. | Convert a .md file to PDF with real formatting, free in your browser. Headings, bold and lists carry over - adjust it before converting. |
+| HTML to PDF | Paste HTML, load it into a Word-like editor to check or adjust the formatting, then get a PDF file - free and right in your browser. | Convert HTML to PDF with its formatting kept, free in your browser. Load it into an editor, adjust it, then download - no upload needed. |
+| PDF to JPG | Convert a PDF into JPG images, one per page, free and right in your browser. Download each page alone, or all of them as one ZIP file. | Convert a multi-page PDF to JPG, one image per page, free in your browser. Download a single page or all of them as one ZIP file. |
+| PDF to PNG | Convert a PDF into PNG images, one per page, free and right in your browser. Download each page alone, or all of them as one ZIP file. | Convert a PDF to sharp, 2x-resolution PNG images, one per page, free in your browser. Sharper than JPG for text and diagrams - no upload. |
+| PDF to Text | Pull the plain text out of a PDF, free and right in your browser. Copy it straight to the clipboard or download it as a .txt file, no upload. | Extract text from a PDF free, right in your browser. Copy it or download a .txt file - works on real text PDFs, not scanned images. |
+| PDF to HTML | Convert a PDF's text into a simple HTML document, free and right in your browser. Download the .html file, or copy the markup directly. | Convert a PDF to simple, clean HTML, free in your browser. One section per page, no CSS clutter - copy the markup or download the file. |
+| PDF to Markdown | Convert a PDF file into Markdown, free and right in your browser. Headings and paragraphs come through cleanly - download the .md file or copy the text. | Convert a PDF to a .md file, free in your browser. Clean page headings, ready for a README, notes app or static site - copy or download. |
+| Merge PDF | Combine multiple PDF files into one PDF, free, right in your browser. Drag to set the page order - no sign up, no watermark, no upload. | Merge PDF files into one, free in your browser, without losing quality. Set the file order yourself - no sign-up, no watermark, no upload. |
+| Split PDF | Split a PDF into separate single-page PDF files, free, right in your browser. Works on PDFs up to 200 pages. No sign up, no watermark, no upload. | Split a PDF into separate pages, free in your browser, no software to install. Works on PDFs up to 200 pages - no sign-up, no watermark. |
+
+**Fact-check pass before merge:** PNG to PDF and Image to PDF's
+"transparent areas fill white" was corrected site-wide (meta
+description, limits, guide section, FAQ) to say transparency is kept
+as a real alpha channel, not flattened - confirmed against pdf-lib's
+`PngEmbedder` source, which embeds an `SMask` for any PNG with an alpha
+channel. It still *looks* white in most viewers, but only because an
+empty PDF page has nothing else painted behind it - both the mechanism
+and the visible result are now stated accurately. PDF to PNG's
+"high-resolution" was tightened to the precise "2x-resolution", matching
+`engines/pdf/pdf-to-image.ts`'s `scale = 2` default. Split PDF's "up to
+200 pages", "without losing quality" on JPG to PDF/Merge PDF, and PDF to
+HTML's "one section per page, no CSS clutter" were all verified true
+against the engine code and left unchanged.

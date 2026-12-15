@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "pdf-to-png",
   title: "PDF to PNG: convert pages to images - Quick Sort",
   metaDescription:
-    "Convert a PDF to high-resolution PNG images, one per page, free in your browser. Sharper than JPG for text and diagrams - no upload.",
+    "Convert a PDF to sharp, 2x-resolution PNG images, one per page, free in your browser. Sharper than JPG for text and diagrams - no upload.",
   h1: "PDF to PNG",
   intro:
     "Turn each page of a PDF into its own PNG image, right in your browser - PNG's lossless compression keeps text, lines and diagrams sharper than JPG.",

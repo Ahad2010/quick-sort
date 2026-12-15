@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "png-to-pdf",
   title: "PNG to PDF: free, in your browser - Quick Sort",
   metaDescription:
-    "Combine up to 3 PNG images into one PDF free, right in your browser. Transparent areas fill white on the page - no sign-up, no watermark.",
+    "Combine up to 3 PNG images into one PDF free, right in your browser. Transparency is kept, not flattened - no sign-up, no watermark.",
   h1: "PNG to PDF Converter",
   intro:
     "Turn your PNG images into one PDF, one image per page, in the order you add them. Add up to 3 images, convert, and download.",
@@ -23,7 +23,7 @@ const content: ToolContent = {
   ],
   limits: [
     "Up to 3 files per batch, 50 MB per file.",
-    "Transparent areas in a PNG are filled with white on the PDF page, since a PDF page has no transparency.",
+    "A PNG's transparency is kept, not flattened to white - the page shows as blank/white behind it in most viewers simply because an empty PDF page has nothing else drawn there.",
     "Pages aren't resized to a standard paper size - each page matches its image's own pixel dimensions.",
   ],
   guideSections: [
@@ -36,7 +36,7 @@ const content: ToolContent = {
     {
       heading: "What happens to transparency",
       paragraphs: [
-        "A PDF page is opaque - it has no concept of a transparent background the way a PNG does. Any transparent or semi-transparent areas in your PNG are filled with white once placed on the page, which is the standard, honest behaviour for flattening a transparent image onto paper.",
+        "Your PNG's alpha channel is embedded into the PDF, not flattened away - the image keeps its real transparency data. What you'll typically see in a viewer is a plain white page behind it, simply because an empty PDF page has nothing else painted there to show through.",
       ],
     },
     {
@@ -48,7 +48,7 @@ const content: ToolContent = {
     {
       heading: "Common problems and fixes",
       paragraphs: [
-        "If a file is rejected, the message above the drop zone explains why - usually that it isn't really a PNG, or that it's over the 50 MB limit. If a logo or icon with a transparent background looks odd with a white fill once on the page, that's expected - a PDF page can't keep transparency.",
+        "If a file is rejected, the message above the drop zone explains why - usually that it isn't really a PNG, or that it's over the 50 MB limit. A logo or icon with a transparent background keeps its transparency in the PDF - it just looks plain white against most viewers' blank page, the same as it would on white paper.",
       ],
     },
   ],
@@ -61,7 +61,7 @@ const content: ToolContent = {
     {
       question: "What happens to a PNG's transparent background?",
       answer:
-        "It's filled with white once placed on the PDF page, since a PDF page can't represent transparency the way a PNG file can.",
+        "It's kept, not flattened to white - the PDF embeds the real alpha channel. It typically looks white in a viewer only because an empty PDF page shows as blank white behind it.",
     },
     {
       question: "What order are the pages in?",
