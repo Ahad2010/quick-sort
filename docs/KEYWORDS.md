@@ -372,12 +372,18 @@ had a clearly better primary keyword than its current one):
   BMP, ignoring the alpha channel entirely, with no white-fill step
   for the BMP target (that step only runs for `toFormat === "jpg"`).
   Since the canvas starts fully transparent black and nothing paints
-  over a fully-transparent source pixel, the real result is a **black**
-  area, not white. Reworded the limits, guide section and FAQ to state
-  the actual (black) outcome and suggest checking the file first -
-  flagged as a real product bug worth an engine fix in the final
-  report below (fill white before drawing, matching the JPG/compressor
-  pattern), not just a content-wording issue.
+  over a fully-transparent source pixel, the real result was a
+  **black** area, not white. Reworded the limits, guide section and
+  FAQ to state the actual (black) outcome and suggest checking the
+  file first - flagged as a real product bug worth an engine fix in
+  the final report below (fill white before drawing, matching the
+  JPG/compressor pattern), not just a content-wording issue.
+  **Update (2026-12-15): fixed.** `convertImage` in
+  `engines/image/convert.ts` now fills white before drawing for a BMP
+  target too, not just JPG, so PNG to BMP (and Image Converter's BMP
+  output) produces a white background for transparent source pixels.
+  The PNG to BMP limits, guide section and FAQ were reworded again to
+  state the corrected (white) behavior.
 - All other transparency/quality claims across the batch (JPG-target
   conversions filling white; PNG/WEBP/AVIF/GIF-target conversions
   keeping transparency; HEIC's "only the primary photo of a Live Photo

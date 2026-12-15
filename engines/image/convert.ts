@@ -214,8 +214,8 @@ export async function convertImage(
     if (!ctx) {
       throw new ImageConversionError("Your browser could not draw this image.");
     }
-    if (toFormat === "jpg") {
-      // JPG has no transparency, so flatten onto white first.
+    if (toFormat === "jpg" || toFormat === "bmp") {
+      // JPG and BMP have no transparency, so flatten onto white first.
       ctx.fillStyle = "#ffffff";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
     }

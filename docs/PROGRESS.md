@@ -1530,3 +1530,19 @@ source image instead of black. Worth a small, separate code fix.
   queries: "csv to json online free", "json to yaml for kubernetes")
   could still turn up more long-tail phrasing worth adding, even though
   nothing inaccurate was found.
+
+## 2026-12-15 - BMP transparency bug fixed
+
+The product bug flagged above is fixed. `convertImage` in
+`engines/image/convert.ts` now fills the canvas white before drawing
+for `toFormat === "bmp"` too, not just `"jpg"`, so a transparent source
+pixel is flattened onto white before `encodeBmp` reads the canvas's
+pixel data. This covers both PNG to BMP and the Image Converter tool's
+BMP output, since both call the same shared `convertImage` function.
+Added a unit test (`tests/unit/engines/image-convert.test.ts`) with a
+mocked canvas/`createImageBitmap` that proves a transparent source
+pixel comes out as white (255,255,255) in the encoded BMP bytes.
+Updated `content/tools/png-to-bmp.ts`'s limits, guide section and FAQ
+to describe the corrected white-fill behavior, and added a correction
+note to the Batch 2 entry in `docs/KEYWORDS.md`. Typecheck, lint, tests
+and build passed; merged into `origin/main`.
