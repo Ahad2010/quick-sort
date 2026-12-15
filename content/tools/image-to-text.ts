@@ -4,7 +4,7 @@ const content: ToolContent = {
   slug: "image-to-text",
   title: "Image to Text (OCR): free, in your browser - Quick Sort",
   metaDescription:
-    "Extract text from a photo or scanned image for free, right in your browser, using on-device OCR. Nothing uploads to a server, and no text is stored.",
+    "Extract text from a photo or scanned image free, using on-device OCR in your browser. English text only - nothing uploads to a server.",
   h1: "Image to Text (OCR)",
   intro: "Upload a photo or screenshot and get the text inside it - extracted right in your browser using OCR.",
   quickAnswer:
@@ -32,6 +32,12 @@ const content: ToolContent = {
         "Clear, well-lit photos with the text held straight (not at an angle) and in sharp focus give the most accurate results. A screenshot of digital text almost always reads perfectly, while a blurry or low-contrast photo of printed text can produce mistakes.",
       ],
     },
+    {
+      heading: "Also works on a scanned PDF page",
+      paragraphs: [
+        "If a PDF won't give you text with this site's PDF to Text tool, it's almost certainly a scan - a photo of a page with no real text behind it. Save or screenshot that page as an image first, then run it through this tool: it reads the words out of the picture itself, which is exactly the case PDF to Text can't handle.",
+      ],
+    },
   ],
   faq: [
     {
@@ -45,6 +51,14 @@ const content: ToolContent = {
     {
       question: "Why does the first run feel slower?",
       answer: "The first time you use this tool, your browser downloads a small language model needed for recognition. After that, it runs faster since the model is already loaded.",
+    },
+    {
+      question: "Does this support languages other than English?",
+      answer: "Not currently - recognition is set up for English text only, so results on other languages won't be reliable.",
+    },
+    {
+      question: "Can I use this on a scanned PDF page instead of a photo?",
+      answer: "Yes - save or screenshot the page as an image first, then upload that here. This is the right tool for a scan; PDF to Text only works on PDFs with real, selectable text already in them.",
     },
   ],
 };

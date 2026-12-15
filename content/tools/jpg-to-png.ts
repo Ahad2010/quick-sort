@@ -17,7 +17,7 @@ const content: ToolContent = {
   ],
   features: [
     "Runs fully in your browser - your photos are never uploaded anywhere.",
-    "Keeps transparency and fine detail, since PNG is a lossless format.",
+    "Keeps every pixel of fine detail, since PNG is a lossless format - a JPG has no transparency to begin with, so there's none lost.",
     "Converts up to 3 files at once, each up to 50 MB.",
     "Works on both desktop and mobile browsers.",
   ],

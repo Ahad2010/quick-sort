@@ -23,7 +23,7 @@ const content: ToolContent = {
   ],
   limits: [
     "Up to 3 files per batch, 50 MB per file.",
-    "BMP has no transparency - any transparent areas in the PNG are flattened onto a solid background.",
+    "BMP has no transparency - transparent areas in the PNG currently come out black rather than white, so check the result before using it if your PNG has a see-through background.",
     "BMP is uncompressed, so output files are usually much larger than the original PNG.",
   ],
   comparisonTable: {
@@ -45,7 +45,7 @@ const content: ToolContent = {
     {
       heading: "What happens to transparency",
       paragraphs: [
-        "BMP has no concept of transparency, so any transparent or semi-transparent pixels in the source PNG are flattened onto a plain background during conversion, the same way they would be if the PNG were printed or pasted onto a solid-color page.",
+        "BMP has no concept of transparency, so it can't be kept. Right now, a fully transparent area in your PNG comes out black in the BMP, not white - check the converted file before using it if your PNG has a see-through background, such as a logo on a transparent canvas.",
       ],
     },
   ],
@@ -58,7 +58,7 @@ const content: ToolContent = {
     {
       question: "What happens to transparent areas in my PNG?",
       answer:
-        "BMP doesn't support transparency, so transparent pixels are flattened onto a solid background during conversion.",
+        "BMP doesn't support transparency. Right now a transparent area comes out black in the BMP, not white, so check the result first if your PNG has a see-through background.",
     },
     {
       question: "Is my image uploaded anywhere?",

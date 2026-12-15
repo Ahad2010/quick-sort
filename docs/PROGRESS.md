@@ -1383,3 +1383,50 @@ precise, already-used-elsewhere "2x-resolution", matching the `scale =
 
 Typecheck, lint, 32/32 tests and a full production build passed again
 after these fixes, and this batch merged into `origin/main`.
+
+## 2026-12-15 - keyword research + content, batch 2 of 3 (image tools)
+
+Owner approved batch 1 with conditions, then said to continue
+unattended through the remaining batches, verifying every claim
+against the real engine code before merging each one.
+
+Reviewed all 27 published image tools. Most already had solid content
+(6-7 guide sections, 5-6 FAQs, mostly accurate claims) from an earlier
+pass. Expanded the 3 thinnest pages (heic-to-png, image-to-text,
+image-compressor - each only 1 guide section and 3 FAQs) to 2+ sections
+and 5 FAQs, and refreshed their meta descriptions with real long-tail
+phrasing.
+
+Fact-check pass found and fixed 3 real inaccuracies:
+- JPG to PNG claimed it "keeps transparency" - a JPG has no alpha
+  channel to keep, so this was reworded to the true claim (keeps every
+  pixel of detail, lossless).
+- Image Compressor claimed both JPG and WEBP output flatten
+  transparency to white - checked `engines/image/compress.ts`: only
+  the JPG branch fills white; WEBP keeps its alpha channel. Fixed
+  everywhere this was claimed.
+- PNG to BMP claimed transparent areas are "flattened onto a solid
+  background" (implying white). Checked `engines/image/convert.ts`'s
+  `encodeBmp`: it has no white-fill step for the BMP target and reads
+  raw RGB straight from canvas `getImageData`, which is black for any
+  area the source left fully transparent. The real result is black,
+  not white - reworded the copy to say so and flagged it below as a
+  genuine engine bug worth fixing, not just a wording issue.
+
+Everything else checked out true against its engine file and was left
+unchanged: JPG-target conversions filling white, PNG/WEBP/AVIF/GIF
+targets keeping transparency, HEIC's "only the primary photo of a Live
+Photo/burst converts" (heic2any's default), Image to ICO's three real
+sizes (16/32/48px, matching `ICO_SIZES`), Image Editor's PDF export
+filename (`quicksort-image.pdf`, matching `ImageEditorWorkspace.tsx`),
+and Convert Image to 300 DPI only writing print-density metadata,
+never resampling pixels (matching `png-dpi.ts`).
+
+Typecheck, lint, 32/32 tests and a full production build passed. This
+batch merged into `origin/main`.
+
+**Flagged for a future engine fix (not done here - a content/copy task,
+not a code change):** `engines/image/convert.ts`'s `encodeBmp` should
+fill white before drawing for a BMP target, the same way the JPG branch
+already does, so a transparent PNG converted to BMP comes out on a
+white background instead of black.

@@ -329,3 +329,63 @@ and the visible result are now stated accurately. PDF to PNG's
 200 pages", "without losing quality" on JPG to PDF/Merge PDF, and PDF to
 HTML's "one section per page, no CSS clutter" were all verified true
 against the engine code and left unchanged.
+
+---
+
+## Batch 2 content changes (image tools) - 2026-12-15
+
+Most of the 27 published image tools already had solid content (6-7
+guide sections, 5-6 FAQs) from an earlier pass, with claims that
+checked out against the engine code. This batch's real content work
+was: fixing the few inaccurate claims found, and expanding the 3
+thinnest pages (heic-to-png, image-to-text, image-compressor - each
+only 1 guide section and 3 FAQs) to 2+ sections and 5 FAQs.
+
+Old vs. new meta description and H1 (H1 unchanged for all 27 - no tool
+had a clearly better primary keyword than its current one):
+
+| Tool | Old meta description | New meta description |
+|---|---|---|
+| JPG to PNG | (unchanged - already accurate; only one feature-list sentence was corrected, see below) | (unchanged) |
+| HEIC to PNG | Convert iPhone HEIC photos to PNG for free, up to 3 at once. Nothing uploads to a server - the file is read and converted right in your browser. | Convert iPhone HEIC photos to a lossless PNG, free, up to 3 at once. Nothing uploads to a server - converted right in your browser. |
+| Image to Text (OCR) | Extract text from a photo or scanned image for free, right in your browser, using on-device OCR. Nothing uploads to a server, and no text is stored. | Extract text from a photo or scanned image free, using on-device OCR in your browser. English text only - nothing uploads to a server. |
+| Image Compressor | Make a JPG or WEBP image smaller for web, email or forms - free, in your browser. Pick the quality and see the new size before downloading. | Compress a JPG or WEBP without losing much quality - free, in your browser. Pick the quality yourself and see the new size before downloading. |
+| PDF to PNG *(carried over from batch 1 fact-check)* | - | - |
+| PNG to BMP | (unchanged) | (unchanged - only the transparency-handling claim was corrected, see below) |
+
+**Fact-check pass (found and fixed):**
+- **JPG to PNG** claimed its feature list "keeps transparency" - but a
+  JPG has no alpha channel to begin with, so there's nothing to keep.
+  Reworded to say it keeps every pixel of detail (true, PNG is
+  lossless) without the false transparency claim.
+- **Image Compressor** claimed both its JPG and WEBP outputs "flatten
+  transparency onto a white background." Checked
+  `engines/image/compress.ts`: only the `format === "jpg"` branch
+  fills white before drawing; the WEBP branch never does, and
+  `canvas.toBlob(..., "image/webp", quality)` keeps the alpha channel.
+  Reworded everywhere (meta description, limits, guide section, FAQ)
+  to say WEBP output keeps transparency and only JPG flattens it.
+- **PNG to BMP** claimed transparent areas are "flattened onto a solid
+  background," implying a deliberate white fill like the JPG/PDF
+  paths. Checked `engines/image/convert.ts`'s `encodeBmp`: it reads
+  `ctx.getImageData()` and copies the R/G/B bytes straight into the
+  BMP, ignoring the alpha channel entirely, with no white-fill step
+  for the BMP target (that step only runs for `toFormat === "jpg"`).
+  Since the canvas starts fully transparent black and nothing paints
+  over a fully-transparent source pixel, the real result is a **black**
+  area, not white. Reworded the limits, guide section and FAQ to state
+  the actual (black) outcome and suggest checking the file first -
+  flagged as a real product bug worth an engine fix in the final
+  report below (fill white before drawing, matching the JPG/compressor
+  pattern), not just a content-wording issue.
+- All other transparency/quality claims across the batch (JPG-target
+  conversions filling white; PNG/WEBP/AVIF/GIF-target conversions
+  keeping transparency; HEIC's "only the primary photo of a Live Photo
+  or burst converts"; Image to ICO's three real sizes 16/32/48px;
+  Image Editor's PDF export filename `quicksort-image.pdf`; Convert
+  Image to 300 DPI only writing metadata, never resampling pixels)
+  were checked against the relevant engine file and found accurate -
+  left unchanged.
+
+Typecheck, lint, 32/32 tests and a full production build passed; this
+batch merged into `origin/main`.
