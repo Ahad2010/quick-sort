@@ -130,26 +130,31 @@ export default function ContactFallingWords() {
 
   if (reducedMotion) {
     return (
-      <section className="mt-16 flex flex-wrap items-center gap-3 sm:mt-24" aria-label="Why Quick Sort">
-        {TILES.map((tile) => (
-          <span
-            key={tile.text}
-            className={`rounded-full border px-5 py-3 text-base font-semibold ${
-              tile.accent
-                ? "border-primary bg-primary text-white"
-                : "border-border-decorative bg-surface-raised text-ink"
-            }`}
-          >
-            {tile.text}
-          </span>
-        ))}
+      <section className="mt-16 sm:mt-24" aria-label="Why Quick Sort">
+        <p className="mb-4 text-lg font-bold text-primary sm:text-xl">Drag these around, just for fun.</p>
+        <div className="flex flex-wrap items-center gap-3">
+          {TILES.map((tile) => (
+            <span
+              key={tile.text}
+              className={`rounded-full border px-5 py-3 text-base font-semibold ${
+                tile.accent
+                  ? "border-primary bg-primary text-white"
+                  : "border-border-decorative bg-surface-raised text-ink"
+              }`}
+            >
+              {tile.text}
+            </span>
+          ))}
+        </div>
       </section>
     );
   }
 
   return (
     <section className="mt-16 sm:mt-24" aria-label="Why Quick Sort">
-      <p className="mb-4 text-sm text-text-muted">Drag these around, just for fun.</p>
+      <p className="mb-4 motion-safe:animate-pulse text-lg font-bold text-primary sm:text-xl">
+        Drag these around, just for fun.
+      </p>
       <div
         ref={containerRef}
         className="relative h-72 w-full overflow-hidden rounded-3xl border border-border-decorative bg-surface-raised sm:h-80"
