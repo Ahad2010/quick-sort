@@ -5,6 +5,7 @@ import {
   Bodies,
   Body,
   Engine,
+  Events,
   Mouse,
   MouseConstraint,
   Runner,
@@ -29,6 +30,26 @@ const TILES: { text: string; accent?: boolean }[] = [
   { text: "Just convert" },
   { text: "Your files stay yours" },
 ];
+
+// Shown above the pills, with "Quick Sort" picked out in red. Extracted so
+// both the animated and the reduced-motion/static markup stay in sync.
+function SectionHeading() {
+  return (
+    <>
+      <h2 className="font-heading text-3xl font-extrabold text-ink sm:text-4xl">
+        Why people trust{" "}
+        <span className="relative inline-block text-primary">
+          Quick Sort
+          <span
+            aria-hidden="true"
+            className="qs-underline-sweep absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-primary"
+          />
+        </span>
+      </h2>
+      <p className="mt-2 text-sm text-text-muted">Drag these around, just for fun.</p>
+    </>
+  );
+}
 
 function subscribeReducedMotion(callback: () => void) {
   const query = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -120,19 +141,53 @@ export default function ContactFallingWords() {
     };
     sync();
 
+    // Gentle wiggle hint so people notice the pills are draggable: a short
+    // ripple across the tiles every few seconds, stopped for good the first
+    // time someone actually drags one.
+    let hintStopped = false;
+    const wiggleTimeouts: number[] = [];
+    const triggerWiggleRipple = () => {
+      if (hintStopped) return;
+      wordRefs.current.forEach((el, index) => {
+        // The wiggle class is applied to the inner pill, never to `el`
+        // itself: `el`'s transform is overwritten every animation frame
+        // with its physics position, which would fight a CSS animation on
+        // the same property.
+        const pill = el?.firstElementChild;
+        if (!pill) return;
+        wiggleTimeouts.push(
+          window.setTimeout(() => {
+            if (hintStopped) return;
+            pill.classList.add("qs-hint-wiggle");
+            window.setTimeout(() => pill.classList.remove("qs-hint-wiggle"), 650);
+          }, index * 90),
+        );
+      });
+    };
+    const firstHint = window.setTimeout(triggerWiggleRipple, 1800);
+    const hintInterval = window.setInterval(triggerWiggleRipple, 4500);
+    const stopHints = () => {
+      hintStopped = true;
+      window.clearInterval(hintInterval);
+      window.clearTimeout(firstHint);
+      wiggleTimeouts.forEach((id) => window.clearTimeout(id));
+    };
+    Events.on(mouseConstraint, "startdrag", stopHints);
+
     return () => {
       cancelAnimationFrame(frame);
       Runner.stop(runner);
       World.clear(engine.world, false);
       Engine.clear(engine);
+      stopHints();
     };
   }, [reducedMotion]);
 
   if (reducedMotion) {
     return (
-      <section className="mt-16 sm:mt-24" aria-label="Why Quick Sort">
-        <p className="mb-4 text-lg font-bold text-primary sm:text-xl">Drag these around, just for fun.</p>
-        <div className="flex flex-wrap items-center gap-3">
+      <section className="mt-16 sm:mt-24">
+        <SectionHeading />
+        <div className="mt-6 flex flex-wrap items-center gap-3">
           {TILES.map((tile) => (
             <span
               key={tile.text}
@@ -151,27 +206,32 @@ export default function ContactFallingWords() {
   }
 
   return (
-    <section className="mt-16 sm:mt-24" aria-label="Why Quick Sort">
-      <p className="mb-4 motion-safe:animate-pulse text-lg font-bold text-primary sm:text-xl">
-        Drag these around, just for fun.
-      </p>
+    <section className="mt-16 sm:mt-24">
+      <SectionHeading />
       <div
         ref={containerRef}
-        className="relative h-72 w-full overflow-hidden rounded-3xl border border-border-decorative bg-surface-raised sm:h-80"
+        className="relative mt-6 h-72 w-full overflow-hidden rounded-3xl border border-border-decorative bg-surface-raised sm:h-80"
       >
         {TILES.map((tile, index) => (
+          // The outer span's transform is the physics position, updated
+          // every frame; the wiggle hint animates the inner pill instead,
+          // so the two transforms never fight each other.
           <span
             key={tile.text}
             ref={(el) => {
               wordRefs.current[index] = el;
             }}
-            className={`absolute left-0 top-0 cursor-grab select-none whitespace-nowrap rounded-full border px-5 py-3 text-base font-semibold active:cursor-grabbing ${
-              tile.accent
-                ? "border-primary bg-primary text-white"
-                : "border-border-decorative bg-surface text-ink"
-            }`}
+            className="absolute left-0 top-0 select-none"
           >
-            {tile.text}
+            <span
+              className={`inline-block cursor-grab whitespace-nowrap rounded-full border px-5 py-3 text-base font-semibold active:cursor-grabbing ${
+                tile.accent
+                  ? "border-primary bg-primary text-white"
+                  : "border-border-decorative bg-surface text-ink"
+              }`}
+            >
+              {tile.text}
+            </span>
           </span>
         ))}
       </div>
