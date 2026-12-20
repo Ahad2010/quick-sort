@@ -234,12 +234,6 @@ export default async function ToolPage({
     },
     {
       "@context": "https://schema.org",
-      "@type": "HowTo",
-      name: `How to use ${content.h1}`,
-      step: content.howTo.map((text, i) => ({ "@type": "HowToStep", position: i + 1, text })),
-    },
-    {
-      "@context": "https://schema.org",
       "@type": "FAQPage",
       mainEntity: content.faq.map((item) => ({
         "@type": "Question",

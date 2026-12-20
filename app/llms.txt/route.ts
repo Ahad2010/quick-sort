@@ -45,12 +45,16 @@ export function GET() {
   lines.push(
     "## About",
     "",
+    `- [Home](${absoluteUrl("/")})`,
     `- [All tools](${absoluteUrl("/tools/")})`,
     `- [Guides](${absoluteUrl("/guides/")})`,
     `- [Help](${absoluteUrl("/help/")})`,
     `- [About](${absoluteUrl("/about/")})`,
     `- [Contact](${absoluteUrl("/contact/")})`,
     `- [Privacy policy](${absoluteUrl("/privacy-policy/")})`,
+    `- [Terms](${absoluteUrl("/terms/")})`,
+    `- [Cookie policy](${absoluteUrl("/cookie-policy/")})`,
+    `- [Disclaimer](${absoluteUrl("/disclaimer/")})`,
     "",
   );
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });
