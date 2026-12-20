@@ -18,7 +18,7 @@ const CONTACT_FAQS: { question: string; answer: string }[] = [
   {
     question: "I found a bug - what should I include?",
     answer:
-      "The tool's page URL, your browser, and what you did before it went wrong. A screenshot helps too, if you can attach one in your reply.",
+      "The tool's page URL, your browser, and what you did before it went wrong. A screenshot helps too, when you reply to our email.",
   },
   {
     question: "Do you store the files I convert?",
