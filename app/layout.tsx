@@ -43,8 +43,8 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   openGraph: { siteName: SITE_NAME, type: "website", locale: "en_US" },
   twitter: { card: "summary_large_image" },
-  // Search engines stay out until launch day: set NEXT_PUBLIC_ALLOW_INDEXING=true
-  // in Vercel to open the site up (config/site.ts).
+  // Indexing is on by default; set NEXT_PUBLIC_ALLOW_INDEXING="false" in
+  // Vercel to noindex a deploy that must stay out of search (config/site.ts).
   robots: ALLOW_INDEXING ? { index: true, follow: true } : { index: false, follow: false },
 };
 

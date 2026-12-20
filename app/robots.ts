@@ -72,19 +72,23 @@ const TRAINING_BOTS = [
   "Amazonbot",
 ];
 
-/** /robots.txt - closed until launch (NEXT_PUBLIC_ALLOW_INDEXING=true), then open with the sitemap. */
+/**
+ * /robots.txt - open by default (NEXT_PUBLIC_ALLOW_INDEXING defaults to
+ * allowed; see config/site.ts). Named AI/answer-engine and training bots
+ * always get their own explicit "allow" rule, even on the rare deploy where
+ * NEXT_PUBLIC_ALLOW_INDEXING is deliberately set to "false" (e.g. a preview
+ * environment) - general indexing can be turned off without silently
+ * blocking every AI crawler along with it (docs/SEO-AUDIT.md, AEO finding).
+ */
 export default function robots(): MetadataRoute.Robots {
   const sitemap = absoluteUrl("/sitemap.xml");
-  if (!ALLOW_INDEXING) return { rules: { userAgent: "*", disallow: "/" }, sitemap };
-  return {
-    rules: [
-      { userAgent: "*", allow: "/", disallow: "/api/" },
-      ...[...SEARCH_AND_ANSWER_BOTS, ...TRAINING_BOTS].map((userAgent) => ({
-        userAgent,
-        allow: "/",
-        disallow: "/api/",
-      })),
-    ],
-    sitemap,
-  };
+  const namedBotRules = [...SEARCH_AND_ANSWER_BOTS, ...TRAINING_BOTS].map((userAgent) => ({
+    userAgent,
+    allow: "/",
+    disallow: "/api/",
+  }));
+  const generalRule = ALLOW_INDEXING
+    ? { userAgent: "*", allow: "/", disallow: "/api/" }
+    : { userAgent: "*", disallow: "/" };
+  return { rules: [generalRule, ...namedBotRules], sitemap };
 }

@@ -12,13 +12,18 @@ Read docs/PRD.md before every task. docs/DECISIONS.md lists later decisions.
 
 ## Scope lock (read this first)
 - Release 1 = the 40 converter tools listed in docs/PRD.md only.
-- Do NOT build Merge PDF, Split PDF, Rotate PDF, Compress PDF, Sign PDF, or any
-  other Release 2 tool. Do NOT build any Release 3 (image edit / text / QR /
-  barcode) tool. This applies even if a sample prompt, workflow link, or
-  "What next" card in docs/PRD.md mentions one of those tools.
+- Do NOT build Rotate PDF, Compress PDF, Sign PDF, or any other Release 2
+  tool. Do NOT build any Release 3 (image edit / text / QR / barcode) tool.
+  This applies even if a sample prompt, workflow link, or "What next" card in
+  docs/PRD.md mentions one of those tools.
+  **Owner-approved exception (2026-12-20, docs/DECISIONS.md and
+  docs/SEO-AUDIT.md):** Merge PDF, Split PDF and Image Compressor went live
+  ahead of this rule; audited, found fully built and working, and the owner
+  chose to keep them published rather than revert them. No other Release 2
+  or Release 3 tool gets this exception.
 - Release 2 and Release 3 tools may appear in the registry as status "planned"
   (for routing/menu-hiding tests) but must not get a working page, engine, or
-  content file in this phase.
+  content file in this phase, except the three named above.
 
 ## Build only tool pages for now
 - For now, build complete tool pages only (workspace plus the Tool page

@@ -372,3 +372,46 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   - Training group: GPTBot (OpenAI); ClaudeBot (Anthropic); Google-Extended (Google); Applebot-Extended (Apple); Meta-ExternalAgent (Meta); MistralAI-Training (Mistral); CCBot (Common Crawl); Amazonbot (Amazon).
   - **xAI/Grok left unnamed:** no official crawler-name documentation could be found for it as of this check, so it isn't listed either way - it still gets the general `"*"` allow rule like any other bot nobody has named, the same treatment every unlisted crawler already gets.
 - Nothing except `/api/` is blocked for any of them. The general `User-agent: *` rule stays the catch-all for everything not named above.
+
+## 2026-12-20: SEO/AEO audit fixes (owner-approved, docs/SEO-AUDIT.md)
+
+- **Indexing is now safe-by-default.** `config/site.ts`'s `ALLOW_INDEXING`
+  used to default to blocked (`=== "true"`), so a missing or misspelled
+  `NEXT_PUBLIC_ALLOW_INDEXING` on Vercel would silently noindex the whole
+  site. The owner decided the safe default should be the opposite: indexing
+  is now ON unless `NEXT_PUBLIC_ALLOW_INDEXING` is explicitly set to the
+  literal string `"false"` (`!== "false"`). Set that env var to `"false"`
+  only for a deploy that must stay out of search (e.g. a preview branch).
+- **Named AI/answer-engine and training bots (app/robots.ts) are always
+  allowed**, independent of the indexing switch above. Previously, turning
+  general indexing off also silently blocked GPTBot, ClaudeBot,
+  PerplexityBot and every other bot named in the 2026-12-14 decision above
+  via the same blanket `Disallow: /`. Now the named-bot `allow` rules are
+  unconditional, and only the general `"*"` rule follows `ALLOW_INDEXING`.
+- **Merge PDF, Split PDF and Image Compressor stay published.** These are
+  Release 2 tools (`tools/registry.ts`) that went live ahead of the Scope
+  Lock in CLAUDE.md. Audited and found fully built (real engine, real
+  content, no placeholder) and working, so the owner chose to keep them
+  published rather than revert them to `"planned"`. The Scope Lock section
+  of CLAUDE.md is updated to name this exception. All tool counts (home
+  page, category hubs, footer, `/tools/`, sitemap.xml, `/llms.txt`) are
+  computed from `publishedTools()` at build time, so they already include
+  these 3 and already agreed before and after this decision - no count
+  needed to change.
+- **Dropped the `HowTo`/`HowToStep` JSON-LD block** from every tool page
+  (`app/[tool]/page.tsx`). Google retired `HowTo` rich results in September
+  2023; the block had no SEO/AEO value left and was pure dead weight. The
+  visible "How do you use…" accordion on the page (`HowToAccordion`,
+  still backed by `content.howTo`) is unchanged - only the structured-data
+  block was removed. The page's remaining schema (`BreadcrumbList`,
+  `SoftwareApplication`, `FAQPage`) is unchanged and is the correct set per
+  the audit; no replacement type was added, and no rating/review data was
+  added anywhere.
+- **`/llms.txt`'s "About" section now lists every company/legal page.** It
+  was missing the homepage, Terms, Cookie Policy and Disclaimer (present in
+  `sitemap.xml` and on the site, just not in this file). Added all four
+  (`app/llms.txt/route.ts`).
+- **Sitemap and URL format:** audited and found already correct - every
+  page in `app/sitemap.ts` matches a real, 200-status page, in the same
+  trailing-slash format as every canonical, `og:url` and JSON-LD `url`
+  field site-wide. No change was needed there.
