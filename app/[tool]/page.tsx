@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { publishedTools, toolBySlug } from "@/tools/registry";
 import { toolContentBySlug } from "@/content/tools";
+import { guideForTool } from "@/content/guides";
 import ConverterWorkspace from "@/components/tools/converter/ConverterWorkspace";
 import SimpleImageToFileWorkspace from "@/components/tools/converter/SimpleImageToFileWorkspace";
 import Base64Workspace from "@/components/tools/converter/Base64Workspace";
@@ -202,6 +203,7 @@ export default async function ToolPage({
     .map((relatedSlug) => toolBySlug(relatedSlug))
     .filter((related): related is NonNullable<typeof related> => !!related && related.status === "published");
   const relatedTools = relatedEntries.map((related) => ({ slug: related.slug, name: related.name }));
+  const guide = guideForTool(tool.slug);
   const relatedCards = relatedEntries.map((related) => ({
     slug: related.slug,
     name: related.name,
@@ -489,6 +491,14 @@ export default async function ToolPage({
           >
             View all tools &rarr;
           </Link>
+          {guide && (
+            <Link
+              href={`/guides/${guide.slug}/`}
+              className="mt-2 block text-sm font-semibold text-primary hover:underline"
+            >
+              Guide: {guide.h1} &rarr;
+            </Link>
+          )}
         </section>
       )}
     </main>
