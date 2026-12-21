@@ -16,3 +16,7 @@ export const GUIDES: GuideContent[] = [
 
 export const guideBySlug = (slug: string): GuideContent | undefined =>
   GUIDES.find((guide) => guide.slug === slug);
+
+/** The one guide (if any) whose `tools` list includes this tool slug, for a small backlink on the tool page. */
+export const guideForTool = (toolSlug: string): GuideContent | undefined =>
+  GUIDES.find((guide) => guide.tools.includes(toolSlug));
