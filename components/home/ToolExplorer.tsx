@@ -7,7 +7,7 @@ import { ArrowRight } from "lucide-react";
 import type { ToolCategory } from "@/tools/types";
 import { toolIcon } from "@/components/tools/toolIcons";
 import { SectionHeading } from "./Reveal";
-import { CATEGORY_ANCHOR, CATEGORY_LABEL, CATEGORY_TEXT, CATEGORY_TINT, ESSENTIAL_SLUGS, pickTools, type HomeTool } from "./homeData";
+import { CATEGORY_LABEL, CATEGORY_TEXT, CATEGORY_TINT, ESSENTIAL_SLUGS, pickTools, type HomeTool } from "./homeData";
 
 type Filter = "all" | ToolCategory;
 const ORDER: ToolCategory[] = ["image", "pdf", "document", "utilities"];
@@ -39,7 +39,9 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
     ...ORDER.filter((c) => counts[c] > 0).map((c) => ({ id: c, label: CATEGORY_LABEL[c], count: counts[c] })),
   ];
 
-  const moreHref = filter === "all" ? "/tools/" : `/tools/#${CATEGORY_ANCHOR[filter]}`;
+  // Links straight to the category hub page (not a same-page anchor), so the
+  // hub is a real, crawlable link from the home page (docs/SEO-AUDIT.md).
+  const moreHref = filter === "all" ? "/tools/" : `/tools/${filter}/`;
   const moreLabel =
     filter === "all" ? `Browse all ${tools.length} tools` : `See all ${counts[filter]} ${CATEGORY_LABEL[filter]} tools`;
 

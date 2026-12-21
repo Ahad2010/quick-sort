@@ -308,6 +308,9 @@ export default function Header() {
               </AnimatePresence>
             </div>
 
+            <Link href="/guides/" className={navLinkClass("/guides/")}>
+              Guides
+            </Link>
             <Link href="/about/" className={navLinkClass("/about/")}>
               About
             </Link>
@@ -488,9 +491,16 @@ export default function Header() {
                 </div>
 
                 <Link
-                  href="/about/"
+                  href="/guides/"
                   onClick={closeAll}
                   className="rounded-lg border-t border-border-decorative px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
+                >
+                  Guides
+                </Link>
+                <Link
+                  href="/about/"
+                  onClick={closeAll}
+                  className="rounded-lg px-2 py-3 text-sm font-semibold text-ink transition-colors hover:bg-surface-raised"
                 >
                   About
                 </Link>
