@@ -106,9 +106,7 @@ export default function RotatingText({
         <span className={`text-rotate-word ${splitLevelClassName}`}>
           {chars.map((char, i) =>
             char === " " ? (
-              <span key={i} className="text-rotate-space">
-                {" "}
-              </span>
+              <span key={i} className="text-rotate-space" data-char=" " />
             ) : (
               <motion.span
                 key={i}
@@ -118,9 +116,8 @@ export default function RotatingText({
                 exit={reduce ? undefined : preset.exit}
                 transition={{ ...preset.transition, delay: delayFor(i) }}
                 style={effect === "flip" ? { transformOrigin: "50% 50% -0.45em", backfaceVisibility: "hidden" } : undefined}
-              >
-                {char}
-              </motion.span>
+                data-char={char}
+              />
             ),
           )}
         </span>

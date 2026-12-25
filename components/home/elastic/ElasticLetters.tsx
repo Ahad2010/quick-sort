@@ -35,7 +35,8 @@ function Letter({ ch, className }: { ch: string; className?: string }) {
 
   return (
     <motion.span
-      className={`relative inline-block cursor-grab touch-pan-y select-none active:cursor-grabbing ${className ?? ""}`}
+      data-char={ch}
+      className={`relative inline-block before:content-[attr(data-char)] cursor-grab touch-pan-y select-none active:cursor-grabbing ${className ?? ""}`}
       style={{ scaleX, scaleY, originX, originY, skewX, zIndex }}
       whileHover={{ y: [0, -14, 0, -5, 0], transition: { duration: 0.6, ease: "easeOut" } }}
       onPointerDown={(e) => {
@@ -59,7 +60,6 @@ function Letter({ ch, className }: { ch: string; className?: string }) {
         if (start.current) release();
       }}
     >
-      {ch}
     </motion.span>
   );
 }
@@ -87,7 +87,7 @@ export default function ElasticLetters({
         {words.map((word, wi) => (
           <span key={wi} className={`inline-block ${wi > 0 ? "ml-[0.22em]" : ""}`}>
             {reduce
-              ? <span className={word.className}>{word.text}</span>
+              ? <span data-char={word.text} className={`before:content-[attr(data-char)] ${word.className ?? ""}`} />
               : [...word.text].map((ch, i) => <Letter key={i} ch={ch} className={word.className} />)}
           </span>
         ))}

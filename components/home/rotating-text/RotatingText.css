@@ -21,6 +21,12 @@
   display: inline-flex;
 }
 
+/* Animated letters are drawn from data-char, so the page's text holds the word
+   only once (the screen-reader copy), not twice. */
+.text-rotate [data-char]::before {
+  content: attr(data-char);
+}
+
 .text-rotate-element {
   display: inline-block;
 }

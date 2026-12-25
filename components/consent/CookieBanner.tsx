@@ -6,7 +6,8 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { BarChart3, ChevronDown, Cookie, Megaphone, ShieldCheck } from "lucide-react";
 import { onConsentChange, onConsentOpen, readConsent, saveConsent } from "./consent";
 
-// "unknown" on the server and during hydration, so the banner never flashes in the static HTML.
+// "unknown" on the server and during hydration: the banner is in the static HTML,
+// and CONSENT_BOOT_SCRIPT marks <html> so CSS hides it for a saved choice.
 const snapshot = () => (readConsent() ? "decided" : "undecided");
 const serverSnapshot = () => "unknown" as const;
 
@@ -44,38 +45,33 @@ function Switch({
  * Cookie consent banner (all pages). Accept all and Reject all are equal
  * buttons (no dark patterns); "Customize" opens per-purpose switches. The
  * choice is stored on this device only and feeds Google Consent Mode v2 for
- * when ads/analytics are added. It waits ~1 s after load so it never
- * competes with the page's first paint, and can be reopened from the
+ * when ads/analytics are added. It paints with the page (mounting it late
+ * made its text the Largest Contentful Paint), and can be reopened from the
  * footer's "Cookie settings".
  */
 export default function CookieBanner() {
   const reduce = useReducedMotion();
   const state = useSyncExternalStore(onConsentChange, snapshot, serverSnapshot);
   const [reopened, setReopened] = useState(false);
-  const [ready, setReady] = useState(false);
   const [custom, setCustom] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [ads, setAds] = useState(false);
   const titleId = useId();
   const bodyId = useId();
 
-  useEffect(() => {
-    const timer = window.setTimeout(() => setReady(true), 1000);
-    const off = onConsentOpen(() => {
-      const saved = readConsent();
-      setAnalytics(saved?.analytics ?? false);
-      setAds(saved?.ads ?? false);
-      setCustom(true);
-      setReopened(true);
-      setReady(true);
-    });
-    return () => {
-      window.clearTimeout(timer);
-      off();
-    };
-  }, []);
+  useEffect(
+    () =>
+      onConsentOpen(() => {
+        const saved = readConsent();
+        setAnalytics(saved?.analytics ?? false);
+        setAds(saved?.ads ?? false);
+        setCustom(true);
+        setReopened(true);
+      }),
+    [],
+  );
 
-  const open = ready && (state === "undecided" || reopened);
+  const open = state !== "decided" || reopened;
 
   const decide = (choice: { analytics: boolean; ads: boolean }) => {
     saveConsent(choice);
@@ -90,19 +86,24 @@ export default function CookieBanner() {
   ];
 
   return (
-    <AnimatePresence>
+    <AnimatePresence initial={false}>
       {open && (
         <motion.div
           role="dialog"
           aria-modal="false"
           aria-labelledby={titleId}
           aria-describedby={bodyId}
+          data-nosnippet
           initial={reduce ? { opacity: 0 } : { opacity: 0, y: 40, scale: 0.96 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={reduce ? { opacity: 0 } : { opacity: 0, y: 30, scale: 0.97 }}
           transition={reduce ? { duration: 0.15 } : { type: "spring", stiffness: 380, damping: 32 }}
-          className="fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[420px]"
+          className={`fixed inset-x-3 bottom-3 z-[60] sm:inset-x-auto sm:bottom-6 sm:left-6 sm:w-[420px] ${reopened ? "" : "qs-consent-auto"}`}
         >
+          {/* Without JavaScript the buttons can't work, so don't show it. */}
+          <noscript>
+            <style>{".qs-consent-auto{display:none}"}</style>
+          </noscript>
           <div className="qs-scroll relative max-h-[calc(100dvh-1.5rem)] overflow-y-auto overflow-x-hidden overscroll-contain rounded-2xl bg-surface p-4 shadow-[0_24px_60px_-12px_rgb(31_36_39/0.35),0_0_0_1px_rgb(31_36_39/0.06)] sm:rounded-3xl sm:p-6">
             {/* soft brand glow */}
             <div aria-hidden="true" className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-primary/10 blur-2xl" />
