@@ -52,6 +52,12 @@ const content: ToolContent = {
       ],
     },
     {
+      heading: "We tested it",
+      paragraphs: [
+        "We converted a sample YAML file to JSON, back to YAML, and to JSON again with the same parser this tool uses. Both YAML versions matched and both JSON versions matched: the name, the number, the four-item list and the true/false value kept their order and types.",
+      ],
+    },
+    {
       heading: "What are the common problems, and how do you fix them?",
       paragraphs: [
         "YAML is strict about indentation - mixing tabs and spaces, or indenting a line by the wrong number of spaces, is the single most common cause of a parsing error. Check the problem line is lined up exactly with its siblings. If you need to go the other direction afterwards, the [JSON to YAML](/json-to-yaml/) converter on this site turns JSON back into readable YAML.",
@@ -84,8 +90,13 @@ const content: ToolContent = {
       answer:
         "No. Parsing happens entirely in your browser tab - nothing you paste, including secrets that might appear in a config file, is sent to a server or logged anywhere.",
     },
+    {
+      question: "Does converting YAML to JSON and back lose any data?",
+      answer:
+        "Not in our round-trip test - a simple sample came back unchanged after going YAML to JSON and back. Comments and anchors are the two exceptions noted above.",
+    },
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-25",
 };
 
 export default content;

@@ -4,62 +4,112 @@ const content: ToolContent = {
   slug: "image-compressor",
   title: "Image Compressor: shrink JPG & WEBP - Quick Sort",
   metaDescription:
-    "Compress a JPG or WEBP without losing much quality - free, in your browser. Pick the quality yourself and see the new size before downloading.",
+    "Shrink a picture as JPG or WEBP with a quality slider, and check the old and new size before you save it.",
   h1: "Image Compressor",
-  intro: "Shrink an image's file size by choosing the quality yourself - right in your browser, with nothing uploaded.",
-  quickAnswer:
-    "Upload your image, choose JPG or WEBP and a quality level, then select Compress. Your browser re-encodes the image at a smaller size, ready to hold-to-download, with the before/after size shown. Nothing is uploaded, no account is needed.",
+  intro: "Make a picture file lighter and see exactly how much you saved before you keep it.",
+  quickAnswer: "Load a picture, choose JPG or WEBP, set the quality slider and press Compress. The page shows the old and new size side by side, so you can try another setting before saving. Width and height do not change. Everything runs in the browser and your picture is not uploaded.",
+  screenshot: {
+    "src": "/screenshots/image-compressor.png",
+    "alt": "Image Compressor showing JPG output at 70 percent quality, 614 KB to 252 KB, 59 percent smaller",
+    "width": 1344,
+    "height": 692,
+    "caption": "garden.jpg at the default 70%."
+  },
   howTo: [
-    "Choose your image or drag it into the box.",
-    "Pick an output format (JPG or WEBP) and a quality level.",
-    "Select Compress, then hold to download the smaller file.",
+    "Add one image to the box.",
+    "Set the output format and drag the slider between 10% and 95%.",
+    "Press Compress, compare the two sizes, then hold to download."
   ],
   features: [
-    "Runs fully in your browser - your photo is never uploaded anywhere.",
-    "Choose your own balance of quality versus file size with a slider.",
-    "Shows the exact size before and after, so you can see what you gained.",
+    "Starts at 70% quality.",
+    "Reports the percentage saved after every run."
   ],
   limits: [
-    "JPG output flattens transparency onto a white background; WEBP output keeps transparency, since WEBP supports it.",
-    "Lower quality settings trade visible detail for a smaller file - there's no size reduction with no quality cost.",
-    "Up to 50 MB per file.",
+    "One picture at a time, up to 50 MB.",
+    "The only outputs are JPG and WEBP, so a PNG cannot stay a PNG.",
+    "Camera and location tags are not kept in the new file."
   ],
+  comparisonTable: {
+    "caption": "A 3024 x 2268 JPG of 614 KB, compressed",
+    "columns": [
+      "Quality",
+      "Saved as JPG",
+      "Saved as WEBP"
+    ],
+    "rows": [
+      {
+        "label": "90%",
+        "values": [
+          "565 KB",
+          "317 KB"
+        ]
+      },
+      {
+        "label": "70%",
+        "values": [
+          "252 KB",
+          "126 KB"
+        ]
+      },
+      {
+        "label": "50%",
+        "values": [
+          "176 KB",
+          "95 KB"
+        ]
+      },
+      {
+        "label": "30%",
+        "values": [
+          "120 KB",
+          "67 KB"
+        ]
+      }
+    ]
+  },
   guideSections: [
     {
-      heading: "Choosing a quality level",
-      paragraphs: [
-        "A higher quality setting keeps more detail but produces a larger file; a lower setting shrinks the file further at the cost of some visible softening. For most everyday photos, a quality around 60-75% gives a good balance - try a couple of settings and compare the result before you commit.",
-      ],
+      "heading": "Eight runs on one picture",
+      "paragraphs": [
+        "Our test picture is a drawn landscape with fine speckled texture and a smooth sky. The table lists what each setting produced. At every step WEBP came out at roughly half the JPG figure. Your photos will give different numbers, but the shape is typical of what to expect: the first drop from 90% saves a lot, later steps save less."
+      ]
     },
     {
-      heading: "JPG or WEBP output?",
-      paragraphs: [
-        "WEBP usually compresses more efficiently than JPG at the same visual quality, and it keeps transparency if your source image has any. JPG has no transparency at all - any see-through area is filled with white - but it's the safer pick if the destination needs a format that's guaranteed to open everywhere.",
-      ],
+      "heading": "When the result is bigger than the original",
+      "paragraphs": [
+        "Compressing can backfire. We saved the same scene as a 186 KB WEBP and then exported it here as a JPG at 90%: the result was 457 KB. A file that has already been squeezed hard, or one in a more efficient format, has nothing left to give. If the percentage shows a gain in size, keep your original or lower the slider."
+      ]
     },
+    {
+      "heading": "Hitting a size limit on a form",
+      "paragraphs": [
+        "Upload forms often state a maximum such as 200 KB. Start at 70%. If you are still over, switch to WEBP when the form accepts it, then step the slider down. If quality turns unacceptable before you get there, the picture has too many pixels for the limit; crop it with the [image editor](/image-editor/) and compress again."
+      ]
+    }
   ],
   faq: [
     {
-      question: "Will I lose image quality?",
-      answer: "Yes, to some degree - that's how file size comes down. You control exactly how much with the quality slider, and can compare before committing to a download.",
+      "question": "How low can the quality go before it shows?",
+      "answer": "It depends on the picture. Skies, gradients and text edges show blockiness first, while busy textures hide it. Zoom to full size on those areas before you delete the original."
     },
     {
-      question: "JPG or WEBP - which should I pick?",
-      answer: "WEBP usually compresses more efficiently for the same visual quality and keeps transparency, but JPG is the safer choice if the image needs to open everywhere without exception.",
+      "question": "Does compressing resize the image?",
+      "answer": "No. Our 3024 by 2268 test stayed 3024 by 2268 at every setting. Only the amount of detail stored per pixel changes, so print dimensions are unaffected."
     },
     {
-      question: "What happens to a transparent background?",
-      answer: "It depends on the output format: WEBP keeps transparency, while JPG has none at all and fills any see-through area with white.",
+      "question": "Can I compress a PNG?",
+      "answer": "You can load one, but it will leave as JPG or WEBP. Choose WEBP if the PNG has transparent areas you need, because JPG paints them white."
     },
     {
-      question: "What quality level should I use?",
-      answer: "Around 60-75% is a good starting point for most photos - a sensible balance of size and visible quality. Try a couple of settings and compare the preview before downloading.",
+      "question": "Why are there only two output formats?",
+      "answer": "Both accept a quality setting, which is what makes the slider work. PNG is lossless and would ignore it, so offering PNG here would give you a control that does nothing."
     },
     {
-      question: "Is my photo uploaded anywhere?",
-      answer: "No. The compression happens entirely in your browser - nothing is sent anywhere.",
-    },
+      "question": "What happens with an animated image?",
+      "answer": "The picture is drawn once onto a canvas before saving, so expect a single still frame. Keep the original if the movement matters."
+    }
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

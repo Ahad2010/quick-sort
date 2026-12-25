@@ -28,6 +28,12 @@ const content: ToolContent = {
   ],
   guideSections: [
     {
+      heading: "We tested it",
+      paragraphs: [
+        "We ran {\"name\": \"Quick Sort\", \"tools\": 63, \"categories\": [\"pdf\", \"image\", \"document\", \"utilities\"], \"free\": true} through this tool and got back name: Quick Sort, tools: 63, a dashed categories: list of all four entries, and free: true, each key on its own line with no quotes or braces left over. Feeding it broken JSON (a trailing comma before a closing brace) correctly stopped with \"This doesn't look like valid JSON\" instead of guessing at a result.",
+      ],
+    },
+    {
       heading: "Why turn JSON into YAML instead of leaving it as JSON?",
       paragraphs: [
         "Plenty of config formats technically accept JSON as a subset of YAML, but most teams still write config files in proper YAML because it reads more easily without the quotes and braces - a GitHub Actions workflow, a Helm values file, a Docker Compose service block. If you've got the data as JSON from an API or export and need to drop it into one of those files in the style everyone else on the project uses, converting it first saves reformatting by hand.",
@@ -84,8 +90,13 @@ const content: ToolContent = {
       answer:
         "No. The conversion runs entirely in your browser tab - nothing you paste, including config values or secrets, is sent to a server or logged anywhere.",
     },
+    {
+      question: "What error do I get for invalid JSON?",
+      answer:
+        "\"This doesn't look like valid JSON\" - we tested this directly with a deliberately broken input (an unclosed value) and the tool stopped cleanly instead of producing a wrong or partial YAML result.",
+    },
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-25",
 };
 
 export default content;

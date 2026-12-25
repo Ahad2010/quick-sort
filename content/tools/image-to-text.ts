@@ -17,50 +17,50 @@ const content: ToolContent = {
   features: [
     "Runs fully in your browser - your image is never uploaded to a server for processing.",
     "Shows live progress while reading the image.",
-    "Works on photos, screenshots and scanned documents with clear text.",
+    "Accepts photos, screenshots and pictures of scanned pages.",
   ],
   limits: [
     "English text only.",
-    "Works best on clear, well-lit, horizontal text - handwriting and heavily stylized fonts are less reliable.",
     "Up to 50 MB per file.",
-    "The first run downloads a small language model, so it may take a few seconds longer than later runs.",
+    "The first run downloads an English language data file before it can read anything.",
   ],
   guideSections: [
     {
-      heading: "Tips for better OCR results",
+      heading: "What's actually running",
       paragraphs: [
-        "Clear, well-lit photos with the text held straight (not at an angle) and in sharp focus give the most accurate results. A screenshot of digital text almost always reads perfectly, while a blurry or low-contrast photo of printed text can produce mistakes.",
+        "This tool runs Tesseract.js, an open-source OCR engine, as a WebAssembly worker inside your browser tab. There is no server API behind it. On first use it downloads an English language data file from a public CDN (jsDelivr). Your image itself is not sent with that request.",
       ],
     },
     {
       heading: "Also works on a scanned PDF page",
       paragraphs: [
-        "If a PDF won't give you text with this site's PDF to Text tool, it's almost certainly a scan - a photo of a page with no real text behind it. Save or screenshot that page as an image first, then run it through this tool: it reads the words out of the picture itself, which is exactly the case PDF to Text can't handle.",
+        "If a PDF won't give you text with this site's PDF to Text tool, it may be a scan - a photo of a page with no real text behind it. Save or screenshot that page as an image first, then run it through this tool, which reads from the picture itself.",
       ],
     },
   ],
   faq: [
     {
-      question: "Does this work on handwriting?",
-      answer: "It can sometimes read neat handwriting, but it's built and tuned for printed text - results on handwriting are less reliable.",
-    },
-    {
       question: "Is my image uploaded to a server?",
       answer: "No. The text recognition runs entirely on your own device, inside this browser tab - your image is never uploaded anywhere.",
     },
     {
-      question: "Why does the first run feel slower?",
-      answer: "The first time you use this tool, your browser downloads a small language model needed for recognition. After that, it runs faster since the model is already loaded.",
+      question: "Why does the first run need a download?",
+      answer: "The OCR engine needs an English language data file before it can recognise anything, and it fetches that the first time you use the tool.",
     },
     {
       question: "Does this support languages other than English?",
-      answer: "Not currently - recognition is set up for English text only, so results on other languages won't be reliable.",
+      answer: "Not currently - recognition is set up for English text only.",
     },
     {
       question: "Can I use this on a scanned PDF page instead of a photo?",
-      answer: "Yes - save or screenshot the page as an image first, then upload that here. This is the right tool for a scan; PDF to Text only works on PDFs with real, selectable text already in them.",
+      answer: "Yes - save or screenshot the page as an image first, then upload that here. PDF to Text only works on PDFs with real, selectable text already in them.",
+    },
+    {
+      question: "What OCR software does this use?",
+      answer: "Tesseract.js, an open-source text-recognition engine that runs in your browser tab.",
     },
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

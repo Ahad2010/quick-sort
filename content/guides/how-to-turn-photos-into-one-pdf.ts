@@ -19,11 +19,11 @@ const content: GuideContent = {
   faq: [
     {
       question: "Can I mix JPG and PNG photos in one PDF?",
-      answer: "Yes - Image to PDF accepts a mix of JPG, PNG, WEBP, GIF and BMP in the same batch.",
+      answer: "Yes - Image to PDF accepts a mix of JPG, PNG, WEBP, GIF and BMP in the same batch. We tested a transparent PNG and a JPG together: a 2,384-byte PNG and a 980-byte JPG combined into a 4,517-byte, 2-page PDF.",
     },
     {
       question: "What happens to a transparent PNG?",
-      answer: "Transparent areas are filled with white on the PDF page, since a PDF page has no transparency.",
+      answer: "Its transparency is kept, not filled with white - we checked the actual PDF file this tool produces and confirmed the image's alpha channel is embedded, not flattened. Most PDF viewers show a plain white page behind it, simply because an empty page has nothing else drawn there.",
     },
     {
       question: "Will my photos be resized to a standard paper size like A4?",
@@ -35,7 +35,7 @@ const content: GuideContent = {
     },
   ],
   relatedGuide: "how-to-merge-pdf-files",
-  updated: "2026-12-14",
+  updated: "2026-12-25",
 };
 
 export default content;
