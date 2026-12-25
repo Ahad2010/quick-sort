@@ -1,0 +1,334 @@
+{
+  "/": {
+    "date": "2026-12-25",
+    "hash": "b9614e637013d686"
+  },
+  "/about/": {
+    "date": "2026-12-25",
+    "hash": "86bd663e83961ff1"
+  },
+  "/avif-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "98bae177d49e1300"
+  },
+  "/avif-to-png/": {
+    "date": "2026-12-25",
+    "hash": "601c73e2ca7e8705"
+  },
+  "/avif-to-webp/": {
+    "date": "2026-12-25",
+    "hash": "121c15d4a88633f3"
+  },
+  "/base64-encoder-decoder/": {
+    "date": "2026-12-15",
+    "hash": "afb5603866ff964a"
+  },
+  "/base64-to-image/": {
+    "date": "2026-12-15",
+    "hash": "2f858135fa08526d"
+  },
+  "/bmp-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "b9653dd6ba8a9dba"
+  },
+  "/case-converter/": {
+    "date": "2026-12-15",
+    "hash": "2b3757b3753f2967"
+  },
+  "/color-converter/": {
+    "date": "2026-12-25",
+    "hash": "ef9d15ea4aebe018"
+  },
+  "/contact/": {
+    "date": "2026-12-20",
+    "hash": "18b54bfccdd0f7a3"
+  },
+  "/convert-image-to-300-dpi/": {
+    "date": "2026-12-15",
+    "hash": "792044a6ab9574a7"
+  },
+  "/cookie-policy/": {
+    "date": "2026-12-15",
+    "hash": "4340c1b7af03f120"
+  },
+  "/csv-to-excel/": {
+    "date": "2026-12-25",
+    "hash": "165a57b8eff56ed4"
+  },
+  "/csv-to-json/": {
+    "date": "2026-12-15",
+    "hash": "805215ea29af60fb"
+  },
+  "/disclaimer/": {
+    "date": "2026-12-15",
+    "hash": "dcf3c01363b6be51"
+  },
+  "/excel-to-csv/": {
+    "date": "2026-12-15",
+    "hash": "7158e5825efd9cb4"
+  },
+  "/excel-to-json/": {
+    "date": "2026-12-15",
+    "hash": "9402af8e0fdd51c4"
+  },
+  "/font-maker/": {
+    "date": "2026-12-15",
+    "hash": "164d135cbffe43b7"
+  },
+  "/gif-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "595f80fa61477b12"
+  },
+  "/gif-to-png/": {
+    "date": "2026-12-25",
+    "hash": "4f55e54a97cfde63"
+  },
+  "/guides/": {
+    "date": "2026-12-15",
+    "hash": "10eb6de9bc25e6fd"
+  },
+  "/guides/how-to-merge-pdf-files/": {
+    "date": "2026-12-25",
+    "hash": "86fa2553470c9cc7"
+  },
+  "/guides/how-to-open-a-csv-file-in-excel/": {
+    "date": "2026-12-15",
+    "hash": "0f0c4fe6a9532ddb"
+  },
+  "/guides/how-to-open-heic-photos-on-windows/": {
+    "date": "2026-12-15",
+    "hash": "9514db0e7ad0f3d5"
+  },
+  "/guides/how-to-shrink-photos-for-email/": {
+    "date": "2026-12-15",
+    "hash": "e4c07da6583b1c17"
+  },
+  "/guides/how-to-turn-photos-into-one-pdf/": {
+    "date": "2026-12-25",
+    "hash": "40837d45e7519af1"
+  },
+  "/heic-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "2886e50cc0b7ec33"
+  },
+  "/heic-to-png/": {
+    "date": "2026-12-15",
+    "hash": "39134401884e02fd"
+  },
+  "/help/": {
+    "date": "2026-12-15",
+    "hash": "3239fc1764a91943"
+  },
+  "/html-to-image/": {
+    "date": "2026-12-15",
+    "hash": "29f93a3f14931557"
+  },
+  "/html-to-pdf/": {
+    "date": "2026-12-15",
+    "hash": "52ec9fe0a7e9aae6"
+  },
+  "/html-to-txt/": {
+    "date": "2026-12-15",
+    "hash": "5e0b4039d6b48ca5"
+  },
+  "/image-compressor/": {
+    "date": "2026-12-25",
+    "hash": "47527a56e860f6ea"
+  },
+  "/image-converter/": {
+    "date": "2026-12-15",
+    "hash": "9a30ed8c8b638a9d"
+  },
+  "/image-editor/": {
+    "date": "2026-12-15",
+    "hash": "c3d9dfefa40d48b7"
+  },
+  "/image-to-base64/": {
+    "date": "2026-12-15",
+    "hash": "c29ac5f53dc452e5"
+  },
+  "/image-to-ico/": {
+    "date": "2026-12-15",
+    "hash": "c8a86684b8740a21"
+  },
+  "/image-to-pdf/": {
+    "date": "2026-12-15",
+    "hash": "f18156eeee129bf9"
+  },
+  "/image-to-text/": {
+    "date": "2026-12-25",
+    "hash": "015de197327d6fe8"
+  },
+  "/jpg-to-bmp/": {
+    "date": "2026-12-15",
+    "hash": "415b343120ee24ba"
+  },
+  "/jpg-to-pdf/": {
+    "date": "2026-12-25",
+    "hash": "033b85693b2ff1dd"
+  },
+  "/jpg-to-png/": {
+    "date": "2026-12-25",
+    "hash": "01effcd915d6a96a"
+  },
+  "/jpg-to-webp/": {
+    "date": "2026-12-25",
+    "hash": "bc903d05c7b467d5"
+  },
+  "/json-to-csv/": {
+    "date": "2026-12-15",
+    "hash": "4e01915204f22fa7"
+  },
+  "/json-to-xml/": {
+    "date": "2026-12-15",
+    "hash": "d4a9600338b10b8f"
+  },
+  "/json-to-yaml/": {
+    "date": "2026-12-25",
+    "hash": "3f419f8af9dbcdc3"
+  },
+  "/licenses/": {
+    "date": "2026-12-25",
+    "hash": "ac6e0d516dce7a0e"
+  },
+  "/markdown-to-html/": {
+    "date": "2026-12-15",
+    "hash": "19eb5c6328ecba27"
+  },
+  "/markdown-to-pdf/": {
+    "date": "2026-12-15",
+    "hash": "0eeb299d6267fc63"
+  },
+  "/merge-pdf/": {
+    "date": "2026-12-25",
+    "hash": "456a6926c98a515e"
+  },
+  "/pdf-to-html/": {
+    "date": "2026-12-25",
+    "hash": "d2bad528595d79ca"
+  },
+  "/pdf-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "e750e79c4cef033a"
+  },
+  "/pdf-to-markdown/": {
+    "date": "2026-12-15",
+    "hash": "e4a633988e762097"
+  },
+  "/pdf-to-png/": {
+    "date": "2026-12-15",
+    "hash": "fa67d11d003c3728"
+  },
+  "/pdf-to-text/": {
+    "date": "2026-12-25",
+    "hash": "a00420ed48a99349"
+  },
+  "/png-to-bmp/": {
+    "date": "2026-12-15",
+    "hash": "a664aebad59efb5a"
+  },
+  "/png-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "b2dbb4b07480c8fd"
+  },
+  "/png-to-pdf/": {
+    "date": "2026-12-15",
+    "hash": "8cdd4ed466d1ff21"
+  },
+  "/png-to-webp/": {
+    "date": "2026-12-25",
+    "hash": "ee85923aedba2654"
+  },
+  "/privacy-policy/": {
+    "date": "2026-12-15",
+    "hash": "94755742c757b748"
+  },
+  "/qr-code-generator/": {
+    "date": "2026-12-15",
+    "hash": "139b9bad2032a85d"
+  },
+  "/qr-code-reader/": {
+    "date": "2026-12-15",
+    "hash": "d4ff85e79b70264e"
+  },
+  "/split-pdf/": {
+    "date": "2026-12-25",
+    "hash": "90df40ef634b83fd"
+  },
+  "/svg-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "6158fef43eb52519"
+  },
+  "/svg-to-png/": {
+    "date": "2026-12-25",
+    "hash": "590bf0ef836fc713"
+  },
+  "/terms/": {
+    "date": "2026-12-15",
+    "hash": "1cf2c1b270be154d"
+  },
+  "/text-to-pdf/": {
+    "date": "2026-12-15",
+    "hash": "a2581816d98237bf"
+  },
+  "/text-to-word/": {
+    "date": "2026-12-15",
+    "hash": "a14b6632ad030b2d"
+  },
+  "/timestamp-converter/": {
+    "date": "2026-12-25",
+    "hash": "09f9edd8ed9c80b9"
+  },
+  "/tools/": {
+    "date": "2026-12-15",
+    "hash": "63636e6c815e04f1"
+  },
+  "/tools/document/": {
+    "date": "2026-12-15",
+    "hash": "2b6ab404af0eb570"
+  },
+  "/tools/image/": {
+    "date": "2026-12-15",
+    "hash": "db4870cd90964170"
+  },
+  "/tools/pdf/": {
+    "date": "2026-12-15",
+    "hash": "3cf139392770038d"
+  },
+  "/tools/utilities/": {
+    "date": "2026-12-15",
+    "hash": "bc4a8de78562be24"
+  },
+  "/txt-to-html/": {
+    "date": "2026-12-15",
+    "hash": "1ea1c803377dc27b"
+  },
+  "/unit-converter/": {
+    "date": "2026-12-25",
+    "hash": "5e277615f651fcfd"
+  },
+  "/url-encoder-decoder/": {
+    "date": "2026-12-15",
+    "hash": "45e8a54a8d640800"
+  },
+  "/webp-to-jpg/": {
+    "date": "2026-12-25",
+    "hash": "4710608498fd6756"
+  },
+  "/webp-to-png/": {
+    "date": "2026-12-25",
+    "hash": "77f26d407a79602c"
+  },
+  "/world-clock/": {
+    "date": "2026-12-25",
+    "hash": "ce11d93b45ab0eb5"
+  },
+  "/xml-to-json/": {
+    "date": "2026-12-15",
+    "hash": "cb4f0026b58c1ac1"
+  },
+  "/yaml-to-json/": {
+    "date": "2026-12-25",
+    "hash": "c4b5841274b166e2"
+  }
+}
