@@ -2,9 +2,9 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "world-clock",
-  title: "World Clock: compare time zones, free - Quick Sort",
+  title: "Pakistan Time Difference: World Clock - Quick Sort",
   metaDescription:
-    "Compare Pakistan time with any country in the world. See live local times and how many hours ahead or behind each country is, free, right in your browser.",
+    "See how many hours a country is ahead of or behind Pakistan. Add countries from the list and compare live local times side by side.",
   h1: "World Clock - Time Zone Comparison",
   intro:
     "Compare Pakistan time with any other country's time, live. Add as many countries as you like and see each one's current time and how far ahead or behind it is from Pakistan.",
@@ -74,6 +74,7 @@ const content: ToolContent = {
         "You can add as many as you like from the list - there's no fixed limit, so you can build a full comparison for every country or team you deal with regularly.",
     },
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

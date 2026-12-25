@@ -97,7 +97,7 @@ const content: ToolContent = {
     {
       question: "Are my images uploaded to a server?",
       answer:
-        "No. Every conversion happens inside your own browser tab, on your own device. Your JPG files are never sent anywhere else, before, during or after the conversion, and it keeps working offline too.",
+        "No. Every conversion happens inside your own browser tab, on your own device. Your JPG files are never sent anywhere else, before, during or after the conversion.",
     },
   ],
 };

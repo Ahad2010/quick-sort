@@ -43,9 +43,7 @@ export default function AboutPage() {
         </p>
         <p className="text-text-muted">
           That means your files stay private by construction, not just by policy - there is no server for
-          them to be sent to in the first place. A tool only needs the network once, briefly, the first
-          time you open it, to load the small library it uses to convert that file type; after that, the
-          actual conversion runs offline on your device.
+          them to be sent to in the first place.
         </p>
       </section>
 

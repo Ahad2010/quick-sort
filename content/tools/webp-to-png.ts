@@ -103,7 +103,7 @@ const content: ToolContent = {
     {
       question: "Are my images uploaded to a server?",
       answer:
-        "No. Every conversion happens inside your own browser tab, on your device. Your WEBP files are never sent anywhere, and the tool keeps working offline once the page has first loaded in your browser.",
+        "No. Every conversion happens inside your own browser tab, on your device. Your WEBP files are never sent anywhere.",
     },
     {
       question: "Why is my PNG bigger than the original WEBP?",
