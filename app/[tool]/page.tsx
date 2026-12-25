@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -394,6 +395,21 @@ export default async function ToolPage({
       </div>
 
       <HowToAccordion title={`How do you use the ${content.h1}?`} steps={content.howTo} />
+
+      {content.screenshot && (
+        <figure className="mx-auto w-full max-w-3xl min-w-0">
+          <Image
+            src={content.screenshot.src}
+            alt={content.screenshot.alt}
+            width={content.screenshot.width}
+            height={content.screenshot.height}
+            className="h-auto w-full rounded-2xl border border-border-decorative"
+          />
+          {content.screenshot.caption && (
+            <figcaption className="mt-2 text-center text-sm text-text-muted">{content.screenshot.caption}</figcaption>
+          )}
+        </figure>
+      )}
 
       <section className="mx-auto flex w-full max-w-3xl min-w-0 flex-col gap-8">
         {content.guideSections.map((guideSection, index) => (

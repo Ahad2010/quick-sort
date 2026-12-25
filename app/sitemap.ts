@@ -17,6 +17,7 @@ const PAGES = [
   "/terms/",
   "/cookie-policy/",
   "/disclaimer/",
+  "/licenses/",
   "/help/",
   "/guides/",
 ];

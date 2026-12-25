@@ -15,6 +15,15 @@ export type GuideSection = {
   paragraphs: string[];
 };
 
+export type Screenshot = {
+  /** Path under public/, e.g. "/screenshots/jpg-to-pdf.png". */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
+
 export type ToolContent = {
   slug: string;
   title: string;
@@ -27,6 +36,8 @@ export type ToolContent = {
    * answer box).
    */
   quickAnswer: string;
+  /** A real capture of this tool's own result, shown under the how-to steps. */
+  screenshot?: Screenshot;
   /** Exactly 3 steps (docs/CONTENT-BLUEPRINT.md). */
   howTo: string[];
   features: string[];

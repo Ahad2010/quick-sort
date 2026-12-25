@@ -1,6 +1,11 @@
 import Link from "next/link";
 
-export type LegalSection = { heading: string; paragraphs: string[]; list?: string[] };
+export type LegalSection = {
+  heading: string;
+  paragraphs: string[];
+  list?: string[];
+  links?: { label: string; href: string }[];
+};
 
 /** Shared layout for the legal pages (privacy, terms, cookies, disclaimer) - breadcrumb, H1, intro, dated sections. */
 export default function LegalPage({
@@ -44,6 +49,17 @@ export default function LegalPage({
                 <li key={i} className="flex gap-2">
                   <span aria-hidden="true">•</span>
                   <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {section.links && (
+            <ul className="flex flex-col gap-2">
+              {section.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} className="font-semibold text-ink underline underline-offset-2 hover:text-primary">
+                    {link.label}
+                  </a>
                 </li>
               ))}
             </ul>

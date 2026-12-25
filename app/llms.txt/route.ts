@@ -55,6 +55,7 @@ export function GET() {
     `- [Terms](${absoluteUrl("/terms/")})`,
     `- [Cookie policy](${absoluteUrl("/cookie-policy/")})`,
     `- [Disclaimer](${absoluteUrl("/disclaimer/")})`,
+    `- [Open source licenses](${absoluteUrl("/licenses/")})`,
     "",
   );
   return new Response(lines.join("\n"), { headers: { "Content-Type": "text/plain; charset=utf-8" } });

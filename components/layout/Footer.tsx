@@ -178,6 +178,9 @@ export default function Footer() {
             <Link href="/disclaimer/" className="transition-colors hover:text-white">
               Disclaimer
             </Link>
+            <Link href="/licenses/" className="transition-colors hover:text-white">
+              Licenses
+            </Link>
             <CookieSettingsLink className="transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white" />
           </nav>
         </div>

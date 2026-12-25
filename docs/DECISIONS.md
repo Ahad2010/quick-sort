@@ -415,3 +415,7 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   page in `app/sitemap.ts` matches a real, 200-status page, in the same
   trailing-slash format as every canonical, `og:url` and JSON-LD `url`
   field site-wide. No change was needed there.
+- **2026-12-25** - Owner approved keeping `heic2any` (MIT) although its bundle
+  contains libheif 1.10.0 and libde265, both LGPL-3.0-or-later, outside the
+  allowed-licence list. Condition: credit both with licence and source links on
+  `/licenses/` (linked from the footer). Applies to these two libraries only.
