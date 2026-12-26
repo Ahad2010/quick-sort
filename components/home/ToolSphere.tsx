@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import dynamic from "next/dynamic";
 import type { ToolCategory } from "@/tools/types";
 import type { MenuItem } from "./infinite-menu/InfiniteMenu";
-import { CATEGORY_LABEL, type HomeTool } from "./homeData";
+import { CATEGORY_LABEL, isNewTool, newToolsFirst, type HomeTool } from "./homeData";
 
 // The WebGL engine is its own chunk: fetched while the browser is idle after
 // the page has loaded (never in the hero's first paint), and mounted only
@@ -86,6 +86,16 @@ function paintTile(tool: HomeTool, t: ReturnType<typeof tokens>, fontHeading: st
   ctx.fillStyle = t.white;
   ctx.textBaseline = "middle";
   ctx.fillText(label, 58, 63);
+
+  if (isNewTool(tool.slug)) {
+    ctx.fillStyle = t.white;
+    ctx.beginPath();
+    ctx.roundRect(TILE - 136, 40, 96, 44, 22);
+    ctx.fill();
+    ctx.fillStyle = t.ink;
+    ctx.font = `800 22px ${fontHeading}`;
+    ctx.fillText("NEW", TILE - 112, 63);
+  }
 
   // Big type: "JPG -> PNG", or the tool name.
   const pair = formatPair(tool.name);
@@ -197,14 +207,15 @@ export default function ToolSphere({ tools }: { tools: HomeTool[] }) {
       const t = tokens();
       const fontHeading = getComputedStyle(document.documentElement).getPropertyValue("--font-heading").trim() || "sans-serif";
       const list: MenuItem[] = [];
-      for (let i = 0; i < tools.length; i++) {
+      const ordered = newToolsFirst(tools);
+      for (let i = 0; i < ordered.length; i++) {
         // Paint in small slices so scrolling stays smooth while the tiles are made.
         if (i > 0 && i % 8 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
         if (!alive) return;
-        const tool = tools[i];
+        const tool = ordered[i];
         const canvas = paintTile(tool, t, fontHeading);
         if (!canvas) continue;
-        list.push({ image: canvas, title: tool.name.replace(/ - .*/, ""), description: tool.description, link: `/${tool.slug}/` });
+        list.push({ image: canvas, title: `${tool.name.replace(/ - .*/, "")}${isNewTool(tool.slug) ? " (New)" : ""}`, description: tool.description, link: `/${tool.slug}/` });
       }
       if (alive) setItems(list);
     })();

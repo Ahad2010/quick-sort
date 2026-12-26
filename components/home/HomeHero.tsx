@@ -4,7 +4,7 @@ import { toolIcon } from "@/components/tools/toolIcons";
 import HeroSearch from "./HeroSearch";
 import HeroVisual from "./HeroVisual";
 import RotatingText from "./rotating-text/RotatingText";
-import { CATEGORY_TEXT, CATEGORY_TINT, type HomeTool } from "./homeData";
+import { CATEGORY_TEXT, CATEGORY_TINT, NEW_SLUGS, pickTools, type HomeTool } from "./homeData";
 
 const TRUST = ["Free", "No watermark", "No sign-up", "Processed on your device"];
 
@@ -111,6 +111,19 @@ export default function HomeHero({ tools, quickPicks }: { tools: HomeTool[]; qui
 
           <div className="qs-rise relative z-40 mt-8 w-full max-w-xl" style={{ animationDelay: "800ms" }}>
             <HeroSearch tools={tools} />
+          </div>
+
+          <div className="qs-rise mt-5 flex max-w-xl flex-wrap items-center gap-2" style={{ animationDelay: "840ms" }}>
+            <span className="rounded-full bg-primary px-2 py-0.5 text-[11px] font-heading font-bold uppercase text-white">New</span>
+            {pickTools(tools, NEW_SLUGS).map((tool) => (
+              <Link
+                key={tool.slug}
+                href={`/${tool.slug}/`}
+                className="rounded-full border border-primary/30 bg-surface px-3 py-1.5 text-xs font-semibold text-ink transition-colors hover:border-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus sm:text-sm"
+              >
+                {tool.name}
+              </Link>
+            ))}
           </div>
 
           {quickPicks.length > 0 && (

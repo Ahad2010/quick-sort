@@ -67,6 +67,10 @@ export type ToolEngine =
   | { kind: "font-preview" }
   | { kind: "timezone-compare" }
   | { kind: "image-editor" }
+  | { kind: "excel-to-pdf" }
+  | { kind: "word-to-pdf" }
+  | { kind: "text-diff" }
+  | { kind: "favicon" }
   | { kind: "none" };
 
 export type ToolRegistryEntry = {

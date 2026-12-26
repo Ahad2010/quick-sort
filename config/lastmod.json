@@ -1,7 +1,7 @@
 {
   "/": {
-    "date": "2026-12-25",
-    "hash": "b9614e637013d686"
+    "date": "2026-12-26",
+    "hash": "78b3d60bedfcf973"
   },
   "/about/": {
     "date": "2026-12-25",
@@ -71,6 +71,14 @@
     "date": "2026-12-15",
     "hash": "9402af8e0fdd51c4"
   },
+  "/excel-to-pdf/": {
+    "date": "2026-12-26",
+    "hash": "9ea68cedf0c74fb3"
+  },
+  "/favicon-maker/": {
+    "date": "2026-12-26",
+    "hash": "be4222ea8d0ae845"
+  },
   "/font-maker/": {
     "date": "2026-12-15",
     "hash": "164d135cbffe43b7"
@@ -84,8 +92,20 @@
     "hash": "4f55e54a97cfde63"
   },
   "/guides/": {
-    "date": "2026-12-15",
-    "hash": "10eb6de9bc25e6fd"
+    "date": "2026-12-26",
+    "hash": "2f672ace524f43b9"
+  },
+  "/guides/how-to-add-a-favicon-to-your-website/": {
+    "date": "2026-12-26",
+    "hash": "d22eb0c3949083e9"
+  },
+  "/guides/how-to-compare-two-versions-of-a-document/": {
+    "date": "2026-12-26",
+    "hash": "82a613e98d510305"
+  },
+  "/guides/how-to-fit-a-wide-excel-sheet-into-a-pdf/": {
+    "date": "2026-12-26",
+    "hash": "2ec4e34e414aad52"
   },
   "/guides/how-to-merge-pdf-files/": {
     "date": "2026-12-25",
@@ -98,6 +118,10 @@
   "/guides/how-to-open-heic-photos-on-windows/": {
     "date": "2026-12-15",
     "hash": "9514db0e7ad0f3d5"
+  },
+  "/guides/how-to-send-a-word-document-as-a-pdf/": {
+    "date": "2026-12-26",
+    "hash": "1670bd6bfebe2291"
   },
   "/guides/how-to-shrink-photos-for-email/": {
     "date": "2026-12-15",
@@ -267,6 +291,10 @@
     "date": "2026-12-15",
     "hash": "1cf2c1b270be154d"
   },
+  "/text-diff-checker/": {
+    "date": "2026-12-26",
+    "hash": "96ecd94241680eae"
+  },
   "/text-to-pdf/": {
     "date": "2026-12-15",
     "hash": "a2581816d98237bf"
@@ -280,24 +308,24 @@
     "hash": "09f9edd8ed9c80b9"
   },
   "/tools/": {
-    "date": "2026-12-15",
-    "hash": "63636e6c815e04f1"
+    "date": "2026-12-26",
+    "hash": "eff2adc714335fa1"
   },
   "/tools/document/": {
     "date": "2026-12-15",
     "hash": "2b6ab404af0eb570"
   },
   "/tools/image/": {
-    "date": "2026-12-15",
-    "hash": "db4870cd90964170"
+    "date": "2026-12-26",
+    "hash": "048303586afb0129"
   },
   "/tools/pdf/": {
-    "date": "2026-12-15",
-    "hash": "3cf139392770038d"
+    "date": "2026-12-26",
+    "hash": "19de988bc21b5005"
   },
   "/tools/utilities/": {
-    "date": "2026-12-15",
-    "hash": "bc4a8de78562be24"
+    "date": "2026-12-26",
+    "hash": "df88eaa8843c8bf5"
   },
   "/txt-to-html/": {
     "date": "2026-12-15",
@@ -318,6 +346,10 @@
   "/webp-to-png/": {
     "date": "2026-12-25",
     "hash": "77f26d407a79602c"
+  },
+  "/word-to-pdf/": {
+    "date": "2026-12-26",
+    "hash": "801f18efb4511648"
   },
   "/world-clock/": {
     "date": "2026-12-25",

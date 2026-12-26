@@ -1,4 +1,8 @@
 import type { ToolContent } from "./types";
+import faviconMaker from "./favicon-maker";
+import textDiffChecker from "./text-diff-checker";
+import wordToPdf from "./word-to-pdf";
+import excelToPdf from "./excel-to-pdf";
 import jpgToPng from "./jpg-to-png";
 import pngToJpg from "./png-to-jpg";
 import jpgToWebp from "./jpg-to-webp";
@@ -127,6 +131,10 @@ const CONTENT: Record<string, ToolContent> = {
   "merge-pdf": mergePdf,
   "split-pdf": splitPdf,
   "image-compressor": imageCompressor,
+  "favicon-maker": faviconMaker,
+  "text-diff-checker": textDiffChecker,
+  "word-to-pdf": wordToPdf,
+  "excel-to-pdf": excelToPdf,
 };
 
 export const toolContentBySlug = (slug: string): ToolContent | undefined => CONTENT[slug];

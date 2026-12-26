@@ -419,3 +419,12 @@ Short log of decisions made after docs/PRD.md was written. Newest at the bottom.
   contains libheif 1.10.0 and libde265, both LGPL-3.0-or-later, outside the
   allowed-licence list. Condition: credit both with licence and source links on
   `/licenses/` (linked from the footer). Applies to these two libraries only.
+
+- **2026-12-26** - Owner asked for four more tools: `excel-to-pdf`,
+  `word-to-pdf`, `text-diff-checker` and `favicon-maker`, each with a
+  supporting guide, shown first on the home page with a "New" badge. This is a
+  further Scope Lock exception. Excel and Word to PDF were listed as server
+  features in docs/PRD.md; these versions run in the browser and rebuild the
+  layout from the content, so the pages state what is not kept. New libraries:
+  `mammoth` (BSD-2-Clause) and `diff` (BSD-3-Clause). "favicon generator" is
+  now an alias of Favicon Maker rather than Image to ICO.

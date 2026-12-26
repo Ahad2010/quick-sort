@@ -1,4 +1,7 @@
 import {
+  AppWindow,
+  FileSpreadsheet,
+  GitCompare,
   Binary,
   Braces,
   CaseSensitive,
@@ -26,6 +29,9 @@ import {
 } from "lucide-react";
 
 const ICONS: Record<string, LucideIcon> = {
+  AppWindow,
+  FileSpreadsheet,
+  GitCompare,
   Binary,
   Braces,
   CaseSensitive,

@@ -6,12 +6,13 @@ import { AnimatePresence, LayoutGroup, motion, useReducedMotion } from "motion/r
 import { ArrowRight } from "lucide-react";
 import type { ToolCategory } from "@/tools/types";
 import { toolIcon } from "@/components/tools/toolIcons";
+import NewBadge from "@/components/tools/NewBadge";
 import { SectionHeading } from "./Reveal";
-import { CATEGORY_LABEL, CATEGORY_TEXT, CATEGORY_TINT, ESSENTIAL_SLUGS, pickTools, type HomeTool } from "./homeData";
+import { CATEGORY_LABEL, CATEGORY_TEXT, CATEGORY_TINT, ESSENTIAL_SLUGS, isNewTool, newToolsFirst, pickTools, type HomeTool } from "./homeData";
 
 type Filter = "all" | ToolCategory;
 const ORDER: ToolCategory[] = ["image", "pdf", "document", "utilities"];
-const MAX_CARDS = 12;
+const MAX_CARDS = 16;
 
 /**
  * Essential tools + tool directory joined into one section (docs/PRD.md
@@ -31,7 +32,7 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
 
   const shown = useMemo(() => {
     if (filter === "all") return pickTools(tools, ESSENTIAL_SLUGS).slice(0, MAX_CARDS);
-    return tools.filter((tool) => tool.category === filter).slice(0, MAX_CARDS);
+    return newToolsFirst(tools.filter((tool) => tool.category === filter)).slice(0, MAX_CARDS);
   }, [tools, filter]);
 
   const tabs: { id: Filter; label: string; count: number }[] = [
@@ -131,7 +132,10 @@ export default function ToolExplorer({ tools }: { tools: HomeTool[] }) {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex items-center justify-between gap-2">
-                            <span className="truncate font-heading text-[15px] font-bold text-ink">{tool.name}</span>
+                            <span className="flex min-w-0 items-center gap-2">
+                              <span className="truncate font-heading text-[15px] font-bold text-ink">{tool.name}</span>
+                              {isNewTool(tool.slug) && <NewBadge />}
+                            </span>
                             <ArrowRight
                               className="h-4 w-4 shrink-0 -translate-x-1 text-primary opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
                               aria-hidden="true"

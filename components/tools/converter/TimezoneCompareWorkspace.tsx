@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useState, useSyncExternalStore } from "react";
 import { X } from "lucide-react";
 import {
   TIMEZONE_COUNTRIES,
@@ -8,6 +8,8 @@ import {
   formatZonedTime,
   getOffsetMinutes,
 } from "@/engines/text/timezone";
+
+const noopSubscribe = () => () => {};
 
 const DEFAULT_BASE = "Asia/Karachi";
 const DEFAULT_COMPARE = ["America/New_York", "Europe/London", "Asia/Dubai", "Asia/Tokyo"];
@@ -28,11 +30,15 @@ function ClockCard({
   diffMinutes?: number;
   onRemove?: () => void;
 }) {
+  // The page is built ahead of time, so the clock is only printed once it runs
+  // in the visitor's browser. Printing the build time would not match.
+  const live = useSyncExternalStore(noopSubscribe, () => true, () => false);
+
   return (
     <div className="flex items-center justify-between gap-3 rounded-[12px] border border-border-control bg-surface-raised p-4">
       <div className="min-w-0">
         <p className="truncate font-heading font-semibold text-ink">{countryName(timeZone)}</p>
-        <p className="font-mono text-sm text-text-muted">{formatZonedTime(timeZone, now)}</p>
+        <p className="font-mono text-sm text-text-muted">{live ? formatZonedTime(timeZone, now) : "Loading time..."}</p>
         {diffMinutes !== undefined && (
           <p className={`mt-1 text-sm font-medium ${diffMinutes === 0 ? "text-text-muted" : "text-primary"}`}>
             {formatOffsetDiff(diffMinutes)} Pakistan

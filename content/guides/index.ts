@@ -1,4 +1,8 @@
 import type { GuideContent } from "./types";
+import howToFitAWideExcelSheet from "./how-to-fit-a-wide-excel-sheet-into-a-pdf";
+import howToSendWordAsPdf from "./how-to-send-a-word-document-as-a-pdf";
+import howToCompareVersions from "./how-to-compare-two-versions-of-a-document";
+import howToAddAFavicon from "./how-to-add-a-favicon-to-your-website";
 import howToMergePdfFiles from "./how-to-merge-pdf-files";
 import howToOpenHeicPhotosOnWindows from "./how-to-open-heic-photos-on-windows";
 import howToTurnPhotosIntoOnePdf from "./how-to-turn-photos-into-one-pdf";
@@ -12,6 +16,10 @@ export const GUIDES: GuideContent[] = [
   howToOpenHeicPhotosOnWindows,
   howToShrinkPhotosForEmail,
   howToOpenACsvFileInExcel,
+  howToFitAWideExcelSheet,
+  howToSendWordAsPdf,
+  howToCompareVersions,
+  howToAddAFavicon,
 ];
 
 export const guideBySlug = (slug: string): GuideContent | undefined =>

@@ -45,6 +45,10 @@ export const CATEGORY_TINT: Record<ToolCategory, string> = {
  * everyday jobs. Any slug that isn't published is dropped at render time.
  */
 export const ESSENTIAL_SLUGS = [
+  "excel-to-pdf",
+  "word-to-pdf",
+  "text-diff-checker",
+  "favicon-maker",
   "heic-to-jpg",
   "jpg-to-png",
   "png-to-jpg",
@@ -58,6 +62,14 @@ export const ESSENTIAL_SLUGS = [
   "csv-to-excel",
   "qr-code-generator",
 ];
+
+/** The latest tools: shown first on the home page with a "New" badge. */
+export const NEW_SLUGS = ["excel-to-pdf", "word-to-pdf", "text-diff-checker", "favicon-maker"];
+
+export const isNewTool = (slug: string) => NEW_SLUGS.includes(slug);
+
+export const newToolsFirst = (tools: HomeTool[]) =>
+  [...tools].sort((a, b) => Number(isNewTool(b.slug)) - Number(isNewTool(a.slug)));
 
 export const QUICK_PICK_SLUGS = ["jpg-to-pdf", "heic-to-jpg", "image-compressor", "merge-pdf", "png-to-jpg"];
 

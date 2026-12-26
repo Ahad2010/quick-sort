@@ -33,6 +33,9 @@ import PdfToTextLikeWorkspace from "@/components/tools/converter/PdfToTextLikeWo
 import ImagesToPdfWorkspace from "@/components/tools/converter/ImagesToPdfWorkspace";
 import TextToPdfWorkspace from "@/components/tools/converter/TextToPdfWorkspace";
 import RichTextPdfWorkspace from "@/components/tools/converter/RichTextPdfWorkspace";
+import OfficeToPdfWorkspace from "@/components/tools/converter/OfficeToPdfWorkspace";
+import TextDiffWorkspace from "@/components/tools/converter/TextDiffWorkspace";
+import FaviconWorkspace from "@/components/tools/converter/FaviconWorkspace";
 import ToolHero from "@/components/tools/ToolHero";
 import ConverterHero from "@/components/tools/converter/ConverterHero";
 import HowToAccordion from "@/components/tools/HowToAccordion";
@@ -111,6 +114,9 @@ function getFormatPair(tool: ToolRegistryEntry): { from: string; to: string } | 
   if (tool.engine.kind === "image-to-ico") return { from: "img", to: "ico" };
   if (tool.engine.kind === "image-to-base64") return { from: "img", to: "b64" };
   if (tool.engine.kind === "base64-to-image") return { from: "b64", to: "img" };
+  if (tool.engine.kind === "excel-to-pdf") return { from: "xlsx", to: "pdf" };
+  if (tool.engine.kind === "word-to-pdf") return { from: "docx", to: "pdf" };
+  if (tool.engine.kind === "favicon") return { from: "img", to: "ico" };
   return null;
 }
 
@@ -197,6 +203,10 @@ export default async function ToolPage({
     "pdf-to-text",
     "pdf-to-html",
     "pdf-to-markdown",
+    "excel-to-pdf",
+    "word-to-pdf",
+    "text-diff",
+    "favicon",
   ];
   if (!supportedEngineKinds.includes(tool.engine.kind)) notFound();
 
@@ -390,6 +400,10 @@ export default async function ToolPage({
             {tool.engine.kind === "pdf-to-text" && <PdfToTextLikeWorkspace kind="text" />}
             {tool.engine.kind === "pdf-to-html" && <PdfToTextLikeWorkspace kind="html" />}
             {tool.engine.kind === "pdf-to-markdown" && <PdfToTextLikeWorkspace kind="markdown" />}
+            {tool.engine.kind === "excel-to-pdf" && <OfficeToPdfWorkspace kind="excel" />}
+            {tool.engine.kind === "word-to-pdf" && <OfficeToPdfWorkspace kind="word" />}
+            {tool.engine.kind === "text-diff" && <TextDiffWorkspace />}
+            {tool.engine.kind === "favicon" && <FaviconWorkspace />}
           </section>
         </div>
       </div>
