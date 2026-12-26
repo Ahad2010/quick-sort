@@ -4,113 +4,80 @@ const content: ToolContent = {
   slug: "webp-to-jpg",
   title: "WEBP to JPG: free, in your browser - Quick Sort",
   metaDescription:
-    "Convert WEBP to JPG free, up to 3 files at a time, 50 MB each. Runs in your browser - nothing uploads to a server. No sign up, no watermark.",
+    "Change WEBP images to JPG for older programs and forms. Clear areas turn white, batches of three, no watermark.",
   h1: "WEBP to JPG Converter",
-  intro:
-    "Turn a WEBP image into a JPG that opens anywhere. Add up to 3 images, convert, and download.",
-  quickAnswer:
-    "Drop up to 3 WEBP files into the box above, or choose them from your device, then select Convert. Your browser flattens any transparent areas to white and saves each file as a JPG, ready to download right away. Nothing is uploaded, no account is needed, and each file can be up to 50 MB.",
+  intro: "Turn WEBP pictures into JPGs for the programs and forms that still won't take WEBP.",
+  quickAnswer: "Add as many as three WEBP images, press Convert and download the JPGs singly or zipped. See-through areas turn white and an animation is reduced to its opening frame. The JPG is often the larger file, which is normal. The work is done by your browser, without sending the images anywhere.",
+  screenshot: {
+    "src": "/screenshots/webp-to-jpg.png",
+    "alt": "WEBP to JPG results for two files showing old size, new size and pixel dimensions",
+    "width": 1344,
+    "height": 1116,
+    "caption": "A photo-like picture and a transparent badge, converted together."
+  },
   howTo: [
-    "Add up to 3 WEBP images by dragging them into the box or choosing them from your device.",
-    "Select Convert and let your browser do the work - no file ever leaves your device.",
-    "Download the JPG, or all of them together as a ZIP if you converted more than one.",
+    "Drop WEBP files on the box, or paste one with Ctrl+V.",
+    "Leave Convert to on JPG and press Convert.",
+    "Hold a download button to save, or grab the ZIP."
   ],
   features: [
-    "Runs fully in your browser - your images are never uploaded anywhere.",
-    "JPG opens in almost every app, browser and printer, unlike some older software that can't read WEBP.",
-    "Converts up to 3 files at once, each up to 50 MB.",
-    "Works on both desktop and mobile browsers.",
+    "Each row shows the size change and the pixel dimensions.",
+    "A dropdown switches the output to PNG, BMP or PDF without leaving the page."
   ],
   limits: [
-    "Up to 3 files per batch, 50 MB per file.",
-    "JPG has no transparency - any transparent area in the WEBP is filled with white.",
-    "An animated WEBP is read as a still image - only its first frame is converted.",
+    "A batch is capped at three files of 50 MB.",
+    "JPG quality is set at 92 and cannot be adjusted.",
+    "Files are accepted by their name and type, so a mislabelled picture can slip through."
   ],
-  comparisonTable: {
-    caption: "WEBP compared with JPG",
-    columns: ["Aspect", "WEBP (before)", "JPG (after)"],
-    rows: [
-      { label: "Transparency", values: ["Supported", "Gone - filled with white"] },
-      { label: "Animation", values: ["Can be animated", "Always a single still image"] },
-      { label: "Opens in", values: ["Modern browsers and apps", "Essentially everything"] },
-    ],
-  },
   guideSections: [
     {
-      heading: "How this WEBP to JPG converter works",
-      paragraphs: [
-        "Add your WEBP files by dragging them into the drop zone or by clicking to browse - both work the same way. Each file is checked against its real content (the WEBP container's actual bytes, not just the file name), so a mislabelled file is caught before anything is converted. Once you select Convert, your browser decodes the image, draws it onto a canvas, and re-encodes it as a JPG. The file never leaves your device.",
-      ],
+      "heading": "Don't be alarmed by the size",
+      "paragraphs": [
+        "Our 186 KB WEBP landscape came out as a 505 KB JPG with identical dimensions. Nothing went wrong: WEBP packs the same picture more tightly, and writing it as a high quality JPG takes more room. If the JPG must be small, run it through the [image compressor](/image-compressor/) and pick the setting yourself."
+      ]
     },
     {
-      heading: "What changes when a WEBP becomes a JPG",
-      paragraphs: [
-        "WEBP is a flexible format: it can be saved either lossy or lossless, and it supports transparency and animation. JPG is simpler - always lossy, never transparent, never animated. Converting here does two things at once: it flattens any transparent pixels to plain white, and if the WEBP was animated, it keeps only the first frame as a still picture. Neither change is subtle, so check the result if your WEBP had either of those features.",
-      ],
+      "heading": "Transparency and movement",
+      "paragraphs": [
+        "We made a WEBP badge with a clear background and a half transparent centre. In the JPG the background was solid white and the centre had blended with the red circle behind it. We also converted a two frame animation that switches from green to red: the JPG was green. There is no way to choose another frame here."
+      ]
     },
     {
-      heading: "When to convert, and when to keep the WEBP",
-      paragraphs: [
-        "Convert to JPG when you need a file format that's guaranteed to open everywhere - older software, some printers and plenty of apps still don't read WEBP. Keep the WEBP if you're using it on a website, since current browsers display WEBP directly and it's often a smaller file than an equivalent JPG at the same visual quality. If the image needs a transparent background, JPG can't help either way - WEBP to PNG keeps the transparency instead.",
-      ],
+      "heading": "When the extension lies",
+      "paragraphs": [
+        "We renamed a JPG to end in .webp and the page converted it without complaint. No harm done in that case, but it means a successful conversion does not prove your source was really a WEBP."
+      ]
     },
     {
-      heading: "Quality: why there's no slider",
-      paragraphs: [
-        "This tool encodes every JPG at one fixed, sensible quality level rather than offering a slider, so there's one less setting to think about before downloading. It's built for a fast, reliable conversion rather than fine-tuned compression control, which a dedicated photo editor is better suited for.",
-      ],
-    },
-    {
-      heading: "Using your JPG afterwards",
-      paragraphs: [
-        "A JPG opens in virtually any photo viewer, phone gallery, email client or upload form, which is the main reason to convert away from WEBP in the first place. If you'd rather have a PNG or a single-page PDF instead, the \"Convert to\" option in the workspace above offers those too, using the same real-content format check. There's no way back to an animated WEBP from the JPG - once only the first frame is kept, the rest of the animation is gone for good.",
-      ],
-    },
-    {
-      heading: "A practical example",
-      paragraphs: [
-        "Say a supplier sends you product photos as WEBP files, and the print shop you're using only accepts JPG. Drop up to 3 of them into the box, convert, and download a ZIP with all the JPGs ready to send on. If any of the originals had a transparent background - a cut-out product shot, say - check the converted JPG first, since the white fill behind the subject will now be visible and may need cropping or a different background before printing.",
-      ],
-    },
-    {
-      heading: "Common problems and fixes",
-      paragraphs: [
-        "If a file is rejected, the message above the drop zone explains why - usually that the file isn't really a WEBP, or that it's over the 50 MB limit. To convert more than 3 files, run the tool again for the next batch. If your source was an animated WEBP and the JPG looks like the wrong moment of the animation, that's expected - only the first frame is ever read; you'll need a frame-export tool if you specifically need a later frame.",
-      ],
-    },
+      "heading": "JPG, or something else?",
+      "paragraphs": [
+        "Pick JPG for photographs headed to a printer, a government form or old software. Pick [WEBP to PNG](/webp-to-png/) for logos, screenshots and anything with a clear background. If the destination is a website you control, you probably do not need to convert at all, since current browsers show WEBP natively."
+      ]
+    }
   ],
   faq: [
     {
-      question: "What happens to transparent parts of my WEBP?",
-      answer:
-        "JPG cannot store transparency, so any transparent pixels are filled with plain white before the file is saved. If your WEBP has no transparent areas, nothing changes in this step.",
+      "question": "Why is my JPG nearly three times heavier?",
+      "answer": "The source format is simply more efficient. Our landscape grew by 171 percent. You have traded file size for a picture that older programs can open."
     },
     {
-      question: "What happens if my WEBP is animated?",
-      answer:
-        "Only the first frame is converted. JPG can't store animation, so the rest of the frames are not included in the output - the result is always a single still image.",
+      "question": "Can I keep the transparent background?",
+      "answer": "Not in a JPG, which has no way to store it. Switch the dropdown to PNG, or use the PNG page, and the clear areas stay clear."
     },
     {
-      question: "Will the JPG look worse than the WEBP?",
-      answer:
-        "There can be a small quality difference since JPG is lossy, but at this tool's fixed quality setting it's usually hard to notice, especially on photos rather than flat graphics.",
+      "question": "Which frame of an animation do I get?",
+      "answer": "The first one. In our two frame test that was the green frame, and the red one was dropped. Use a video or GIF editor if you need a later moment."
     },
     {
-      question: "Can I convert more than one WEBP at a time?",
-      answer:
-        "Yes, up to 3 files in one batch, each up to 50 MB. Convert them together and download a ZIP with all the JPGs inside, or run the tool again for further files.",
+      "question": "Is there a quality option?",
+      "answer": "No, every conversion uses 92. For finer control, convert first and then compress the JPG, or compress the WEBP straight to JPG with the compressor's slider."
     },
     {
-      question: "Are my images uploaded to a server?",
-      answer:
-        "No. Every conversion happens inside your own browser tab, on your device. Your WEBP files are never sent anywhere, and the page works without an internet connection once it has loaded.",
-    },
-    {
-      question: "Why would I convert to JPG instead of PNG?",
-      answer:
-        "Choose JPG for photos where a smaller file matters and you don't need transparency. Choose PNG instead - via the \"Convert to\" option - if the image has a transparent background you want to keep.",
-    },
+      "question": "Do the pixel dimensions change?",
+      "answer": "They do not. Both of our test files kept their width and height, so layouts built around the original sizes keep working."
+    }
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

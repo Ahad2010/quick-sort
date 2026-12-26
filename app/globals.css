@@ -668,3 +668,8 @@ body {
   background-color: color-mix(in srgb, var(--color-primary) 22%, white);
   color: var(--color-primary);
 }
+
+/* A saved cookie choice (set by CONSENT_BOOT_SCRIPT) hides the server-rendered banner before first paint. */
+html[data-consent-decided] .qs-consent-auto {
+  display: none;
+}

@@ -2,9 +2,9 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "timestamp-converter",
-  title: "Timestamp Converter: Unix time to date - Quick Sort",
+  title: "Unix Timestamp Converter: epoch to date - Quick Sort",
   metaDescription:
-    "Convert a Unix timestamp to a readable date, or a date to a Unix timestamp, free, right in your browser, with live output as you type.",
+    "Turn a Unix timestamp in seconds or milliseconds into ISO 8601, UTC and local time, or turn a date back into a timestamp.",
   h1: "Timestamp Converter",
   intro:
     "Turn a Unix timestamp into a readable date, or a date into a Unix timestamp. See the result in ISO, UTC, and your own local time.",
@@ -78,6 +78,7 @@ const content: ToolContent = {
         "It fills in the current Unix timestamp for this exact moment, read from your device's own clock, so you can see the live conversion without typing a number yourself.",
     },
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

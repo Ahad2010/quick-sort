@@ -97,7 +97,7 @@ const content: ToolContent = {
     {
       question: "Are my images uploaded to a server?",
       answer:
-        "No. Every conversion happens inside your own browser tab, on your own device. Your JPG files are never sent anywhere else, before, during or after the conversion runs, and the tool keeps working even offline once loaded.",
+        "No. Every conversion happens inside your own browser tab, on your own device. Your JPG files are never sent anywhere else, before, during or after the conversion runs.",
     },
     {
       question: "Why would I want a larger PNG instead of my smaller JPG?",

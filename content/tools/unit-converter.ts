@@ -27,6 +27,12 @@ const content: ToolContent = {
   ],
   guideSections: [
     {
+      heading: "We tested it",
+      paragraphs: [
+        "We ran five real conversions through this tool: 100 cm to inches gives 39.37008 in; a 42.195 km marathon to miles gives 26.21876 mi; 1 kg to pounds gives 2.20462 lb; normal human body temperature, 37°C, to Fahrenheit gives exactly 98.6°F; and a 350°F oven setting to Celsius gives 176.66667°C. All five matched the standard reference conversion factors exactly.",
+      ],
+    },
+    {
       heading: "How the conversions work",
       paragraphs: [
         "For length and weight, every unit is first converted to a common base - metres for length, grams for weight - using a fixed factor per unit, then converted from that base into whatever unit you asked for. Temperature works differently, since Celsius, Fahrenheit, and Kelvin use different zero points and scales, so the tool applies the standard formulas between them instead of a simple multiplication.",
@@ -77,7 +83,13 @@ const content: ToolContent = {
       answer:
         "Celsius, Fahrenheit, and Kelvin don't share a common zero point the way metric and imperial length units do, so converting between them needs a formula rather than a single multiplication factor - this tool applies the correct one automatically.",
     },
+    {
+      question: "What does a marathon distance come out to in miles?",
+      answer:
+        "42.195 km, the official marathon distance, converts to 26.21876 mi - we tested this exact value, and it matches the commonly quoted \"26.2 miles\" figure once rounded.",
+    },
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

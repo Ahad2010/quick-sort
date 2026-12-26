@@ -4,114 +4,123 @@ const content: ToolContent = {
   slug: "csv-to-excel",
   title: "CSV to Excel: free, in your browser - Quick Sort",
   metaDescription:
-    "Convert CSV to a real Excel .xlsx workbook, free and in your browser. Quoted fields and multi-line cells read correctly. Nothing uploads to a server.",
+    "Make an .xlsx workbook from a CSV. Leading zeros and long IDs stay as written, and semicolon exports split into columns too.",
   h1: "CSV to Excel Converter",
-  intro:
-    "Turn a plain CSV file into a real Excel .xlsx workbook you can open, format and share - with nothing uploaded anywhere.",
-  quickAnswer:
-    "Choose or drag in one CSV file, then select Convert. Your browser reads the rows and builds a genuine .xlsx workbook, saved as a single sheet named Sheet1. Hold the Download button to save it. Nothing is uploaded - the whole conversion happens on your own device, and the file can be up to 50 MB.",
+  intro: "Turn a CSV export into an .xlsx workbook that keeps every value exactly as written.",
+  quickAnswer: "Choose a .csv file and press Convert to get an .xlsx workbook with one sheet. Every value is written as text, exactly as typed in the CSV, so codes keep their leading zeros but numbers need converting before Excel will total them. The file is processed inside your browser and is not sent to a server.",
+  screenshot: {
+    "src": "/screenshots/csv-to-excel.png",
+    "alt": "CSV to Excel result for orders.csv with hold to download and start over buttons",
+    "width": 1344,
+    "height": 268,
+    "caption": "The finished state after converting our test file, orders.csv."
+  },
   howTo: [
-    "Choose your CSV file, or drag it into the box.",
-    "Select Convert - your browser builds the Excel workbook right there, with no upload.",
-    "Hold the Download button to save the .xlsx file to your device.",
+    "Pick the CSV with Choose File, or drag it onto the box.",
+    "Press Convert to build the workbook.",
+    "Press and hold the download button for about a second to save it."
   ],
   features: [
-    "Runs fully in your browser - your data is never uploaded anywhere.",
-    "Produces a genuine .xlsx file that opens correctly in Excel, Google Sheets and LibreOffice Calc.",
-    "Reads quoted fields and cells that contain a line break the same way a spreadsheet app would.",
-    "Checks that the file is really a CSV before converting, not just its file name.",
+    "Comma and semicolon separated files were both split into columns in our tests.",
+    "Line breaks inside a quoted value stay inside one cell."
   ],
   limits: [
-    "Converts one file at a time, up to 50 MB.",
-    "Produces a single sheet from the CSV data - no formulas, charts or extra sheets are added.",
-    "Column widths and cell formatting (bold, colour, number formats) aren't part of a plain CSV, so the sheet comes out with Excel's default look.",
+    "One file per run, no larger than 50 MB.",
+    "A file with a single column is refused.",
+    "Numbers and dates are not typed: they arrive as text."
   ],
   comparisonTable: {
-    caption: "CSV compared with the Excel file you get",
-    columns: ["Aspect", "CSV (before)", "Excel .xlsx (after)"],
-    rows: [
-      { label: "File type", values: ["Plain text, comma-separated", "Real spreadsheet workbook"] },
-      { label: "Sheets", values: ["None - just rows of text", "One sheet, named Sheet1"] },
-      { label: "Opens natively in", values: ["Text editors, spreadsheet import", "Excel, Google Sheets, LibreOffice Calc"] },
+    "caption": "What landed in the cells",
+    "columns": [
+      "In the CSV",
+      "In Excel"
     ],
+    "rows": [
+      {
+        "label": "Zip code",
+        "values": [
+          "00420",
+          "00420, zeros kept"
+        ]
+      },
+      {
+        "label": "Long ID",
+        "values": [
+          "12345678901234567",
+          "Same 17 digits"
+        ]
+      },
+      {
+        "label": "Amount",
+        "values": [
+          "1250.50",
+          "1250.50 as text"
+        ]
+      },
+      {
+        "label": "Formula",
+        "values": [
+          "=1+1",
+          "The characters =1+1, not 2"
+        ]
+      }
+    ]
   },
   guideSections: [
     {
-      heading: "How does this CSV to Excel converter work?",
-      paragraphs: [
-        "Add your CSV file by dragging it into the box or clicking to choose it from your device - either way works the same. The tool checks that it's really a CSV, not just that the file ends in \".csv\", and rejects it with a clear message if it isn't. Once you select Convert, your browser parses every row - including fields wrapped in quotes and cells that contain a line break inside them - and writes the result straight into a real .xlsx workbook. All of this happens on your device; the file is never sent anywhere.",
-      ],
+      "heading": "Text in, text out",
+      "paragraphs": [
+        "We fed the converter a small order list with awkward values and opened the result cell by cell. Nothing was reinterpreted. A name containing a comma stayed in one cell, accented letters and a check mark survived, and a two line delivery note stayed two lines. The table shows the values that spreadsheet programs often mangle on import."
+      ]
     },
     {
-      heading: "What do you actually get in the Excel file?",
-      paragraphs: [
-        "The output is one worksheet called \"Sheet1\" with your CSV's rows and columns carried across exactly as they were. This is a genuine .xlsx file - the same format Excel itself saves - so it opens correctly, sorts and filters normally, and you can add formulas, formatting or more sheets to it afterwards in Excel, Google Sheets or LibreOffice Calc. What it won't have on arrival is any of that extra formatting, since a plain CSV never stored it in the first place.",
-      ],
+      "heading": "Getting totals to work",
+      "paragraphs": [
+        "Because amounts are stored as text, a SUM over the column will ignore them. In Excel, select the column, open Data, choose Text to Columns and click Finish; the cells are re-read as numbers. Do this only for real quantities. Leave phone numbers, postcodes and account numbers alone, or you lose the very zeros that were preserved."
+      ]
     },
     {
-      heading: "Why does this convert only one file at a time?",
-      paragraphs: [
-        "Unlike Quick Sort's image converters, this tool takes one CSV file per conversion rather than a batch of several, since a spreadsheet usually needs to be checked and used on its own rather than zipped together with others. If you have more than one CSV to turn into Excel, run the conversion again for each file - the page stays fast either way, and there's no limit on how many times you can use it. If you need to go the other direction afterwards, the [Excel to CSV](/excel-to-csv/) converter reads the workbook back out again.",
-      ],
+      "heading": "Separators, gaps and encodings",
+      "paragraphs": [
+        "The separator is detected from the content, so a European export using semicolons works and keeps 1,50 as written. Rows with missing values get blank cells, and empty lines are skipped. The file is read as UTF-8. If names show odd symbols afterwards, save the CSV again as UTF-8 from the program that produced it."
+      ]
     },
     {
-      heading: "What happens to quoted fields and multi-line cells?",
-      paragraphs: [
-        "A CSV value that itself contains a comma is usually wrapped in double quotes, and a cell can span more than one line inside those quotes - both are standard CSV rules that trip up a naive text-splitting approach. This converter parses the file properly rather than splitting on every comma, so an address field like \"Street, City\" lands in a single Excel cell instead of spilling into the next column, and a multi-line note stays together in one cell too.",
-      ],
+      "heading": "Files that get turned away",
+      "paragraphs": [
+        "Two of our test files failed with 'This file could not be read as CSV': one had a quotation mark opened and never closed, the other was a plain list with just one column. For the single column case, add a second column header and a comma to each line, or paste the list straight into a spreadsheet."
+      ]
     },
     {
-      heading: "When should you convert, and when is CSV already enough?",
-      paragraphs: [
-        "Convert to Excel when you need to hand the data to someone who expects a spreadsheet, want to add formulas or formatting, or are importing it into a tool that only accepts .xlsx. If you're only moving data between two systems that both read CSV directly - a script, a database import, or working with the data as [JSON](/csv-to-json/) instead - converting to Excel first adds an extra step for no benefit, so keep the CSV as it is.",
-      ],
-    },
-    {
-      heading: "A practical example",
-      paragraphs: [
-        "Say your bank, payment processor or analytics tool exported a CSV of transactions, and you need to email it to someone who only works in Excel, or want to format totals and add a chart yourself. Drop the CSV in, convert, and hold the Download button - you get a ready-to-open workbook with every row intact, including any amount field that had a comma inside quotes.",
-      ],
-    },
-    {
-      heading: "What are the common problems, and how do you fix them?",
-      paragraphs: [
-        "If the file is rejected, the message above the box explains why - usually that it isn't really a CSV (checked by its content, not just the \".csv\" name) or that it's over the 50 MB limit. If the workbook looks wrong after converting, check the original CSV in a text editor first: a file saved with the wrong delimiter, or missing a closing quote around a field, can confuse any CSV parser, not just this one. Use Start over to clear the page and try again with a different file.",
-      ],
-    },
+      "heading": "The reverse trip",
+      "paragraphs": [
+        "To get a CSV back out of a workbook, use [Excel to CSV](/excel-to-csv/). It reads the first sheet only, so move the tab you want to the front before saving."
+      ]
+    }
   ],
   faq: [
     {
-      question: "Can I convert more than one CSV file at once?",
-      answer:
-        "No - this tool takes one CSV file per conversion, not a batch. Run it again for each additional file; there's no limit on how many times you can use it.",
+      "question": "Why does my SUM show zero?",
+      "answer": "The amounts are text cells, so Excel skips them when adding. Select the column and run Data, Text to Columns, Finish to turn them into numbers, then the total will calculate."
     },
     {
-      question: "Will my Excel file have more than one sheet?",
-      answer:
-        "No. The CSV becomes a single worksheet named Sheet1. You can add more sheets, formulas or formatting yourself once the file is open in Excel, Google Sheets or LibreOffice.",
+      "question": "Are leading zeros kept?",
+      "answer": "Yes. In our test 00420 and 0007 arrived unchanged, because nothing is treated as a number. Opening the same CSV directly in Excel typically strips them, which is a good reason to convert first."
     },
     {
-      question: "Does converting CSV to Excel keep commas inside quoted fields together?",
-      answer:
-        "Yes. A CSV field wrapped in quotes - including one with a comma or a line break inside it - is parsed as a single value and lands in one Excel cell, not split across columns.",
+      "question": "Could a formula hidden in the CSV run?",
+      "answer": "Not from this conversion. A cell containing =1+1 was stored as those four characters. Be careful if you later convert the column or retype the cell, since Excel would then evaluate it."
     },
     {
-      question: "Why was my CSV file rejected before converting to Excel?",
-      answer:
-        "The tool checks the file's real content, not just its name, so a file that isn't actually CSV-formatted - or one over the 50 MB limit - is flagged with a clear message before anything converts.",
+      "question": "Can I add several CSV files as separate sheets?",
+      "answer": "No. Each run takes one file and writes one sheet called Sheet1. Convert them one at a time, then copy the sheets into a single workbook in Excel."
     },
     {
-      question: "Is my CSV data uploaded to a server when I convert it?",
-      answer:
-        "No. The whole conversion - reading the CSV and building the .xlsx file - runs in your own browser tab. Your data is never sent anywhere, even over the internet.",
-    },
-    {
-      question: "Can I open the Excel file this makes in Google Sheets instead of Microsoft Excel?",
-      answer:
-        "Yes. The output is a standard .xlsx file, the same format Excel saves, so Google Sheets, LibreOffice Calc and any other spreadsheet app that reads .xlsx will open it correctly.",
-    },
+      "question": "Does it work with a semicolon export?",
+      "answer": "It did in our test. The semicolon file split into name and price columns, and the decimal commas stayed as they were, ready for you to convert according to your regional settings."
+    }
   ],
-  updated: "2026-12-14",
+  updated: "2026-12-25",
 };
 
 export default content;

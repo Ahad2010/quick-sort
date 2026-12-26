@@ -2,9 +2,9 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "color-converter",
-  title: "Color Converter: HEX, RGB, HSL & more - Quick Sort",
+  title: "Color Converter: HEX to RGB and HSL - Quick Sort",
   metaDescription:
-    "Convert a color between HEX, RGB and HSL free, right in your browser, with a live swatch preview, harmony schemes and one-click copy.",
+    "Paste a HEX, RGB or HSL value and copy the other formats. Includes a swatch, six harmony schemes and a WCAG contrast check.",
   h1: "Color Converter",
   intro:
     "Type a color as hex, rgb(), or hsl(), and get all three forms back instantly, with a live swatch to check it. Nothing leaves your browser.",
@@ -81,6 +81,7 @@ const content: ToolContent = {
         "Yes, each result - hex, RGB, and HSL - has its own copy button, so you can grab exactly the one you need without copying the others.",
     },
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

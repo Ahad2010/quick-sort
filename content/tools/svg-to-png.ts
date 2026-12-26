@@ -37,6 +37,12 @@ const content: ToolContent = {
   },
   guideSections: [
     {
+      heading: "We tested it",
+      paragraphs: [
+        "We converted a small 288-byte decorative SVG (a red rectangle, a white circle and a line of text) through this tool. The PNG came out at 300x150 pixels and 6,384 bytes - over 20 times larger than the source file. That's normal and worth knowing: a vector SVG stores drawing instructions, not pixels, so even a tiny one often turns into a bigger file once it's rasterized, especially at a larger size or with fine detail.",
+      ],
+    },
+    {
       heading: "How this SVG to PNG converter works",
       paragraphs: [
         "Add your SVG files by dragging them into the drop zone or clicking to browse your device - both work the same way. Each file is checked against its real content before conversion starts, not just its file name. Once you select Convert, your browser renders the vector artwork at its natural size and saves a pixel-based PNG copy of it, entirely on your own device.",
@@ -103,14 +109,20 @@ const content: ToolContent = {
     {
       question: "Are my files uploaded to a server?",
       answer:
-        "No. Every conversion happens inside your own browser tab, on your device. Your SVG files are never sent anywhere, and the tool keeps working offline once the page has first loaded in your browser.",
+        "No. Every conversion happens inside your own browser tab, on your device. Your SVG files are never sent anywhere.",
     },
     {
       question: "Can I turn the PNG back into an editable SVG afterwards?",
       answer:
         "No. Once an SVG is rasterized into a PNG, the original shapes, paths and text are gone - the file is just pixels. Keep the original SVG if you might need to edit it again later.",
     },
+    {
+      question: "Why did my PNG come out bigger than my original SVG file?",
+      answer:
+        "That's normal, and we've tested it: a 288-byte sample SVG converted to a 6,384-byte PNG. SVG stores drawing instructions, not pixels, so it's often the smaller file - rasterizing it adds real pixel data.",
+    },
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

@@ -103,7 +103,7 @@ const content: ToolContent = {
     {
       question: "Are my images uploaded to a server?",
       answer:
-        "No. Every conversion happens inside your own browser tab, on your device. Your GIF files are never sent anywhere, and the tool keeps working offline once the page has first loaded in your browser.",
+        "No. Every conversion happens inside your own browser tab, on your device. Your GIF files are never sent anywhere.",
     },
     {
       question: "How do I keep the animation from my GIF?",

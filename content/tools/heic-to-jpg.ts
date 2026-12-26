@@ -4,64 +4,104 @@ const content: ToolContent = {
   slug: "heic-to-jpg",
   title: "HEIC to JPG: free, in your browser - Quick Sort",
   metaDescription:
-    "Convert iPhone HEIC photos to JPG for free, up to 3 at once. Nothing uploads to a server - the file is read and converted right in your browser.",
+    "Turn iPhone HEIC photos into JPG files that Windows and upload forms accept. Three per batch, converted on your own device.",
   h1: "HEIC to JPG Converter",
-  intro:
-    "Turn an iPhone HEIC photo into a JPG that opens everywhere - Windows, Android, old apps, anywhere JPG works. Add up to 3 photos, convert, and download.",
-  quickAnswer:
-    "Drop up to 3 HEIC files into the box above, or choose them from your device, then select Convert. Your browser decodes each HEIC photo and re-encodes it as a JPG, ready to download right away. Nothing is uploaded, no account is needed, and each file can be up to 50 MB.",
+  intro: "Turn iPhone HEIC photos into JPGs that Windows, Android and upload forms will accept.",
+  quickAnswer: "Put up to three iPhone HEIC photos in the box, press Convert, then hold the download button. Each comes back as a JPG with the same pixel dimensions. The decoding happens on your own computer or phone, so the pictures are not sent to us. The first conversion also loads the decoder, which is a sizeable script.",
+  screenshot: {
+    "src": "/screenshots/heic-to-jpg.png",
+    "alt": "HEIC to JPG result: garden.jpg, 2214 KB to 681 KB, with a hold to download button",
+    "width": 1344,
+    "height": 524,
+    "caption": "Result for our 3024 x 2268 test picture."
+  },
   howTo: [
-    "Add up to 3 HEIC photos by dragging them into the box or choosing them from your device.",
-    "Select Convert and let your browser do the work - no file ever leaves your device.",
-    "Download the JPG, or all of them together as a ZIP if you converted more than one.",
+    "Drop your .heic or .heif photos on the box (three at most in one go).",
+    "Press Convert and wait for the size line to appear beside each name.",
+    "Hold the download button for one photo, or take them all as a ZIP."
   ],
   features: [
-    "Runs fully in your browser - your photos are never uploaded anywhere.",
-    "JPG opens on virtually every device, app and website, unlike HEIC.",
-    "Converts up to 3 files at once, each up to 50 MB.",
-    "Works on both desktop and mobile browsers.",
+    "Output quality is fixed at 92, with no settings to choose.",
+    "Width and height stay as they were in the HEIC."
   ],
   limits: [
-    "Up to 3 files per batch, 50 MB per file.",
-    "HEIC files that contain multiple images (a Live Photo, a burst) convert only the primary photo.",
-    "JPG is a lossy format, so very fine detail can soften slightly compared with the original HEIC.",
+    "50 MB is the ceiling for each photo.",
+    "A HEIC that holds several images, such as a burst, produces just one JPG.",
+    "Camera details, capture time and GPS position are not carried into the JPG."
   ],
+  comparisonTable: {
+    "caption": "Sizes from our two test files",
+    "columns": [
+      "Picture",
+      "HEIC",
+      "JPG"
+    ],
+    "rows": [
+      {
+        "label": "Drawn landscape, 3024 x 2268",
+        "values": [
+          "2214 KB",
+          "681 KB"
+        ]
+      },
+      {
+        "label": "libheif sample, 1280 x 854",
+        "values": [
+          "701 KB",
+          "454 KB"
+        ]
+      }
+    ]
+  },
   guideSections: [
     {
-      heading: "Why iPhones save photos as HEIC",
-      paragraphs: [
-        "HEIC is Apple's modern photo format - it stores high-quality images at roughly half the file size of an equivalent JPG, which is why iPhones use it by default. The tradeoff is that a lot of software outside Apple's own ecosystem, especially on Windows and many websites, still doesn't open HEIC directly, which is exactly the gap this converter closes.",
-      ],
+      "heading": "What happened to two test files",
+      "paragraphs": [
+        "We converted a drawn landscape that we encoded as HEIC ourselves, and the example photo that ships with the libheif project. Both JPGs came out smaller than the originals, which surprises people who have read that HEIC is always the more compact of the two. It usually is at equal quality, but the result depends on how the original was saved and what is in the picture, so treat our numbers as two data points, not a rule."
+      ]
     },
     {
-      heading: "How this HEIC to JPG converter works",
-      paragraphs: [
-        "Add your HEIC files by dragging them into the drop zone or choosing them from your device. Each file is checked by its real content, not just its name, before conversion starts. Once you select Convert, your browser decodes the HEIC image and re-encodes it as a standard JPG, entirely on your own device - nothing is uploaded at any point in the process.",
-      ],
+      "heading": "What your JPG no longer knows",
+      "paragraphs": [
+        "A HEIC from a phone normally records the camera, the moment it was taken and often where. We added camera and date tags to a test file and converted it: the JPG had none. That is handy before posting a photo publicly and unhelpful if your photo library sorts by capture date. In the second case, keep the HEIC as your archive copy and use the JPG only for sending."
+      ]
     },
+    {
+      "heading": "Making the iPhone shoot JPG instead",
+      "paragraphs": [
+        "If you convert the same kind of photo every week, change the source. On the iPhone open Settings, then Camera, then Formats, and pick Most Compatible. New shots are saved as JPG from then on. Existing HEIC photos stay as they are, so you would still convert those here."
+      ]
+    },
+    {
+      "heading": "Who does the decoding",
+      "paragraphs": [
+        "Most browsers cannot open HEIC on their own. This page uses heic2any, which contains the libheif and libde265 libraries; their licences are listed on our [licenses page](/licenses/). A JPG that someone renamed to .heic is refused with a message saying it could not be read as HEIC."
+      ]
+    }
   ],
   faq: [
     {
-      question: "Why won't my iPhone photo open on my Windows PC?",
-      answer:
-        "iPhones save photos as HEIC by default, and many Windows apps and websites don't support that format directly. Converting to JPG here fixes that instantly.",
+      "question": "Why does Windows refuse to open my iPhone picture?",
+      "answer": "Windows needs extra codecs before its own apps can read HEIC, and plenty of upload forms reject the format outright. A JPG avoids both problems, which is why converting is usually quicker than installing anything."
     },
     {
-      question: "Will I lose photo quality converting HEIC to JPG?",
-      answer:
-        "JPG is a lossy format, so there's a very slight quality tradeoff, but at the quality level used here it's not noticeable to the eye for a typical photo.",
+      "question": "Is the converted photo smaller or larger?",
+      "answer": "It can go either way. Our two test photos shrank, from 2214 KB to 681 KB and from 701 KB to 454 KB, but a highly efficient HEIC with fine detail could easily come out bigger as a JPG."
     },
     {
-      question: "Is my photo uploaded anywhere?",
-      answer:
-        "No. The conversion happens entirely on your own device, inside this browser tab, from start to finish.",
+      "question": "Will I still see where the photo was taken?",
+      "answer": "No. The location and other camera tags stay behind in the HEIC file. If you need them, keep the original and treat the JPG as a copy made for sharing or uploading."
     },
     {
-      question: "Can I convert more than 3 files at once?",
-      answer:
-        "Yes, up to 3 files in one batch, each up to 50 MB. Convert them together and download a ZIP with all the JPG files inside.",
+      "question": "Can I get a PNG rather than a JPG?",
+      "answer": "Yes, through [HEIC to PNG](/heic-to-png/). PNG adds no further compression loss, at the cost of a much larger file, so it suits photos you plan to retouch more than photos you plan to email."
     },
+    {
+      "question": "Why was my file rejected?",
+      "answer": "The message under the file name tells you. The common cases are a picture that only has a .heic name but is something else inside, a damaged download, or a file over the 50 MB ceiling."
+    }
   ],
+  updated: "2026-12-25",
 };
 
 export default content;

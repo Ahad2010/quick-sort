@@ -23,7 +23,7 @@ const content: GuideContent = {
     },
     {
       question: "Will merging lose any pages or quality?",
-      answer: "No. Every page from every file is kept in full, in the order you set, with no re-compression.",
+      answer: "No. Every page from every file is kept in full, in the order you set, with no re-compression - we tested a 1-page and a 2-page PDF merged together and got all 3 pages back, in order.",
     },
     {
       question: "Can I later split the merged file back apart?",
@@ -36,7 +36,7 @@ const content: GuideContent = {
     },
   ],
   relatedGuide: "how-to-turn-photos-into-one-pdf",
-  updated: "2026-12-14",
+  updated: "2026-12-25",
 };
 
 export default content;

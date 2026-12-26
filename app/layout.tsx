@@ -8,12 +8,9 @@ import { CONSENT_BOOT_SCRIPT } from "@/components/consent/consent";
 import "./globals.css";
 
 /**
- * Client-only and loaded off the main bundle: the banner already waits ~1s
- * after load before it can open (components/consent/CookieBanner), so there
- * is no point shipping its JS (plus the Motion animation library) in the
- * critical bundle every page pays for. Consent Mode itself still defaults
- * to "denied" immediately via the inline boot script below, before this
- * chunk even starts loading.
+ * Server-rendered so it paints with the page, but split into its own chunk.
+ * Consent Mode itself defaults to "denied" immediately via the inline boot
+ * script below, before this chunk even starts loading.
  */
 const CookieBanner = dynamic(() => import("@/components/consent/CookieBanner"));
 
@@ -52,6 +49,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      // CONSENT_BOOT_SCRIPT may add an attribute here before React loads.
+      suppressHydrationWarning
       className={`${plusJakartaSans.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>

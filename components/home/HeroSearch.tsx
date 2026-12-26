@@ -196,9 +196,8 @@ export default function HeroSearch({ tools }: { tools: HomeTool[] }) {
               aria-hidden="true"
               className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover/btn:translate-x-[300%] motion-reduce:hidden"
             />
-            <span className="relative hidden sm:inline">Find tool</span>
+            <span className="sr-only sm:not-sr-only sm:relative">Find tool</span>
             <ArrowRight className="relative h-4 w-4 transition-transform duration-300 group-hover/btn:translate-x-0.5" aria-hidden="true" />
-            <span className="sr-only sm:hidden">Find tool</span>
           </button>
         </div>
       </div>

@@ -15,6 +15,15 @@ export type GuideSection = {
   paragraphs: string[];
 };
 
+export type Screenshot = {
+  /** Path under public/, e.g. "/screenshots/jpg-to-pdf.png". */
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+};
+
 export type ToolContent = {
   slug: string;
   title: string;
@@ -27,6 +36,8 @@ export type ToolContent = {
    * answer box).
    */
   quickAnswer: string;
+  /** A real capture of this tool's own result, shown under the how-to steps. */
+  screenshot?: Screenshot;
   /** Exactly 3 steps (docs/CONTENT-BLUEPRINT.md). */
   howTo: string[];
   features: string[];
@@ -41,10 +52,8 @@ export type ToolContent = {
   /** 5-6 questions, 30-50 words per answer (docs/CONTENT-BLUEPRINT.md). */
   faq: { question: string; answer: string }[];
   /**
-   * ISO date (YYYY-MM-DD) this page's own content was last really rewritten.
-   * Optional - only set it when the content actually changes, so sitemap.xml's
-   * per-page lastmod stays honest instead of moving on every deploy (see
-   * app/sitemap.ts and docs/SEO-AUDIT.md, M5).
+   * ISO date (YYYY-MM-DD) this page's content was last rewritten. Informational:
+   * the sitemap's lastmod comes from config/lastmod.json (pnpm lastmod).
    */
   updated?: string;
 };

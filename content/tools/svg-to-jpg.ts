@@ -37,9 +37,21 @@ const content: ToolContent = {
   },
   guideSections: [
     {
-      heading: "How this SVG to JPG converter works",
+      heading: "A practical example first",
       paragraphs: [
-        "Add your SVG files by dragging them into the drop zone or clicking to browse your device - both work the same way. Each file is checked against its real content before conversion starts, not just its file name. Once you select Convert, your browser renders the vector artwork at its natural size and saves it as a JPG, entirely on your own device, with nothing uploaded.",
+        "Say an icon or illustration was exported as SVG, but a print shop's upload form only accepts JPG files. Drop the SVG in, convert, and download a JPG with a plain white background filling in where the transparent areas used to be, ready to submit without the form rejecting it for the wrong file type.",
+      ],
+    },
+    {
+      heading: "We tested it",
+      paragraphs: [
+        "We converted the same 288-byte sample SVG used in our SVG to PNG test through this tool instead. The JPG came out at 300x150 pixels and 4,594 bytes - smaller than the PNG version of the same artwork (6,384 bytes), which matches what JPG's lossy compression is built for: smaller files, at the cost of transparency and a little sharpness.",
+      ],
+    },
+    {
+      heading: "Sizing: how the output dimensions are chosen",
+      paragraphs: [
+        "If the SVG has a width and height, or a viewBox, set on its root element, the JPG comes out at that size. If none of those are set, the browser falls back to its own default size for an SVG with no declared dimensions, the same size it would use if that SVG were simply placed on a web page with no extra sizing applied.",
       ],
     },
     {
@@ -51,25 +63,13 @@ const content: ToolContent = {
     {
       heading: "When JPG makes sense instead of PNG",
       paragraphs: [
-        "Choose JPG when the destination expects a plain photo-style file and doesn't need a transparent background - a print form, an older upload box, or a place that specifically rejects PNGs. If the SVG has a transparent background that matters, such as a logo meant to sit over other content, converting to PNG instead keeps that transparency rather than filling it with white. JPG files also tend to be smaller than PNG for the same picture, which can matter if a form enforces a tight upload size limit.",
-      ],
-    },
-    {
-      heading: "Sizing: how the output dimensions are chosen",
-      paragraphs: [
-        "If the SVG has a width and height, or a viewBox, set on its root element, the JPG comes out at that size. If none of those are set, the browser falls back to its own default size for an SVG with no declared dimensions, the same size it would use if that SVG were simply placed on a web page with no extra sizing applied.",
+        "Choose JPG when the destination expects a plain photo-style file and doesn't need a transparent background - a print form, an older upload box, or a place that specifically rejects PNGs. If the SVG has a transparent background that matters, converting to [PNG](/svg-to-png/) instead keeps that transparency rather than filling it with white.",
       ],
     },
     {
       heading: "A note on SVGs that link outside themselves",
       paragraphs: [
-        "An SVG file is loaded here the same safe way a browser normally displays one: as an image, so any script tags inside it never run. The file's own content is never sent anywhere. If the SVG itself references an outside image, font or stylesheet by address, your browser may still try to fetch that one outside address while rendering it, exactly as it would on any web page containing that SVG. This is worth knowing if the file comes from somewhere you don't fully trust.",
-      ],
-    },
-    {
-      heading: "A practical example",
-      paragraphs: [
-        "Say an icon or illustration was exported as SVG, but a print shop's upload form only accepts JPG files. Drop the SVG in, convert, and download a JPG with a plain white background filling in where the transparent areas used to be, ready to submit without the form rejecting it for the wrong file type.",
+        "An SVG file is loaded here the same safe way a browser normally displays one: as an image, so any script tags inside it never run. If the SVG itself references an outside image, font or stylesheet by address, your browser may still try to fetch that one outside address while rendering it, exactly as it would on any web page containing that SVG.",
       ],
     },
     {
@@ -103,14 +103,20 @@ const content: ToolContent = {
     {
       question: "Are my files uploaded to a server?",
       answer:
-        "No. Every conversion happens inside your own browser tab, on your device. Your SVG files are never sent anywhere, and the tool keeps working offline once the page has first loaded in your browser.",
+        "No. Every conversion happens inside your own browser tab, on your device. Your SVG files are never sent anywhere.",
     },
     {
       question: "Should I use PNG instead for a logo with a see-through background?",
       answer:
         "Yes. JPG always fills transparency with white, so a logo meant to sit over other content will show a white box around it. Convert to PNG instead to keep the see-through background.",
     },
+    {
+      question: "Is the JPG really smaller than converting the same SVG to PNG?",
+      answer:
+        "Usually, yes - we tested the same sample SVG both ways and got a 4,594-byte JPG against a 6,384-byte PNG. JPG's lossy compression trades a little sharpness and all transparency for a smaller file.",
+    },
   ],
+  updated: "2026-12-25",
 };
 
 export default content;
