@@ -1,3 +1,4 @@
+import JSZip from "jszip";
 import { describe, expect, it } from "vitest";
 import * as XLSX from "xlsx";
 import { Document, Packer, Paragraph, Table, TableCell, TableRow, TextRun, HeadingLevel } from "docx";
@@ -54,7 +55,55 @@ describe("Excel to PDF", () => {
   }, 60_000);
 });
 
+describe("Fit to pages", () => {
+  const options = { orientation: "auto", headerRow: true, sheetNames: true } as const;
+  const rows = (count: number) => Array.from({ length: count }, (_, i) => [`row ${i}`, i]);
+
+  it("shrinks content onto the asked number of pages", async () => {
+    const sheets = await readExcelSheets(workbook({ A: rows(45), B: rows(3) }));
+    const normal = await excelSheetsToPdf(sheets, options);
+    const fitted = await excelSheetsToPdf(sheets, { ...options, fitPages: 1 });
+    expect(normal.pages).toBeGreaterThan(1);
+    expect(fitted).toMatchObject({ pages: 1, fitted: true });
+    expect(fitted.scale).toBeLessThan(1);
+  });
+
+  it("says so when it cannot fit at a readable size", async () => {
+    const result = await excelSheetsToPdf(await readExcelSheets(workbook({ A: rows(130) })), { ...options, fitPages: 1 });
+    expect(result.fitted).toBe(false);
+    expect(result.pages).toBeGreaterThan(1);
+    // Not shrunk to the minimum when that would not save a page.
+    expect(result.scale).toBeGreaterThan(0.6);
+  }, 60_000);
+
+  it("leaves short content at full size", async () => {
+    const result = await excelSheetsToPdf(await readExcelSheets(workbook({ A: rows(3) })), { ...options, fitPages: 3 });
+    expect(result).toMatchObject({ pages: 1, scale: 1, fitted: true });
+  });
+});
+
 describe("Word to PDF", () => {
+  it("keeps centred and right-aligned paragraphs", async () => {
+    const doc = new Document({
+      sections: [
+        {
+          children: [
+            new Paragraph({ text: "Middle", heading: HeadingLevel.HEADING_1, alignment: "center" }),
+            new Paragraph({ text: "Edge", alignment: "right" }),
+            new Paragraph({ text: "Plain" }),
+          ],
+        },
+      ],
+    });
+    const document = await readWordDocument(file(new Uint8Array(await Packer.toBuffer(doc)), "a.docx"));
+    expect(document.blocks).toMatchObject([
+      { type: "heading", align: "center", runs: [{ text: "Middle" }] },
+      { type: "paragraph", align: "right", runs: [{ text: "Edge" }] },
+      { type: "paragraph", runs: [{ text: "Plain" }] },
+    ]);
+    expect(document.blocks[2]).not.toHaveProperty("align");
+  });
+
   async function docx() {
     const doc = new Document({
       sections: [
@@ -124,5 +173,27 @@ describe("Favicon files", () => {
     const manifest = JSON.parse(webManifest("My shop"));
     expect(manifest.name).toBe("My shop");
     expect(manifest.icons.map((icon: { sizes: string }) => icon.sizes)).toEqual(["192x192", "512x512"]);
+  });
+});
+
+describe("Pictures in Excel", () => {
+  it("reads a picture anchored on a sheet", async () => {
+    const png = Buffer.from(
+      "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhWjF9QAAAABJRU5ErkJggg==",
+      "base64",
+    );
+    const zip = await JSZip.loadAsync(workbook({ Shop: [["Item"], ["Shirt"]] }));
+    const rel = (target: string) =>
+      `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId9" Type="x" Target="${target}"/></Relationships>`;
+    zip.file("xl/media/image1.png", png);
+    zip.file("xl/worksheets/_rels/sheet1.xml.rels", rel("../drawings/drawing1.xml"));
+    zip.file("xl/drawings/_rels/drawing1.xml.rels", rel("../media/image1.png"));
+    zip.file(
+      "xl/drawings/drawing1.xml",
+      `<xdr:wsDr xmlns:xdr="http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><xdr:twoCellAnchor><xdr:from><xdr:col>2</xdr:col><xdr:row>1</xdr:row></xdr:from><xdr:pic><xdr:blipFill><a:blip r:embed="rId9"/></xdr:blipFill></xdr:pic></xdr:twoCellAnchor></xdr:wsDr>`,
+    );
+    const sheets = await readExcelSheets(file(await zip.generateAsync({ type: "uint8array" }), "a.xlsx"));
+    expect(sheets[0].pictures).toHaveLength(1);
+    expect(sheets[0].pictures[0].mime).toBe("image/png");
   });
 });

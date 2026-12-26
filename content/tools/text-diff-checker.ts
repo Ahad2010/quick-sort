@@ -2,9 +2,9 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "text-diff-checker",
-  title: "Text Diff Checker: compare two texts - Quick Sort",
+  title: "Text Diff Checker: compare two texts online - Quick Sort",
   metaDescription:
-    "Paste two versions and see added, removed and edited lines side by side, with the changed words marked. Ignore capitals or spacing, or save a .diff file.",
+    "Compare two texts online and see added, removed and edited lines side by side, with changed words marked. Free, private and no sign-up.",
   h1: "Text Diff Checker",
   intro: "Find exactly what changed between two versions.",
   quickAnswer:
@@ -39,6 +39,13 @@ const content: ToolContent = {
       paragraphs: [
         "A line with a minus exists only in the old text. A plus means it is new. When a line was edited, both versions sit next to each other and the altered words are shaded, so a single changed figure in a long sentence is easy to spot.",
         "In the example, changing 4,000 to 4,500 highlights only the digits that moved, and the unchanged owner line stays plain.",
+      ],
+    },
+    {
+      heading: "How to compare two texts online",
+      paragraphs: [
+        "Paste the old draft on the left and the new one on the right, or upload two text files, then press Compare. Nothing is sent anywhere, so it is suitable for contracts, quotations and unpublished copy.",
+        "Typical uses: checking what a client changed in a quotation, confirming that an edited article kept every paragraph, or finding the one setting that differs between two configuration files.",
       ],
     },
     {
@@ -92,6 +99,11 @@ const content: ToolContent = {
       question: "Does it check for plagiarism?",
       answer:
         "No. It only compares the two texts you provide with each other. It does not search the web or any database, so it cannot tell you whether writing was copied from somewhere else.",
+    },
+    {
+      question: "How do I compare two Word documents?",
+      answer:
+        "Copy the text of each document and paste one into each box. Formatting such as bold or font is ignored, so only changes in wording show. For PDF copies, extract the text first with PDF to Text.",
     },
   ],
   updated: "2026-12-26",

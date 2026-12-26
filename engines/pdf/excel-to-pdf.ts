@@ -1,7 +1,8 @@
 import * as XLSX from "xlsx";
 import { renderDocumentPdf, DocumentPdfError, type DocCell, type DocSection } from "./document-to-pdf";
+import { readXlsxPictures, type SheetPicture, type SheetPictures } from "./xlsx-pictures";
 
-export type ExcelSheet = { name: string; rows: DocCell[][] };
+export type ExcelSheet = { name: string; rows: DocCell[][]; pictures: SheetPicture[]; skippedPictures: number };
 export type PageOrientation = "auto" | "portrait" | "landscape";
 
 const MAX_CELLS = 120_000;
@@ -31,12 +32,23 @@ export async function readExcelSheets(file: File): Promise<ExcelSheet[]> {
     );
   }
 
+  // Only the .xlsx package can be opened for pictures. A problem there must not lose the cell data.
+  const isZip = new Uint8Array(buffer.slice(0, 2))[0] === 0x50;
+  const pictures = isZip
+    ? await readXlsxPictures(buffer).catch(() => new Map<string, SheetPictures>())
+    : new Map<string, SheetPictures>();
+
   let cells = 0;
   const sheets: ExcelSheet[] = [];
   workbook.SheetNames.forEach((name, index) => {
     if (workbook.Workbook?.Sheets?.[index]?.Hidden) return;
     const sheet = workbook.Sheets[name];
-    if (!sheet?.["!ref"]) return;
+    const found = pictures.get(name);
+    const extras = { pictures: found?.pictures ?? [], skippedPictures: found?.skipped ?? 0 };
+    if (!sheet?.["!ref"]) {
+      if (extras.pictures.length) sheets.push({ name, rows: [], ...extras });
+      return;
+    }
     const options = { header: 1, defval: "", blankrows: true } as const;
     const shown = XLSX.utils.sheet_to_json<unknown[]>(sheet, { ...options, raw: false });
     const raw = XLSX.utils.sheet_to_json<unknown[]>(sheet, { ...options, raw: true });
@@ -52,7 +64,10 @@ export async function readExcelSheets(file: File): Promise<ExcelSheet[]> {
         }
       }),
     );
-    if (lastRow < 0) return;
+    if (lastRow < 0) {
+      if (extras.pictures.length) sheets.push({ name, rows: [], ...extras });
+      return;
+    }
     cells += (lastRow + 1) * (lastColumn + 1);
     if (cells > MAX_CELLS) {
       throw new DocumentPdfError("This workbook is too large to print in the browser. Split it into smaller files.");
@@ -64,7 +79,7 @@ export async function readExcelSheets(file: File): Promise<ExcelSheet[]> {
         alignRight: typeof raw[r]?.[c] === "number",
       })),
     );
-    sheets.push({ name, rows });
+    sheets.push({ name, rows, ...extras });
   });
 
   if (sheets.length === 0) throw new DocumentPdfError("This workbook has no visible data to convert.");
@@ -73,23 +88,32 @@ export async function readExcelSheets(file: File): Promise<ExcelSheet[]> {
 
 export async function excelSheetsToPdf(
   sheets: ExcelSheet[],
-  options: { orientation: PageOrientation; sheetNames: boolean; headerRow: boolean },
+  options: { orientation: PageOrientation; sheetNames: boolean; headerRow: boolean; fitPages?: number },
 ) {
-  const sections: DocSection[] = sheets.map((sheet) => {
+  const build = (forced?: boolean): DocSection[] => sheets.map((sheet) => {
     // "Auto" turns the page sideways once a sheet is clearly wider than a portrait page.
-    const widths = sheet.rows[0].map((_, column) =>
+    const widths = (sheet.rows[0] ?? []).map((_, column) =>
       Math.max(...sheet.rows.slice(0, 200).map((row) => row[column].runs[0].text.length)),
     );
     const characters = widths.reduce((sum, width) => sum + Math.min(width, 40) + 2, 0);
     const landscape =
-      options.orientation === "landscape" || (options.orientation === "auto" && characters > 90);
+      forced ?? (options.orientation === "landscape" || (options.orientation === "auto" && characters > 90));
     return {
       landscape,
       blocks: [
         ...(options.sheetNames ? [{ type: "heading" as const, level: 3, runs: [{ text: sheet.name }] }] : []),
-        { type: "table" as const, rows: sheet.rows, headerRow: options.headerRow },
+        ...(sheet.rows.length ? [{ type: "table" as const, rows: sheet.rows, headerRow: options.headerRow }] : []),
+        ...sheet.pictures.map((picture) => ({ type: "image" as const, ...picture })),
       ],
     };
   });
-  return renderDocumentPdf(sections);
+  const { fitPages } = options;
+  if (!fitPages) return renderDocumentPdf(build());
+  if (options.orientation !== "auto") return renderDocumentPdf(build(), { fitPages });
+  // Sheets share pages when fitting, so try both directions and keep the more readable one.
+  const tall = await renderDocumentPdf(build(false), { fitPages });
+  const wide = await renderDocumentPdf(build(true), { fitPages });
+  if (tall.fitted !== wide.fitted) return tall.fitted ? tall : wide;
+  if (!tall.fitted && tall.pages !== wide.pages) return tall.pages < wide.pages ? tall : wide;
+  return wide.scale > tall.scale ? wide : tall;
 }

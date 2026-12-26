@@ -1,4 +1,5 @@
 import { renderDocumentPdf, DocumentPdfError, type DocBlock, type DocCell, type DocRun } from "./document-to-pdf";
+import { toPng } from "./picture";
 
 export type WordDocument = { blocks: DocBlock[]; skippedImages: number };
 
@@ -9,22 +10,6 @@ function dataUriBytes(uri: string): { mime: string; bytes: Uint8Array } | null {
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
   return { mime: match[1], bytes };
-}
-
-/** GIF and BMP pictures are redrawn as PNG; formats the browser can't draw (EMF, WMF) return null. */
-async function toPng(bytes: Uint8Array, mime: string): Promise<Uint8Array | null> {
-  try {
-    const bitmap = await createImageBitmap(new Blob([bytes as BlobPart], { type: mime }));
-    const canvas = document.createElement("canvas");
-    canvas.width = bitmap.width;
-    canvas.height = bitmap.height;
-    canvas.getContext("2d")!.drawImage(bitmap, 0, 0);
-    bitmap.close();
-    const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, "image/png"));
-    return blob ? new Uint8Array(await blob.arrayBuffer()) : null;
-  } catch {
-    return null;
-  }
 }
 
 function collectRuns(node: Node, style: { bold?: boolean; italic?: boolean }, runs: DocRun[], images: string[]) {
@@ -46,6 +31,19 @@ function collectRuns(node: Node, style: { bold?: boolean; italic?: boolean }, ru
       );
     }
   });
+}
+
+// Mammoth's HTML drops alignment, so it travels through as an invisible marker.
+const ALIGN_MARKS = { center: "\uE001", right: "\uE002" } as const;
+
+type MammothElement = { type?: string; alignment?: string; children?: MammothElement[] };
+
+export function markAlignment(element: MammothElement): MammothElement {
+  const children = element.children?.map(markAlignment);
+  const next = children ? { ...element, children } : element;
+  const mark = element.type === "paragraph" ? ALIGN_MARKS[element.alignment as keyof typeof ALIGN_MARKS] : undefined;
+  if (!mark) return next;
+  return { ...next, children: [{ type: "run", children: [{ type: "text", value: mark } as MammothElement] }, ...(children ?? [])] };
 }
 
 const hasText = (runs: DocRun[]) => runs.some((run) => run.text.trim() !== "");
@@ -73,7 +71,13 @@ export async function htmlToBlocks(html: string): Promise<WordDocument> {
     const runs: DocRun[] = [];
     const images: string[] = [];
     collectRuns(element, {}, runs, images);
-    if (hasText(runs)) blocks.push(make(runs));
+    const all = runs.map((run) => run.text).join("");
+    const align = all.includes(ALIGN_MARKS.center) ? "center" : all.includes(ALIGN_MARKS.right) ? "right" : undefined;
+    const cleaned = runs.map((run) => ({ ...run, text: run.text.replace(/[\uE001\uE002]/g, "") }));
+    if (hasText(cleaned)) {
+      const block = make(cleaned);
+      blocks.push(align && (block.type === "heading" || block.type === "paragraph") ? { ...block, align } : block);
+    }
     await addImages(images);
   };
 
@@ -103,6 +107,7 @@ export async function htmlToBlocks(html: string): Promise<WordDocument> {
         parts.forEach((part, partIndex) => {
           if (partIndex > 0) runs.push({ text: "\n" });
           collectRuns(part, {}, runs, images);
+          runs.forEach((run) => (run.text = run.text.replace(/[\uE001\uE002]/g, "")));
         });
         row.push({ runs });
         for (let extra = 1; extra < Number(cell.getAttribute("colspan") ?? 1); extra++) row.push({ runs: [] });
@@ -147,7 +152,8 @@ export async function readWordDocument(file: File): Promise<WordDocument> {
         : { arrayBuffer };
     const result = await (mammoth.default ?? mammoth).convertToHtml(input, {
       styleMap: ["br[type='page'] => hr"],
-    });
+      transformDocument: markAlignment,
+    } as Parameters<typeof mammoth.convertToHtml>[1]);
     html = result.value;
   } catch {
     throw new DocumentPdfError("This file could not be read as a Word document. It may be damaged.");
@@ -158,6 +164,6 @@ export async function readWordDocument(file: File): Promise<WordDocument> {
   return document;
 }
 
-export async function wordDocumentToPdf(document: WordDocument) {
-  return renderDocumentPdf([{ blocks: document.blocks }]);
+export async function wordDocumentToPdf(document: WordDocument, fitPages?: number) {
+  return renderDocumentPdf([{ blocks: document.blocks }], { fitPages });
 }

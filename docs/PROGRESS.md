@@ -1548,7 +1548,7 @@ note to the Batch 2 entry in `docs/KEYWORDS.md`. Typecheck, lint, tests
 and build passed; merged into `origin/main`.
 
 ## Added 2026-12-26 (owner request)
-- excel-to-pdf - tested - text, tables, header repeat; no colours, merges or charts
-- word-to-pdf - tested - headings, lists, tables, pictures; no colour, size or alignment
+- excel-to-pdf - tested - tables, header repeat, fit to 1-3 pages, xlsx pictures; no colours, merges or charts
+- word-to-pdf - tested - headings, lists, tables, pictures, alignment, fit to 1-3 pages; no colour or font size
 - text-diff-checker - tested - line and word diff, 10,000 lines a side
 - favicon-maker - tested - ICO, PNG sizes, manifest, HTML tags, ZIP

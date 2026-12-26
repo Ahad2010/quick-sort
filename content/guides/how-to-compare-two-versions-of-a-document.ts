@@ -27,6 +27,16 @@ const content: GuideContent = {
       answer:
         "Extract its text with Image to Text first, and proofread the result, because character recognition can misread digits and show differences that are not really there.",
     },
+    {
+      question: "Is it safe to compare a confidential contract online?",
+      answer:
+        "With this checker the comparison runs inside your own browser tab, so the two texts are not sent to a server. With any other site, check its privacy notes before pasting anything sensitive.",
+    },
+    {
+      question: "How can I see only what changed?",
+      answer:
+        "After comparing, tick Show changed lines only. Unchanged lines are hidden, which makes a long document with a few edits much quicker to review.",
+    },
   ],
   relatedGuide: "how-to-send-a-word-document-as-a-pdf",
   updated: "2026-12-26",

@@ -27,6 +27,16 @@ const content: GuideContent = {
       answer:
         "Browsers hold on to favicons for a long time. Open the icon file's address and refresh it, try a private window, and check that no older link tag still points elsewhere.",
     },
+    {
+      question: "Can I make a favicon from a PNG logo?",
+      answer:
+        "Yes. Upload the PNG to Favicon Maker, and it produces favicon.ico, the PNG sizes, a manifest and the HTML lines. A square, transparent PNG of 512 pixels or more gives the sharpest result.",
+    },
+    {
+      question: "Where do I put the favicon tags in WordPress?",
+      answer:
+        "You usually do not need them. Upload the 512 pixel PNG as the Site Icon in your WordPress settings and it creates the sizes and tags for you.",
+    },
   ],
   relatedGuide: "how-to-shrink-photos-for-email",
   updated: "2026-12-26",

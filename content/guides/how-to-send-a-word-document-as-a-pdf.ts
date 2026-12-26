@@ -13,6 +13,7 @@ const content: GuideContent = {
     "In your editor, accept or reject tracked changes and remove comments, then save as .docx.",
     "Use Heading 1 and Heading 2 for titles instead of just making the text bigger.",
     "Convert with Word to PDF. For a designed layout, export from your editor instead.",
+    "If there is a page limit, choose Fit on 1, 2 or 3 pages before converting.",
     "Read the PDF, rename it something like Name-CV.pdf, and attach it.",
   ],
   tools: ["word-to-pdf", "merge-pdf"],
@@ -26,6 +27,16 @@ const content: GuideContent = {
       question: "How do I attach a certificate to the same file?",
       answer:
         "Convert each item to PDF, then join them with Merge PDF, putting your letter first. One attachment is easier for the reader to keep together than several.",
+    },
+    {
+      question: "How do I make my CV fit on one page?",
+      answer:
+        "Choose Fit on 1 page in Word to PDF. It shrinks text, spacing and pictures, but not below 60 percent of normal size. If that is not enough, cut older entries rather than making the type smaller.",
+    },
+    {
+      question: "Can I convert a Word file to PDF on my phone?",
+      answer:
+        "Yes. Open Word to PDF in your mobile browser, pick the .docx from your files or email downloads, convert it and hold the download button. No app is needed.",
     },
   ],
   relatedGuide: "how-to-merge-pdf-files",

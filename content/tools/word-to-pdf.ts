@@ -2,13 +2,13 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "word-to-pdf",
-  title: "Word to PDF: convert DOCX in your browser - Quick Sort",
+  title: "Word to PDF: free DOCX converter with no upload - Quick Sort",
   metaDescription:
-    "Convert a .docx file to a PDF you can search and copy from. Headings, lists, tables and pictures carry over. See exactly what changes before you send it.",
+    "Convert Word to PDF free in your browser. Pictures, tables, lists and centred titles carry over, and a long document can be fitted on 1, 2 or 3 pages.",
   h1: "Word to PDF Converter",
   intro: "A clean, readable PDF from a .docx, with no Office install.",
   quickAnswer:
-    "Choose a .docx file and look over the preview of what was read. Select Convert to PDF and you get an A4 document with your headings, paragraphs, bold and italic words, lists, tables, pictures and manual page breaks. Text colour, sizes and custom fonts are replaced with one plain style.",
+    "Choose a .docx file, pick normal size or fit on 1, 2 or 3 pages, then select Convert to PDF. The A4 result keeps headings, centred and right-aligned lines, bold and italic words, lists, tables, pictures and page breaks. Text colours and custom fonts become one plain style.",
   screenshot: {
     src: "/screenshots/word-to-pdf.png",
     alt: "PDF page made from a Word report with a heading, bulleted and numbered lists, a three-column table and a bar chart picture",
@@ -23,16 +23,19 @@ const content: ToolContent = {
       { label: "Text", values: ["Headings, bold, italic, curly quotes", "Kept"] },
       { label: "Structure", values: ["Bulleted, numbered and indented lists", "Kept"] },
       { label: "Objects", values: ["Table, picture, page break", "Kept"] },
-      { label: "Styling", values: ["Red, 24 pt, centred line", "Plain, left aligned"] },
+      { label: "Alignment", values: ["Centred line", "Kept"] },
+      { label: "Styling", values: ["Red, 24 pt text", "Plain black, normal size"] },
     ],
   },
   howTo: [
     "Add your .docx file by dropping it on the box or choosing it.",
-    "Skim the preview to confirm the right document was read.",
+    "Skim the preview, then choose how many pages the PDF should be.",
     "Press Convert to PDF and hold the button to save the result.",
   ],
   features: [
     "Selectable, searchable text on A4 pages",
+    "Fits a document on 1, 2 or 3 pages when the text can stay readable",
+    "Centred and right-aligned headings and paragraphs stay that way",
     "Table cells wrap long sentences instead of cutting them",
     "Pictures are scaled to stay inside the margins",
     "Manual page breaks start a new page",
@@ -52,6 +55,19 @@ const content: ToolContent = {
       ],
     },
     {
+      heading: "Converting without losing formatting: what to expect",
+      paragraphs: [
+        "Structure and pictures come through; visual design only partly. Headings, lists, tables, bold, italic, alignment and pictures are kept. Colours, fonts, exact line breaks and page layout are rebuilt, so page numbers can differ from Word.",
+        "Pictures keep their order in the text. A picture inside a table cell is printed just below that table, and a logo in the page header is left out, so move it into the body of the document if it must appear.",
+      ],
+    },
+    {
+      heading: "Fitting a document on one or two pages",
+      paragraphs: [
+        "Use the Length menu for a CV that spills onto a second page or an application with a page limit. Text, spacing and pictures shrink together, no lower than 60 percent. If manual page breaks are what stop it fitting, they are ignored for that conversion.",
+      ],
+    },
+    {
       heading: "A quick check before you send it",
       paragraphs: [
         "Open the PDF and look at three places: the first page, any table, and the last page. Our test report ran to three pages at 23 KB, small enough for any email.",
@@ -67,9 +83,9 @@ const content: ToolContent = {
   ],
   faq: [
     {
-      question: "Why did my centred title move to the left?",
+      question: "Are centred titles and colours kept?",
       answer:
-        "Alignment, colour and font size are not read from the file. Use Word's built-in Heading styles for titles, since those are recognised and printed larger and bold, even though they stay on the left.",
+        "Centred and right-aligned headings and paragraphs keep their position. Colours, highlight and custom font sizes do not. Use Word's Heading styles for titles so they print larger and bold.",
     },
     {
       question: "Can I open a password-protected document?",

@@ -37,6 +37,7 @@ export default function OfficeToPdfWorkspace({ kind }: { kind: "excel" | "word" 
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState<"checking" | "converting" | null>(null);
   const [orientation, setOrientation] = useState<PageOrientation>("auto");
+  const [fitPages, setFitPages] = useState(0);
   const [headerRow, setHeaderRow] = useState(true);
   const [sheetNames, setSheetNames] = useState(true);
   const { percent, setPercent } = useFakeProgress(busy === "converting");
@@ -81,13 +82,20 @@ export default function OfficeToPdfWorkspace({ kind }: { kind: "excel" | "word" 
       let pdf;
       if (source.kind === "excel") {
         const { excelSheetsToPdf } = await import("@/engines/pdf/excel-to-pdf");
-        pdf = await excelSheetsToPdf(source.sheets, { orientation, headerRow, sheetNames });
+        const skipped = source.sheets.reduce((sum, sheet) => sum + sheet.skippedPictures, 0);
+        if (skipped > 0) warnings.push(`${skipped} picture(s) use a format the browser can't draw and were left out.`);
+        pdf = await excelSheetsToPdf(source.sheets, { orientation, headerRow, sheetNames, fitPages: fitPages || undefined });
       } else {
         const { wordDocumentToPdf } = await import("@/engines/pdf/word-to-pdf");
-        pdf = await wordDocumentToPdf(source.document);
+        pdf = await wordDocumentToPdf(source.document, fitPages || undefined);
         if (source.document.skippedImages > 0) {
           warnings.push(`${source.document.skippedImages} picture(s) use a format the browser can't draw and were left out.`);
         }
+      }
+      if (!pdf.fitted) {
+        warnings.push(
+          `Too much content for ${fitPages} page${fitPages > 1 ? "s" : ""} at a readable size, so the PDF has ${pdf.pages}.`,
+        );
       }
       if (pdf.unsupportedCharacters > 0) {
         warnings.push(
@@ -160,28 +168,45 @@ export default function OfficeToPdfWorkspace({ kind }: { kind: "excel" | "word" 
         </div>
       )}
 
-      {source?.kind === "excel" && !result && (
+      {source && !result && (
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-ink">
           <label className="flex items-center gap-2">
-            Page
+            Length
             <select
-              value={orientation}
-              onChange={(e) => setOrientation(e.target.value as PageOrientation)}
-              className="h-10 rounded-[10px] border border-border-control bg-surface px-3"
+              value={fitPages}
+              onChange={(e) => setFitPages(Number(e.target.value))}
+              className="h-11 rounded-[10px] border border-border-control bg-surface px-3"
             >
-              <option value="auto">Auto</option>
-              <option value="portrait">Portrait</option>
-              <option value="landscape">Landscape</option>
+              <option value={0}>Normal size</option>
+              <option value={1}>Fit on 1 page</option>
+              <option value={2}>Fit on 2 pages</option>
+              <option value={3}>Fit on 3 pages</option>
             </select>
           </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" checked={headerRow} onChange={(e) => setHeaderRow(e.target.checked)} />
-            Repeat first row on every page
-          </label>
-          <label className="flex items-center gap-2">
-            <input type="checkbox" checked={sheetNames} onChange={(e) => setSheetNames(e.target.checked)} />
-            Print sheet names
-          </label>
+          {source.kind === "excel" && (
+            <>
+              <label className="flex items-center gap-2">
+                Page
+                <select
+                  value={orientation}
+                  onChange={(e) => setOrientation(e.target.value as PageOrientation)}
+                  className="h-11 rounded-[10px] border border-border-control bg-surface px-3"
+                >
+                  <option value="auto">Auto</option>
+                  <option value="portrait">Portrait</option>
+                  <option value="landscape">Landscape</option>
+                </select>
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={headerRow} onChange={(e) => setHeaderRow(e.target.checked)} />
+                Repeat first row on every page
+              </label>
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={sheetNames} onChange={(e) => setSheetNames(e.target.checked)} />
+                Print sheet names
+              </label>
+            </>
+          )}
         </div>
       )}
 

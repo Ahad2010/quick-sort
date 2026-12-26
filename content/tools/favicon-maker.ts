@@ -2,9 +2,9 @@ import type { ToolContent } from "./types";
 
 const content: ToolContent = {
   slug: "favicon-maker",
-  title: "Favicon Maker: every icon size from one image - Quick Sort",
+  title: "Favicon Maker: PNG to favicon.ico, free ZIP - Quick Sort",
   metaDescription:
-    "Upload a logo and get favicon.ico, PNG icons from 16 to 512 px, an Apple touch icon, a web manifest and the HTML tags, all in one ZIP.",
+    "Make a favicon from a PNG, JPG or SVG logo. Get favicon.ico, all PNG sizes, Apple and Android icons, a web manifest and HTML tags in one ZIP.",
   h1: "Favicon Maker",
   intro: "One picture in, a complete set of website icons out.",
   quickAnswer:
@@ -52,6 +52,13 @@ const content: ToolContent = {
       ],
     },
     {
+      heading: "Which favicon sizes do you need?",
+      paragraphs: [
+        "For browser tabs, 16 and 32 px, usually bundled with 48 px inside favicon.ico. For an iPhone home screen, 180 px. For Android and installable web apps, 192 and 512 px. This tool makes all of them from one upload.",
+        "For the icon beside your site in Google results, Google asks for a square image and recommends one larger than 48 by 48 pixels. Google decides whether and when to show it.",
+      ],
+    },
+    {
       heading: "Putting the files on your site",
       paragraphs: [
         "Unzip and upload everything except the text file to the root folder, so that favicon.ico sits at yourdomain.com/favicon.ico. Then paste the four link tags between the head tags of your pages.",
@@ -96,6 +103,16 @@ const content: ToolContent = {
       question: "What is site.webmanifest?",
       answer:
         "A small text file that tells Android browsers your site's name and where the 192 and 512 px icons are. Edit it in any text editor if you want a different theme or background colour.",
+    },
+    {
+      question: "Why is my favicon not showing?",
+      answer:
+        "Check that favicon.ico opens at your domain's root and that the link tags sit inside the head of the page. Then clear the browser cache or try a private window, because browsers keep old icons for a long time.",
+    },
+    {
+      question: "Can I make a favicon from a JPG or SVG?",
+      answer:
+        "Yes. PNG, JPG, SVG, WEBP, GIF and BMP are accepted. A JPG has no transparency, so its background appears in every icon; use a transparent PNG or SVG if you want only the symbol.",
     },
   ],
   updated: "2026-12-26",
